@@ -1,0 +1,537 @@
+{
+ "id": "shampoo",
+ "title": "History of Shampoo",
+ "subtitle": "It's a Hindi word, and it never meant soap",
+ "length": "6:12",
+ "intro": "Shampoo started as a pair of Indian hands pressing your head. It sailed to Britain as a word, massaged two kings, became a bottle, and came home to India as a sachet that cost less than a rupee. Nine stops, from soapnuts to the one-rupee sachet.",
+ "turn": "The story turns in 1851. Until then, shampoo is India's touch carried west by one man. After his death the word goes on without him, turns into a product, and a Tamil Nadu family shrinks it to one wash for everyone.",
+ "stops": [
+  {
+   "id": "s1500",
+   "year": "1500s",
+   "title": "Soapnuts and champi",
+   "board": "REETHA",
+   "icon": "glasses",
+   "t": "0:24",
+   "place": "India",
+   "story": "Long before bottles, India washed hair with plants. Reetha (soapnut) pulp foams in water, shikakai pods do the same, and amla and hibiscus were boiled in too. After the wash came champi: warm oil and fingers pressing the scalp, from the Hindi verb champna, to press.",
+   "sources": [
+    "wikishampoo",
+    "time",
+    "thisday",
+    "mw"
+   ],
+   "photo": {
+    "src": "img/shampoo/stop-1500s.jpg",
+    "alt": "Reetha and shikakai cards in a courtyard",
+    "credit": "Still from the episode, History Of"
+   },
+   "geo": [
+    {
+     "name": "India",
+     "lat": 22.5,
+     "lon": 79.0
+    }
+   ]
+  },
+  {
+   "id": "s1762",
+   "year": "1762",
+   "title": "The word sails west",
+   "board": "SHIPS",
+   "icon": "glasses",
+   "t": "1:06",
+   "place": "India → Britain",
+   "story": "East India Company men in India took to champi. An English travel account from 1762 describes being shampooed, and it meant a full-body massage, not a wash. Champo, press!, became the English word shampoo.",
+   "sources": [
+    "etym",
+    "mw"
+   ],
+   "photo": {
+    "src": "img/shampoo/stop-1762.jpg",
+    "alt": "A Company clerk getting a massage while writing",
+    "credit": "Still from the episode, History Of"
+   },
+   "geo": [
+    {
+     "name": "Calcutta",
+     "lat": 22.57,
+     "lon": 88.36
+    },
+    {
+     "name": "London",
+     "lat": 51.507,
+     "lon": -0.128
+    }
+   ]
+  },
+  {
+   "id": "s1769",
+   "year": "1769",
+   "title": "A boy from Patna",
+   "board": "PATNA",
+   "icon": "glasses",
+   "t": "1:29",
+   "place": "Patna → Cork",
+   "story": "Din Muhammad, about ten, lost his soldier father in battle and was taken in by Captain Godfrey Baker. For fifteen years he followed the East India Company's army as it took north India by force. In Cork in 1794 he published The Travels of Dean Mahomet, the first book in English by an Indian, telling the Company's India from an Indian side.",
+   "sources": [
+    "wikidm",
+    "rcs",
+    "ucp",
+    "whc",
+    "jstor",
+    "bangla"
+   ],
+   "photo": {
+    "src": "img/shampoo/stop-1769.jpg",
+    "alt": "A boy in Patna beside a fallen soldier's hat",
+    "credit": "Still from the episode, History Of"
+   },
+   "geo": [
+    {
+     "name": "Patna",
+     "lat": 25.59,
+     "lon": 85.14
+    },
+    {
+     "name": "Cork",
+     "lat": 51.9,
+     "lon": -8.47
+    }
+   ]
+  },
+  {
+   "id": "s1814",
+   "year": "1814",
+   "title": "The Shampooing Surgeon",
+   "board": "BRIGHTON",
+   "icon": "glasses",
+   "t": "2:11",
+   "place": "London → Brighton",
+   "story": "After his London restaurant, England's first Indian one, failed, Dean Mahomed and his wife Jane moved to Brighton and opened Mahomed's Baths: steam, warm sea water, Indian oils and champi. He styled himself the Shampooing Surgeon, printed his patients' letters, and counted George IV and William IV among his clients.",
+   "sources": [
+    "atlas",
+    "rcs",
+    "bm",
+    "scroll",
+    "wikimass",
+    "bs1"
+   ],
+   "photo": {
+    "src": "img/shampoo/stop-1814.jpg",
+    "alt": "Dean Mahomed and Jane walking to Brighton",
+    "credit": "Still from the episode, History Of"
+   },
+   "geo": [
+    {
+     "name": "London",
+     "lat": 51.507,
+     "lon": -0.128
+    },
+    {
+     "name": "Brighton",
+     "lat": 50.82,
+     "lon": -0.14
+    }
+   ]
+  },
+  {
+   "id": "s1851",
+   "year": "1851",
+   "title": "The man forgotten",
+   "board": "PLAQUE",
+   "icon": "glasses",
+   "t": "2:56",
+   "place": "Brighton",
+   "story": "Brighton's fashion faded under Queen Victoria and the baths closed in 1841. Dean Mahomed died in Brighton in February 1851, aged 91, almost forgotten. The word outlived him, and today a plaque marks where his baths stood.",
+   "sources": [
+    "sab",
+    "bangla",
+    "ourstory",
+    "wikidm",
+    "aramco"
+   ],
+   "photo": {
+    "src": "img/shampoo/stop-1851.jpg",
+    "alt": "Mahomed's Baths with a CLOSED sign",
+    "credit": "Still from the episode, History Of"
+   },
+   "geo": [
+    {
+     "name": "Brighton",
+     "lat": 50.82,
+     "lon": -0.14
+    }
+   ]
+  },
+  {
+   "id": "s1860",
+   "year": "1860",
+   "title": "Massage becomes a wash",
+   "board": "WASH",
+   "icon": "glasses",
+   "t": "3:23",
+   "place": "Victorian Britain",
+   "story": "In Victorian Britain shampoo changed jobs: by 1860 it meant washing the hair, and by 1866 it named the soap itself. Hairdressers shaved soap into boiling water and added herbs for shine and smell. The pressing hands were gone; the name stayed.",
+   "sources": [
+    "etym",
+    "handwiki",
+    "wikishampoo",
+    "refsh"
+   ],
+   "photo": {
+    "src": "img/shampoo/stop-1860.jpg",
+    "alt": "A barber's chalkboard: massage crossed out, WASH written in",
+    "credit": "Still from the episode, History Of"
+   },
+   "geo": [
+    {
+     "name": "London",
+     "lat": 51.507,
+     "lon": -0.128
+    }
+   ]
+  },
+  {
+   "id": "s1903",
+   "year": "1903",
+   "title": "Powder in a packet",
+   "board": "BERLIN",
+   "icon": "glasses",
+   "t": "3:47",
+   "place": "Berlin",
+   "story": "Berlin chemist Hans Schwarzkopf heard of a powder hair wash from England and made his own, sold in paper sachets at 20 pfennigs. By 1927 his company was selling a liquid shampoo.",
+   "sources": [
+    "henkel",
+    "dahlem",
+    "standard"
+   ],
+   "photo": {
+    "src": "img/shampoo/stop-1903.jpg",
+    "alt": "Hans Schwarzkopf selling powder sachets",
+    "credit": "Still from the episode, History Of"
+   },
+   "geo": [
+    {
+     "name": "Berlin",
+     "lat": 52.52,
+     "lon": 13.4
+    }
+   ]
+  },
+  {
+   "id": "s1934",
+   "year": "1934",
+   "title": "No soap at all",
+   "board": "DRENE",
+   "icon": "glasses",
+   "t": "4:07",
+   "place": "USA → India",
+   "story": "Procter & Gamble launched Drene, a shampoo with no soap, only synthetic detergent: no dull film, no scum in hard water. Shampoo became cheap to make but not to buy, and in India even in the early 1980s fewer than one household in five used it.",
+   "sources": [
+    "si",
+    "nb",
+    "bschik"
+   ],
+   "photo": {
+    "src": "img/shampoo/stop-1934.jpg",
+    "alt": "Lab bench with a crossed-out soap bar and a Drene bottle",
+    "credit": "Still from the episode, History Of"
+   },
+   "geo": [
+    {
+     "name": "Cincinnati",
+     "lat": 39.1,
+     "lon": -84.51
+    },
+    {
+     "name": "India",
+     "lat": 22.5,
+     "lon": 79.0
+    }
+   ]
+  },
+  {
+   "id": "s1983",
+   "year": "1983",
+   "title": "One wash, under a rupee",
+   "board": "CUDDALORE",
+   "icon": "glasses",
+   "t": "4:32",
+   "place": "Cuddalore, Tamil Nadu",
+   "story": "In the late 1970s Chinni Krishnan of Cuddalore had a simple idea: if people can't afford a bottle, sell them one wash in a sachet. His sons made Velvette a household name. In 1983 another son, C K Ranganathan, started Chik with ₹15,000, named after his father, priced under a rupee, with five empties buying a free sachet. Shampoo stopped being only for the rich, and the big brands followed.",
+   "sources": [
+    "mm",
+    "ys",
+    "bsck",
+    "wl",
+    "bsex",
+    "bschik",
+    "print"
+   ],
+   "photo": {
+    "src": "img/shampoo/stop-1983.jpg",
+    "alt": "Chinni Krishnan at the Cuddalore station board with a bottle and a sachet",
+    "credit": "Still from the episode, History Of"
+   },
+   "geo": [
+    {
+     "name": "Cuddalore",
+     "lat": 11.75,
+     "lon": 79.77
+    }
+   ]
+  }
+ ],
+ "myths": [
+  {
+   "q": "Shampoo was invented as a soap.",
+   "a": "The word began as a massage. English used it for being kneaded from 1762; the hair-wash meaning came around 1860 and the soap itself by 1866."
+  },
+  {
+   "q": "Dean Mahomed invented shampoo.",
+   "a": "He brought champi to Britain as a massage and made it fashionable in Brighton. The hair-washing sense grew after him."
+  },
+  {
+   "q": "Shampoo came from the West to India.",
+   "a": "The plants, the practice and the word all started in India. A Tamil Nadu sachet later brought the bottled version back to everyone."
+  },
+  {
+   "q": "Big brands made shampoo affordable in India.",
+   "a": "A Cuddalore family did: Chinni Krishnan's sachet idea and C K Ranganathan's Chik, launched in 1983 at under a rupee. The giants followed."
+  }
+ ],
+ "sources": {
+  "wikishampoo": {
+   "name": "Wikipedia",
+   "title": "Shampoo",
+   "url": "https://en.wikipedia.org/wiki/Shampoo",
+   "note": "Indian hair washes boiled soapnuts with amla and other herbs; also notes Guru Nanak's mention of the soapberry tree and Victorian barbers boiling soap with herbs.",
+   "kind": "Encyclopedia"
+  },
+  "time": {
+   "name": "TIME",
+   "title": "History of shampoo",
+   "url": "https://time.com/3998228/history-of-shampoo",
+   "note": "By the 1500s, people in India were cleaning hair with soapberry pulp, herbs and hibiscus.",
+   "kind": "Magazine"
+  },
+  "thisday": {
+   "name": "ThisDay",
+   "title": "Oh, Shampoo! Where did you come from?",
+   "url": "https://thisday.app/en/details/oh-shampoo-where-did-you-come-from",
+   "note": "Lists reetha, amla, shikakai and hibiscus as the old hair wash and repeats the Guru Nanak reference (a weaker, popular source).",
+   "kind": "Article"
+  },
+  "mw": {
+   "name": "Merriam-Webster",
+   "title": "shampoo",
+   "url": "https://www.merriam-webster.com/dictionary/shampoo",
+   "note": "From Hindi/Urdu champo, to press or massage; first known English use 1762.",
+   "kind": "Dictionary"
+  },
+  "etym": {
+   "name": "Etymonline",
+   "title": "shampoo",
+   "url": "https://www.etymonline.com/word/shampoo",
+   "note": "Dates the massage sense to 1762 (A Voyage to the East Indies), the hair-washing sense to 1860 and the soap itself to 1866.",
+   "kind": "Dictionary"
+  },
+  "wikidm": {
+   "name": "Wikipedia",
+   "title": "Dean Mahomed",
+   "url": "https://en.wikipedia.org/wiki/Dean_Mahomed",
+   "note": "Born in Patna in 1759; his father died in battle when he was about 11; later known for Brighton's baths. A plaque marks the site.",
+   "kind": "Encyclopedia"
+  },
+  "rcs": {
+   "name": "Royal College of Surgeons of England",
+   "title": "Sake Dean Mahomed and the benefits of shampooing",
+   "url": "https://www.rcseng.ac.uk/library-and-publications/library/blog/sake-dean-mahomed-and-the-benefits-of-shampooing",
+   "note": "Captain Godfrey Baker took him in; the London restaurant (1810) failed; his 1826 book printed patients' letters of thanks.",
+   "kind": "Library"
+  },
+  "ucp": {
+   "name": "University of California Press",
+   "title": "The Travels of Dean Mahomet",
+   "url": "https://www.ucpress.edu/flyer/books/the-travels-of-dean-mahomet/paper",
+   "note": "His years as camp-follower and officer in the Company's army, 1769 to 1784.",
+   "kind": "Book"
+  },
+  "whc": {
+   "name": "World History Connected",
+   "title": "Michael H. Fisher on Dean Mahomet",
+   "url": "https://journals.gmu.edu/whc/article/download/4599/2559?inline=1",
+   "note": "The 1794 Travels was the first book written and published in English by an Indian; describes the army's campaigns across north India.",
+   "kind": "Journal"
+  },
+  "jstor": {
+   "name": "JSTOR Daily",
+   "title": "Dean Mahomet, travel writer and border-crosser",
+   "url": "https://daily.jstor.org/dean-mahomet-travel-writer-border-crosser",
+   "note": "The 1794 Travels is usually cited as the first work in English by an Indian author.",
+   "kind": "Magazine"
+  },
+  "bangla": {
+   "name": "Banglapedia",
+   "title": "Deen Mahomed, Sake",
+   "url": "https://en.banglapedia.org/index.php/Deen_Mahomed,_Sake",
+   "note": "Published in Cork in 1794; moved to a smaller establishment in 1841 and was almost forgotten when he died in 1851.",
+   "kind": "Encyclopedia"
+  },
+  "atlas": {
+   "name": "Atlas Obscura",
+   "title": "Sake Dean Mahomed plaque",
+   "url": "https://www.atlasobscura.com/places/sake-dean-mahomed-plaque",
+   "note": "Hindoostane Coffee House, London's first curry restaurant, opened in 1810; George IV and William IV were patrons of his spa.",
+   "kind": "Article"
+  },
+  "bm": {
+   "name": "Brighton Museums",
+   "title": "Sake Dean Mahomed, Regency entrepreneur",
+   "url": "https://brightonmuseums.org.uk/?p=4476",
+   "note": "Arrived in Brighton in 1814 and opened indoor baths offering shampooing with Indian oils.",
+   "kind": "Museum"
+  },
+  "scroll": {
+   "name": "Scroll.in",
+   "title": "How an Indian took shampooing to England",
+   "url": "https://scroll.in/article/768015/how-an-indian-took-shampooing-to-england",
+   "note": "The family set up as bathhouse keepers in Brighton in 1814; he advertised as a Shampooing Surgeon and printed cases he had treated.",
+   "kind": "News"
+  },
+  "wikimass": {
+   "name": "Wikipedia",
+   "title": "Shampoo (massage)",
+   "url": "https://en.wikipedia.org/wiki/Shampoo_(massage)",
+   "note": "Champi as therapeutic massage in Brighton; appointed shampooing surgeon to George IV and William IV.",
+   "kind": "Encyclopedia"
+  },
+  "bs1": {
+   "name": "Business Standard",
+   "title": "The Indian grope trick",
+   "url": "https://www.business-standard.com/article/specials/the-indian-grope-trick-198082201044_1.html",
+   "note": "George IV and then William IV patronised the baths; Victoria never did.",
+   "kind": "News"
+  },
+  "sab": {
+   "name": "South Asian Britain",
+   "title": "Sake Dean Mahomed",
+   "url": "https://southasianbritain.org/people/sake-dean-mahomed/",
+   "note": "Brighton's fashion faded after Victoria's accession and the baths closed in 1841.",
+   "kind": "Archive"
+  },
+  "ourstory": {
+   "name": "Brighton Ourstory",
+   "title": "Black history in Brighton",
+   "url": "https://www.brightonourstory.co.uk/newsletters/summer05/black.htm",
+   "note": "He died on 24 February 1851, aged 91, two months after his wife Jane.",
+   "kind": "Archive"
+  },
+  "aramco": {
+   "name": "AramcoWorld",
+   "title": "The Shampooing Surgeon of Brighton",
+   "url": "https://www.aramcoworld.com/articles/2018/the-shampooing-surgeon-of-brighton",
+   "note": "The Queen's Hotel now stands on the site of Mahomed's Baths.",
+   "kind": "Magazine"
+  },
+  "handwiki": {
+   "name": "HandWiki",
+   "title": "Shampoo",
+   "url": "https://handwiki.org/wiki/Medicine:Shampoo",
+   "note": "The wash-the-hair meaning of shampoo was first recorded in 1860.",
+   "kind": "Encyclopedia"
+  },
+  "refsh": {
+   "name": "Reference.org",
+   "title": "Shampoo",
+   "url": "https://reference.org/facts/shampoo/ww9bFmT2",
+   "note": "Early English stylists boiled shaved soap in water and added herbs for shine and fragrance.",
+   "kind": "Encyclopedia"
+  },
+  "henkel": {
+   "name": "Henkel",
+   "title": "A journey through the history of Schwarzkopf",
+   "url": "https://henkel.com/spotlight/innovation/2026-08-11-every-hairstyle-has-its-moment-the-brand-remains-2214026",
+   "note": "Hans Schwarzkopf launched a powdered shampoo in 1903 at 20 pfennigs a sachet.",
+   "kind": "Company"
+  },
+  "dahlem": {
+   "name": "Stiftung Domäne Dahlem",
+   "title": "Schwarzkopf shampoo box (museum object)",
+   "url": "https://berlin.museum-digital.de/pdf/object/4521.pdf?lang=en",
+   "note": "The 1903 powder sold in 20-pfennig paper sachets; liquid washes followed from 1927.",
+   "kind": "Museum"
+  },
+  "standard": {
+   "name": "Der Standard",
+   "title": "Schwarzkopf: 111 black heads",
+   "url": "https://www.derstandard.at/story/1250691789611/schwarzkopf-111-schwarze-koepfe",
+   "note": "Schwarzkopf brought out a liquid shampoo in 1927.",
+   "kind": "News"
+  },
+  "si": {
+   "name": "Smithsonian NMAH",
+   "title": "Royal Drene Shampoo",
+   "url": "https://si.edu/object/royal-drene-shampoo:nmah_209436",
+   "note": "Procter & Gamble's Drene, introduced in the mid-1930s, was the first modern synthetic, soap-free shampoo.",
+   "kind": "Museum"
+  },
+  "nb": {
+   "name": "NewBeauty",
+   "title": "The evolution of shampoo",
+   "url": "https://www.newbeauty.com/the-evolution-of-shampoo",
+   "note": "Dates Drene to 1934 and links its synthetic surfactants to today's formulas.",
+   "kind": "Magazine"
+  },
+  "bschik": {
+   "name": "Business Standard",
+   "title": "Chik mate",
+   "url": "https://www.business-standard.com/article/management/chik-mate-103060301078_1.html",
+   "note": "Chik launched in 1983; shampoo use in India was under one household in five at the time; five empties bought a free sachet.",
+   "kind": "News"
+  },
+  "mm": {
+   "name": "Madras Musings",
+   "title": "The man behind the sachet revolution in India",
+   "url": "https://madrasmusings.com/vol-30-no-17/the-man-behind-the-sachet-revolution-in-india/",
+   "note": "Chinni Krishnan of Cuddalore brought the sachet to the Indian market; his sons made Velvette famous.",
+   "kind": "Magazine"
+  },
+  "ys": {
+   "name": "YourStory",
+   "title": "Chinni Krishnan, Legend of Disruption",
+   "url": "https://cwv.yourstory.com/2018/12/chinni-krishnan-legend-disruption-yourstory",
+   "note": "Credits Chinni Krishnan with the sachet idea in the late 1970s.",
+   "kind": "News"
+  },
+  "bsck": {
+   "name": "Business Standard",
+   "title": "CavinKare does it again",
+   "url": "https://www.business-standard.com/article/management/cavinkare-does-it-again-112101200675_1.html",
+   "note": "C K Ranganathan's cheap Chik sachets pushed multinationals toward India's low-income market.",
+   "kind": "News"
+  },
+  "wl": {
+   "name": "The Weekend Leader",
+   "title": "The giant killer",
+   "url": "https://www.theweekendleader.com/Success/2685/the-giant-killer.html",
+   "note": "Chik, named after Chinni Krishnan, launched in 1983 priced under a rupee a sachet.",
+   "kind": "News"
+  },
+  "bsex": {
+   "name": "Business Standard",
+   "title": "Sachet king moves to shed regional tag",
+   "url": "https://www.business-standard.com/article/management/sachet-king-moves-to-shed-regional-tag-111050200022_1.html",
+   "note": "Describes the bring-five-empty-sachets, get-one-free scheme.",
+   "kind": "News"
+  },
+  "print": {
+   "name": "ThePrint",
+   "title": "CavinKare, the true pioneer of the Middle India market",
+   "url": "https://theprint.in/pageturner/excerpt/cavinkare-shampoo-sachet-that-was-the-true-pioneer-of-middle-india-market/1209049",
+   "note": "Chik targeted rural buyers that the big companies had ignored.",
+   "kind": "Book excerpt"
+  }
+ }
+}

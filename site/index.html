@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>History Of ___?</title>
+<meta name="description" content="Everyday things, told from India's side. Every stop of every History Of episode, with the sources behind each claim, where they appear in the video, and where they happened on the map.">
+<meta name="theme-color" content="#F5C518">
+<meta property="og:type" content="website">
+<meta property="og:title" content="History Of ___?">
+<meta property="og:description" content="Everyday things, told from India's side — every claim, with its source.">
+<meta property="og:image" content="https://harikrish92.github.io/historyof/img/chai-thumb.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>try{var t=localStorage.getItem('ho-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#home" aria-label="History Of ___? home">
+    <img src="img/logo.png" width="40" height="40" alt="">
+    <span>History Of <span class="blank">___</span><span class="qm">?</span></span></a>
+  <button class="iconbtn theme-m" id="theme" aria-label="Switch light or dark theme" title="Light / dark"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+  <nav aria-label="Main">
+    <a href="#home" data-nav="home">Line</a>
+    <span id="nav-eps" style="display:contents"></span>
+    <a href="#atlas" data-nav="atlas">Atlas</a>
+    <a href="#about" data-nav="about">About</a>
+    
+  </nav>
+</div><div class="progress" id="progress"></div></header>
+
+<!-- ================= HOME ================= -->
+<main id="home-view">
+  <section class="band"><div class="wrap hero">
+    <div>
+      <span class="eyebrow">A weekly stick-figure history channel</span>
+      <h1>History Of<br><span id="slot" aria-live="polite"></span><span class="qm">?</span></h1>
+      <p class="champ" id="champ"></p>
+      <p class="pitch"><b>Everyday things, told from India's side.</b> Each episode rides one everyday thing through its key dates. Every claim has a source, and this site shows you exactly where it's used: at which stop, at which second of the video, and where on the map.</p>
+      <div class="cta"><a class="btn main" id="hero-btn" href="#chai">Board the train →</a><a class="btn" href="#atlas">Open the source atlas</a></div>
+    </div>
+    <div class="dep" role="region" aria-label="Departures board: episodes">
+      <div class="dep-head"><b>DEPARTURES</b><span class="clock">IST<span id="clock">--:--</span></span></div>
+      <div class="dep-row th" aria-hidden="true"><span>DATE</span><span>DESTINATION</span><span class="pf">PF</span><span>STATUS</span></div>
+      <div id="dep-rows"></div>
+      <div class="dep-foot">New departures every Sunday at 19:30 IST</div>
+    </div>
+  </div></section>
+
+  <section class="band" style="padding-top:0"><div class="wrap">
+    <span class="eyebrow">Pick your ticket</span>
+    <h2>The line so far</h2>
+    <p class="lede">Swipe, drag or use the arrows. Each ticket is one episode: its stops, its sources and the story behind it.</p>
+    <div class="cf" id="cf" tabindex="0" aria-roledescription="carousel" aria-label="Episodes">
+      <div class="cf-track" id="cf-track"></div>
+      <div class="cf-nav"><button class="btn sm" id="cf-prev" aria-label="Previous episode">←</button><div class="cf-dots" id="cf-dots"></div><button class="btn sm" id="cf-next" aria-label="Next episode">→</button></div>
+    </div>
+  </div></section>
+
+  <section class="band" id="atlas-sec" style="background:var(--bg2);border-block:3px solid var(--line)"><div class="wrap">
+    <span class="eyebrow">Where it happened</span>
+    <h2>The source atlas</h2>
+    <p class="lede">Every place every episode stops at. Tap a pin to see what happened there, which sources back it, and jump straight to that stop.</p>
+    <div class="map-grid">
+      <div><div class="mapbox" id="atlas-map"></div><div class="legend" id="atlas-legend"></div></div>
+      <div class="placecard" id="atlas-card"><span class="eyebrow">Tap a pin</span><h3>Pick a place</h3><p class="lede" style="margin:0">London, Assam, Brighton, Cuddalore… each pin is a place where one of our stories stopped.</p></div>
+    </div>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <span class="eyebrow">By the numbers</span>
+    <h2>Every claim has a ticket</h2>
+    <div class="stats" id="stats"></div>
+  </div></section>
+
+  <section class="band" id="about-sec" style="padding-top:0"><div class="wrap" style="max-width:820px">
+    <span class="eyebrow">About</span>
+    <h2>Who drives this train</h2>
+    <p>History Of is made by Krish. Episodes are 5 to 6 minutes, in English, with stick figures and one accent colour per topic. Hard chapters such as wars or forced labour are told plainly and briefly, followed by what came after.</p>
+    <p>Each episode page lists the sources behind every dated claim, with a second source where we found one. You can follow them stop by stop, second by second while you watch, or place by place on the map. If you spot a mistake, tell us in the video's comments and we'll correct the page.</p>
+  </div></section>
+</main>
+
+<!-- ================= EPISODE ================= -->
+<main id="ep-view" class="hide">
+  <section class="band" style="padding-bottom:28px"><div class="wrap ep-head">
+    <div>
+      <span class="board" id="ep-board" style="font-size:22px"></span>
+      <h1 id="ep-title"></h1>
+      <p class="intro" id="ep-intro"></p>
+      <div class="cta"><a class="btn main" id="ep-watch" href="#">Watch on YouTube</a><button class="btn" data-go="journey">Start the journey ↓</button></div>
+      <div class="facts" id="ep-facts"></div>
+    </div>
+    <div class="shot tilt" id="ep-shot"><img id="ep-thumb" alt="" width="1280" height="720"></div>
+  </div></section>
+
+  <nav class="subnav" aria-label="Episode sections"><div class="wrap" id="subnav">
+    <button data-go="journey">🚂 Journey</button>
+    <button data-go="watch">▶ Watch with sources</button>
+    <button data-go="map">🗺 Map</button>
+    <button data-go="sources">📚 All sources</button>
+    <button data-go="myths">❓ Myth or history</button>
+  </div></nav>
+
+  <section class="band" id="sec-journey"><div class="wrap">
+    <span class="eyebrow">Stop by stop</span>
+    <h2>The journey</h2>
+    <p class="turn" id="ep-turn"></p>
+    <div class="journey-tools">
+      <button class="btn sm" id="ride" aria-pressed="false">▶ Ride the line</button>
+      <span style="color:var(--soft);font-size:14px;font-weight:700">Tip: use ← → keys, swipe the scene, or tap a station.</span>
+    </div>
+    <div class="rail" id="rail"><div class="track" id="track" role="tablist" aria-label="Timeline stops"><div class="done" id="done"></div></div></div>
+    <div class="panel">
+      <div><div class="scene" id="scene"></div><div class="cap" id="scene-cap"></div></div>
+      <div class="story" id="story">
+        <div class="meta" id="st-meta"></div>
+        <h3 id="st-title"></h3>
+        <p id="st-story"></p>
+        <p class="kicker">What the sources say <span class="cnt" id="st-cnt"></span></p>
+        <div class="srcs" id="st-srcs"></div>
+        <div class="nav2"><button class="btn" id="prev">← Previous stop</button><button class="btn" id="next">Next stop →</button></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="band" id="sec-watch" style="background:var(--bg2);border-block:3px solid var(--line)"><div class="wrap">
+    <span class="eyebrow">Where in the video</span>
+    <h2>Watch with the sources</h2>
+    <p class="lede">The bar below is the whole episode, cut into its stops. Play the video and the sources for each moment appear beside it. Tap any segment to jump there.</p>
+    <div class="watch">
+      <div>
+        <div class="player" id="player"></div>
+        <div class="vt" id="vt">
+          <div class="vt-tip" id="vt-tip"></div>
+          <div class="vt-bar" id="vt-bar" role="group" aria-label="Video chapters"></div>
+          <div class="vt-ticks" id="vt-ticks"></div>
+        </div>
+      </div>
+      <div class="now" id="now"></div>
+    </div>
+  </div></section>
+
+  <section class="band" id="sec-map"><div class="wrap">
+    <span class="eyebrow">Where on the map</span>
+    <h2>The route</h2>
+    <p class="lede">Each pin is a place in the story; dashed lines are journeys inside a stop. Drag to pan, scroll or use the buttons to zoom.</p>
+    <div class="map-grid">
+      <div class="mapbox" id="ep-map"></div>
+      <div class="placecard" id="ep-place"></div>
+    </div>
+  </div></section>
+
+  <section class="band" id="sec-sources" style="padding-top:0"><div class="wrap">
+    <span class="eyebrow">The reference table</span>
+    <h2>All sources</h2>
+    <p class="lede" id="src-count"></p>
+    <div class="tools"><input id="q" type="search" placeholder="Search sources, e.g. Fortune, 1951, poster" aria-label="Search sources"><select id="fstop" aria-label="Filter by stop"><option value="">All stops</option></select></div>
+    <div class="kinds" id="kinds"></div>
+    <div class="tablebox"><table class="stack"><thead><tr><th>Source</th><th>What it supports</th><th>Where it's used</th><th>Type</th></tr></thead><tbody id="src-body"></tbody></table></div>
+  </div></section>
+
+  <section class="band" id="sec-myths" style="padding-top:0"><div class="wrap">
+    <span class="eyebrow">Test yourself</span>
+    <div class="mc-bar"><h2>Myth or history?</h2><div class="meter"><span id="m-txt">0 checked</span><span class="m"><i id="m-bar"></i></span></div></div>
+    <p class="lede">Tap a card to see what the sources say.</p>
+    <div class="mc"><div class="mc-row" id="myths"></div>
+      <div class="nav2" style="margin-top:0"><button class="btn sm" id="mc-prev" aria-label="Previous myths">←</button><button class="btn sm" id="mc-next" aria-label="More myths">→</button></div></div>
+  </div></section>
+
+  <section class="band next"><div class="wrap">
+    <div><span class="eyebrow" style="color:#141414">Next departure</span><h2 id="nx-title"></h2><p id="nx-hook" style="margin:6px 0 0;font-weight:700"></p></div>
+    <a class="btn" id="nx-btn" href="#home">All episodes</a>
+  </div></section>
+</main>
+
+<footer class="band" style="padding-block:26px"><div class="wrap"><span>History Of · stick-figure history from India's side</span><span>Sources link to their publishers. Notes on this site are our own summaries.</span></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="vendor/d3.min.js" defer></script>
+<script src="vendor/topojson-client.min.js" defer></script>
+<script src="js/scenes.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>

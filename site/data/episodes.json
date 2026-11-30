@@ -1,0 +1,9 @@
+[
+{"id": "chai", "title": "History of Chai", "hook": "How India took Britain's tea and made it its own", "date": "2026-11-29", "status": "Premieres", "youtube": "", "thumb": "img/chai-thumb.jpg", "accent": "#D9822B", "data": "data/chai.json"},
+{"id": "shampoo", "title": "History of Shampoo", "hook": "The Indian who taught Britain to wash its hair", "date": "2026-12-06", "status": "Premieres", "accent": "#5B8C3A", "youtube": "https://youtu.be/ek-WleJTytc", "thumb": "img/shampoo-thumb.jpg", "data": "data/shampoo.json"},
+{"id": "snakes-ladders", "title": "History of Snakes & Ladders", "hook": "A board game about karma, from India", "date": "2026-12-13", "status": "Coming soon", "accent": "#5B8C3A"},
+{"id": "pyjamas", "title": "History of Pyjamas", "hook": "The Hindustani word the whole world sleeps in", "date": "2026-12-20", "status": "Coming soon", "accent": "#7A5BA6"},
+{"id": "candy", "title": "History of Candy", "hook": "Where the word, and the sugar crystal, came from", "date": "2026-12-27", "status": "Coming soon", "accent": "#D9486B"},
+{"id": "buttons", "title": "History of Buttons", "hook": "One of the oldest was found in the Indus Valley", "date": "2027-01-03", "status": "Coming soon", "accent": "#8A6A3B"},
+{"id": "diamonds", "title": "History of Diamonds", "hook": "Golconda, the Koh-i-Noor and India's ancient mines", "date": "2027-01-10", "status": "Coming soon", "accent": "#4B7BA8"}
+]

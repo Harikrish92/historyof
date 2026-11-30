@@ -1,0 +1,526 @@
+{
+ "id": "chai",
+ "title": "History of Chai",
+ "subtitle": "How India took Britain's tea and made it its own",
+ "length": "5:52",
+ "intro": "A hundred years ago most Indians barely drank tea. Today India drinks most of the tea it grows. This page follows the ten stops of the episode, from an 1823 tip-off in Assam to the glass in your hand, with every source we used.",
+ "turn": "The story turns in 1930. Until then, tea was grown in India for Britain. From 1931 on, India reshapes it into chai and claims the industry as its own.",
+ "stops": [
+  {
+   "id": "s1800",
+   "year": "Early 1800s",
+   "title": "Britain's big habit",
+   "icon": "silver",
+   "t": "0:30",
+   "place": "London → Canton",
+   "story": "Britain is hooked on tea, and China is the only place to buy it. China wants silver. Britain's workaround is selling Indian opium into China, and when China pushes back the two go to war in 1839. It leaves Britain asking: what if we grew tea ourselves?",
+   "sources": [
+    "nam",
+    "mit",
+    "brit"
+   ],
+   "board": "SILVER",
+   "geo": [
+    {
+     "name": "London",
+     "lat": 51.507,
+     "lon": -0.128
+    },
+    {
+     "name": "Canton",
+     "lat": 23.13,
+     "lon": 113.26
+    }
+   ]
+  },
+  {
+   "id": "s1823",
+   "year": "1823",
+   "title": "The tip-off in Assam",
+   "icon": "bush",
+   "t": "1:02",
+   "place": "Assam",
+   "story": "Maniram Dewan, a young Assamese nobleman, tells Scottish trader Robert Bruce that the Singpho people brew a drink from a wild hill bush. The Singpho chief Bessa Gam shares plants and seeds. Calcutta's experts took years to accept it was real tea. Assam already knew.",
+   "sources": [
+    "icp",
+    "gac"
+   ],
+   "board": "ASSAM",
+   "geo": [
+    {
+     "name": "Sadiya, Assam",
+     "lat": 27.83,
+     "lon": 95.67
+    }
+   ]
+  },
+  {
+   "id": "s1839",
+   "year": "10 Jan 1839",
+   "title": "The first auction",
+   "icon": "hammer",
+   "t": "1:34",
+   "place": "London",
+   "story": "Eight chests of Assam tea go under the hammer in London for the first time and fetch record prices. When a bigger batch left Assam in 1841, a Singpho chief had made 35 of the 130 chests himself.",
+   "sources": [
+    "ita",
+    "tocklai"
+   ],
+   "board": "AUCTION",
+   "geo": [
+    {
+     "name": "London",
+     "lat": 51.507,
+     "lon": -0.128
+    }
+   ]
+  },
+  {
+   "id": "s1848",
+   "year": "1848",
+   "title": "The great tea heist",
+   "icon": "hatbox",
+   "t": "1:53",
+   "place": "China's tea country",
+   "story": "Foreigners are barred from China's tea districts, so the East India Company sends botanist Robert Fortune in disguise with his guide Wang. He gets into tea factories, survives pirates, bandits and storms, and ships thousands of plants and seeds to India along with skilled Chinese tea makers. Darjeeling's bushes are still the China type.",
+   "sources": [
+    "smith",
+    "npr",
+    "wfort",
+    "usc",
+    "wipo"
+   ],
+   "board": "HEIST",
+   "geo": [
+    {
+     "name": "Wuyi Mountains",
+     "lat": 27.72,
+     "lon": 117.68
+    },
+    {
+     "name": "Calcutta",
+     "lat": 22.57,
+     "lon": 88.36
+    }
+   ]
+  },
+  {
+   "id": "s1888",
+   "year": "1888",
+   "title": "India overtakes China",
+   "icon": "scale",
+   "t": "2:24",
+   "place": "Assam",
+   "story": "Sixty-five years after the tip-off, India sends Britain more tea than China does: about 86 million pounds against 80. The tea was grown by workers brought from central and eastern India on contracts they could not legally leave. Those penal contracts ended in 1926, and in 1951 the Plantations Labour Act gave tea workers homes, medical care, crèches and schools. Their descendants are a proud community in Assam today.",
+   "sources": [
+    "hct1",
+    "ucl",
+    "wtgc",
+    "warwick",
+    "rcl",
+    "pib",
+    "tnlab"
+   ],
+   "board": "OVERTAKE",
+   "geo": [
+    {
+     "name": "Upper Assam",
+     "lat": 26.98,
+     "lon": 94.63
+    },
+    {
+     "name": "London",
+     "lat": 51.507,
+     "lon": -0.128
+    }
+   ]
+  },
+  {
+   "id": "s1930",
+   "year": "1930",
+   "title": "The twist",
+   "icon": "ship",
+   "t": "3:08",
+   "place": "Calcutta docks",
+   "story": "After all that, India still isn't drinking it: more than 90% of the crop is shipped abroad. Then the Great Depression crashes prices, and the industry finally notices hundreds of millions of customers right where the tea grows.",
+   "sources": [
+    "print",
+    "uchi"
+   ],
+   "board": "TWIST",
+   "geo": [
+    {
+     "name": "Calcutta",
+     "lat": 22.57,
+     "lon": 88.36
+    }
+   ]
+  },
+  {
+   "id": "s1931",
+   "year": "1931",
+   "title": "C T C",
+   "icon": "rollers",
+   "t": "3:27",
+   "place": "Amgoorie estate, Assam",
+   "story": "At Amgoorie estate, planter William McKercher builds a machine that crushes, tears and curls the leaf into small, strong granules. CTC tea is cheap, bold and perfect for boiling with milk.",
+   "sources": [
+    "goodricke",
+    "harney"
+   ],
+   "board": "CTC",
+   "geo": [
+    {
+     "name": "Amgoorie estate",
+     "lat": 26.82,
+     "lon": 94.52
+    }
+   ]
+  },
+  {
+   "id": "s1935",
+   "year": "Mid-1930s",
+   "title": "The campaign India rewrote",
+   "icon": "poster",
+   "t": "3:44",
+   "place": "Railway platforms",
+   "story": "The Indian Tea Market Expansion Board runs one of India's biggest ad campaigns: free cups at Howrah station, one-pice packets, stalls on platforms, posters showing the British way to brew. Vendors boil the strong CTC with milk, sugar, ginger and cardamom instead. The industry grumbled that spices meant fewer leaves per cup. India had just invented chai.",
+   "sources": [
+    "hct2",
+    "scroll",
+    "lutg"
+   ],
+   "board": "CHAI!",
+   "geo": [
+    {
+     "name": "Howrah station",
+     "lat": 22.583,
+     "lon": 88.342
+    }
+   ]
+  },
+  {
+   "id": "s1947",
+   "year": "1947 → 2004",
+   "title": "Made in India",
+   "icon": "seal",
+   "t": "4:26",
+   "place": "Calcutta · Darjeeling",
+   "story": "With independence, a 1947 poster calls tea 100% swadeshi. Estates and companies pass into Indian hands, the Tea Board of India is set up on 1 April 1954, and in 2004 Darjeeling tea becomes the first Indian product with a geographical indication tag.",
+   "sources": [
+    "lutg",
+    "scroll",
+    "uchiah",
+    "teaboard",
+    "commerce",
+    "wdarj",
+    "mashed"
+   ],
+   "board": "SWADESHI",
+   "geo": [
+    {
+     "name": "Calcutta",
+     "lat": 22.57,
+     "lon": 88.36
+    },
+    {
+     "name": "Darjeeling",
+     "lat": 27.04,
+     "lon": 88.26
+    }
+   ]
+  },
+  {
+   "id": "snow",
+   "year": "Today",
+   "title": "The glass in your hand",
+   "icon": "glasses",
+   "t": "4:57",
+   "place": "Everywhere",
+   "story": "India grows about 1.3 billion kg of tea a year, second only to China, and drinks about 1.2 billion kg of it at home. A Singpho recipe, an Assamese tip, a botanist in disguise, generations of tea workers, and a country that made it its own. And please: chai already means tea.",
+   "sources": [
+    "loksabha",
+    "ibef",
+    "vajiram",
+    "khan"
+   ],
+   "board": "TODAY",
+   "geo": [
+    {
+     "name": "India",
+     "lat": 22.5,
+     "lon": 79.0
+    }
+   ]
+  }
+ ],
+ "myths": [
+  {
+   "q": "The British discovered Indian tea.",
+   "a": "The Singpho of Assam were already brewing it. Maniram Dewan led Robert Bruce to their chief, Bessa Gam, in 1823."
+  },
+  {
+   "q": "Indians have always drunk tea.",
+   "a": "In 1930 more than 90% of India's tea was still exported. Everyday chai took off with the 1930s campaign."
+  },
+  {
+   "q": "Masala chai is how the British taught India to drink tea.",
+   "a": "The posters showed the British way. Vendors boiled it with milk and spices instead, and the industry grumbled about it."
+  },
+  {
+   "q": "All Darjeeling tea comes from Robert Fortune's plants.",
+   "a": "China seed was planted there from 1841, and many of Fortune's plants died. Darjeeling's bushes are the China type, but not all his."
+  },
+  {
+   "q": "\"Chai tea\" is a type of tea.",
+   "a": "Chai means tea. \"Chai tea\" means tea tea."
+  }
+ ],
+ "sources": {
+  "nam": {
+   "name": "National Army Museum",
+   "title": "Opium War 1839–1842",
+   "url": "https://www.nam.ac.uk/explore/opium-war-1839-1842",
+   "note": "Britain paid for Chinese tea in silver and used Indian opium sales to fund it; the war began in 1839.",
+   "kind": "Museum"
+  },
+  "mit": {
+   "name": "MIT Visualizing Cultures",
+   "title": "The Opium Wars in China",
+   "url": "https://visualizingcultures.mit.edu/opium_wars_01/ow1_essay01.html",
+   "note": "How the tea–silver–opium triangle between Britain, India and China worked.",
+   "kind": "University"
+  },
+  "brit": {
+   "name": "Britannica",
+   "title": "First Opium War",
+   "url": "https://www.britannica.com/event/First-Opium-War",
+   "note": "Dates and causes of the 1839–42 war.",
+   "kind": "Encyclopedia"
+  },
+  "icp": {
+   "name": "Indian Culture portal (Govt of India)",
+   "title": "Bruce brothers and Assam tea",
+   "url": "https://indianculture.gov.in/snippets/bruce-brothers-and-assam-tea",
+   "note": "Maniram Dewan's role, the Singpho chief Bessa Gam, and the plants and seeds he shared.",
+   "kind": "Government"
+  },
+  "gac": {
+   "name": "Google Arts & Culture",
+   "title": "The story of Assam tea",
+   "url": "https://artsandculture.google.com/story/rgXBXxjVOWEHFw",
+   "note": "Second source for the 1823 meeting and the Singpho tea tradition.",
+   "kind": "Museum"
+  },
+  "ita": {
+   "name": "Indian Tea Association",
+   "title": "Legends",
+   "url": "https://www.indiatea.org/legends",
+   "note": "The first eight chests of Assam tea sold in London on 10 January 1839.",
+   "kind": "Industry"
+  },
+  "tocklai": {
+   "name": "Tocklai Tea Research Institute",
+   "title": "History",
+   "url": "https://tocklai.org/?p=10",
+   "note": "The 1839 auction and the 1841 batch, 35 of whose 130 chests a Singpho chief made.",
+   "kind": "Research"
+  },
+  "smith": {
+   "name": "Smithsonian Magazine",
+   "title": "The Great British Tea Heist",
+   "url": "https://www.smithsonianmag.com/history/the-great-british-tea-heist-9866709/",
+   "note": "Fortune's disguise and his trips into China's interior, which was closed to foreigners.",
+   "kind": "Magazine"
+  },
+  "npr": {
+   "name": "NPR",
+   "title": "The Scottish spy who stole China's tea empire",
+   "url": "https://www.npr.org/sections/thesalt/2015/03/10/392116370/tea-tuesdays-the-scottish-spy-who-stole-chinas-tea-empire",
+   "note": "Pirates, bandits, disease and storms on Fortune's journey.",
+   "kind": "News"
+  },
+  "wfort": {
+   "name": "Wikipedia",
+   "title": "Robert Fortune",
+   "url": "https://en.wikipedia.org/wiki/Robert_Fortune",
+   "note": "Plants and skilled Chinese tea makers sent on to India.",
+   "kind": "Encyclopedia"
+  },
+  "usc": {
+   "name": "Undiscovered Scotland",
+   "title": "Robert Fortune biography",
+   "url": "https://www.undiscoveredscotland.co.uk/usbiography/f/robertfortune.html",
+   "note": "Second source for Fortune's shipments to India.",
+   "kind": "Biography"
+  },
+  "wipo": {
+   "name": "WIPO",
+   "title": "Darjeeling tea case study",
+   "url": "https://www.wipo.int/web/ip-advantage/w/stories/managing-the-challenges-of-the-protection-and-enforcement-of-intellectual-property-rights",
+   "note": "Darjeeling bushes are a Chinese-type hybrid; how the Darjeeling name is protected.",
+   "kind": "International body"
+  },
+  "hct1": {
+   "name": "History of Ceylon Tea",
+   "title": "How chai arrived in India 170 years ago",
+   "url": "https://www.historyofceylontea.com/ceylon-publications/ceylon-tea-articles/how-chai-arrived-in-india-170-years-ago.html",
+   "note": "Quotes A. K. Chatterjee: in 1888 India's tea exports to Britain passed China's, 86m lb vs 80m lb.",
+   "kind": "Archive"
+  },
+  "ucl": {
+   "name": "UCL (Lally)",
+   "title": "Tea, academic paper",
+   "url": "https://discovery.ucl.ac.uk/10167188/1/Lally_LALLY%20-%20Tea%20v.3.pdf",
+   "note": "Second source for India overtaking China in the British market.",
+   "kind": "University"
+  },
+  "wtgc": {
+   "name": "Wikipedia",
+   "title": "Tea-garden community",
+   "url": "https://en.wikipedia.org/wiki/Tea-garden_community",
+   "note": "Workers brought from central and eastern India; the community in Assam today.",
+   "kind": "Encyclopedia"
+  },
+  "warwick": {
+   "name": "University of Warwick, CAGE",
+   "title": "Working paper on Assam tea labour",
+   "url": "https://warwick.ac.uk/fac/soc/economics/research/centres/cage/manage/publications/177-2013_gupta.pdf",
+   "note": "How the binding labour contracts worked.",
+   "kind": "University"
+  },
+  "rcl": {
+   "name": "Royal Commission on Labour in India",
+   "title": "Report (1931)",
+   "url": "https://digi.econbiz.de/viewer/fullscreen/1850495947/391/",
+   "note": "The penal-contract Act was repealed in 1923, with effect from 1926.",
+   "kind": "Primary source"
+  },
+  "pib": {
+   "name": "PIB, Ministry of Labour",
+   "title": "Plantations Labour Act, 1951",
+   "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1696814",
+   "note": "Housing, medical care, crèches and education for plantation workers.",
+   "kind": "Government"
+  },
+  "tnlab": {
+   "name": "Tamil Nadu Labour Department",
+   "title": "Plantations Labour Act",
+   "url": "https://labour.tn.gov.in/centralacts_plantations_labour.php",
+   "note": "Second source for the 1951 Act's provisions.",
+   "kind": "Government"
+  },
+  "print": {
+   "name": "ThePrint",
+   "title": "How the British used railways and free cups to make Indians tea drinkers",
+   "url": "https://theprint.in/pageturner/excerpt/how-british-used-indian-railways-free-cups-women-to-make-indians-tea-drinkers/711106",
+   "note": "Excerpt from A. K. Chatterjee: most of the crop was still exported by 1930, and the Depression turned the industry to India.",
+   "kind": "News"
+  },
+  "uchi": {
+   "name": "University of Chicago, Tableau",
+   "title": "On Philip Lutgendorf's chai research",
+   "url": "https://tableau.uchicago.edu/comment/67326",
+   "note": "Second source for the shift to selling tea inside India.",
+   "kind": "University"
+  },
+  "goodricke": {
+   "name": "Goodricke",
+   "title": "Amgoorie tea estate",
+   "url": "https://www.goodricke.com/tea-garden/assam/amgoorie",
+   "note": "The estate where William McKercher developed CTC in 1931.",
+   "kind": "Industry"
+  },
+  "harney": {
+   "name": "Harney & Sons",
+   "title": "What is CTC?",
+   "url": "https://www.harney.com/blogs/news/what-is-ctc",
+   "note": "Crush, tear, curl: how CTC tea is made and why it brews strong.",
+   "kind": "Industry"
+  },
+  "hct2": {
+   "name": "History of Ceylon Tea",
+   "title": "How the British used Indian railways and free cups",
+   "url": "https://www.historyofceylontea.com/ceylon-publications/ceylon-tea-articles/how-british-used-indian-railways-free-cups-women-to-make-indians-tea-drinkers.html",
+   "note": "The ITMEB campaign: free cups at Howrah, one-pice packets, platform stalls, brewing posters.",
+   "kind": "Archive"
+  },
+  "scroll": {
+   "name": "Scroll.in",
+   "title": "How India learned to drink tea",
+   "url": "https://scroll.in/article/683453/the-",
+   "note": "Second source for the campaign and the 1947 swadeshi poster.",
+   "kind": "News"
+  },
+  "lutg": {
+   "name": "Lafayette College archive (Lutgendorf)",
+   "title": "Chai bibliography and posters",
+   "url": "https://exhibits.lafayette.edu/s/mate/page/bibliography_chai",
+   "note": "Philip Lutgendorf's work on chai: the 1947 'Tea is 100% Swadeshi' poster and the industry's dislike of spiced, milky tea.",
+   "kind": "University"
+  },
+  "uchiah": {
+   "name": "UChicago Arts & Humanities",
+   "title": "The triumph of tea",
+   "url": "https://artshumanities.uchicago.edu/news/triumph-tea",
+   "note": "Estates and companies passing into Indian hands after independence.",
+   "kind": "University"
+  },
+  "teaboard": {
+   "name": "Tea Board of India",
+   "title": "About the Board",
+   "url": "https://www.teaboard.gov.in/ShowRTI.aspx?lnk_no=6",
+   "note": "Set up on 1 April 1954 under the Tea Act, 1953.",
+   "kind": "Government"
+  },
+  "commerce": {
+   "name": "Ministry of Commerce",
+   "title": "Tea Board",
+   "url": "https://www.commerce.gov.in/?p=3424",
+   "note": "Second source for the Tea Board's founding.",
+   "kind": "Government"
+  },
+  "wdarj": {
+   "name": "Wikipedia",
+   "title": "Darjeeling tea",
+   "url": "https://en.wikipedia.org/wiki/Darjeeling_tea",
+   "note": "Darjeeling tea became India's first GI-tagged product in 2004.",
+   "kind": "Encyclopedia"
+  },
+  "mashed": {
+   "name": "Mashed",
+   "title": "The untold truth of Darjeeling tea",
+   "url": "https://mashed.com/862835/the-untold-truth-of-darjeeling-tea",
+   "note": "Second source for the 2004 GI tag.",
+   "kind": "Magazine"
+  },
+  "loksabha": {
+   "name": "Ministry of Commerce (Lok Sabha answer)",
+   "title": "Tea production, March 2025",
+   "url": "https://www.commerce.gov.in/wp-content/uploads/2025/03/LS-USQ-No.4029-dated.-25.03.2025.pdf",
+   "note": "India is the world's second-largest tea producer.",
+   "kind": "Government"
+  },
+  "ibef": {
+   "name": "IBEF",
+   "title": "Indian tea industry",
+   "url": "https://www.ibef.org/exports/indian-tea-industry",
+   "note": "Second source for India's rank as a producer.",
+   "kind": "Government"
+  },
+  "vajiram": {
+   "name": "Vajiram & Ravi",
+   "title": "Indian tea sector",
+   "url": "https://vajiramandravi.com/current-affairs/indian-tea-sector/",
+   "note": "2024: about 1.30 bn kg produced and 1.22 bn kg drunk at home (rounded).",
+   "kind": "Summary"
+  },
+  "khan": {
+   "name": "Khan Global Studies",
+   "title": "Indian tea sector",
+   "url": "https://currentaffairs.khanglobalstudies.com/indian-tea-sector/",
+   "note": "Second source for the 2024 figures.",
+   "kind": "Summary"
+  }
+ }
+}
