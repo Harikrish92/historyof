@@ -30,7 +30,8 @@
     {
      "name": "India",
      "lat": 22.5,
-     "lon": 79.0
+     "lon": 79.0,
+     "country": "India"
     }
    ]
   },
@@ -56,12 +57,14 @@
     {
      "name": "Calcutta",
      "lat": 22.57,
-     "lon": 88.36
+     "lon": 88.36,
+     "country": "India"
     },
     {
      "name": "London",
      "lat": 51.507,
-     "lon": -0.128
+     "lon": -0.128,
+     "country": "United Kingdom"
     }
    ]
   },
@@ -91,12 +94,14 @@
     {
      "name": "Patna",
      "lat": 25.59,
-     "lon": 85.14
+     "lon": 85.14,
+     "country": "India"
     },
     {
      "name": "Cork",
      "lat": 51.9,
-     "lon": -8.47
+     "lon": -8.47,
+     "country": "Ireland"
     }
    ]
   },
@@ -126,12 +131,14 @@
     {
      "name": "London",
      "lat": 51.507,
-     "lon": -0.128
+     "lon": -0.128,
+     "country": "United Kingdom"
     },
     {
      "name": "Brighton",
      "lat": 50.82,
-     "lon": -0.14
+     "lon": -0.14,
+     "country": "United Kingdom"
     }
    ]
   },
@@ -160,7 +167,8 @@
     {
      "name": "Brighton",
      "lat": 50.82,
-     "lon": -0.14
+     "lon": -0.14,
+     "country": "United Kingdom"
     }
    ]
   },
@@ -188,7 +196,8 @@
     {
      "name": "London",
      "lat": 51.507,
-     "lon": -0.128
+     "lon": -0.128,
+     "country": "United Kingdom"
     }
    ]
   },
@@ -215,7 +224,8 @@
     {
      "name": "Berlin",
      "lat": 52.52,
-     "lon": 13.4
+     "lon": 13.4,
+     "country": "Germany"
     }
    ]
   },
@@ -242,12 +252,14 @@
     {
      "name": "Cincinnati",
      "lat": 39.1,
-     "lon": -84.51
+     "lon": -84.51,
+     "country": "United States"
     },
     {
      "name": "India",
      "lat": 22.5,
-     "lon": 79.0
+     "lon": 79.0,
+     "country": "India"
     }
    ]
   },
@@ -278,7 +290,8 @@
     {
      "name": "Cuddalore",
      "lat": 11.75,
-     "lon": 79.77
+     "lon": 79.77,
+     "country": "India"
     }
    ]
   }

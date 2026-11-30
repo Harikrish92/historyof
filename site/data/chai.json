@@ -24,12 +24,14 @@
     {
      "name": "London",
      "lat": 51.507,
-     "lon": -0.128
+     "lon": -0.128,
+     "country": "United Kingdom"
     },
     {
      "name": "Canton",
      "lat": 23.13,
-     "lon": 113.26
+     "lon": 113.26,
+     "country": "China"
     }
    ]
   },
@@ -50,7 +52,8 @@
     {
      "name": "Sadiya, Assam",
      "lat": 27.83,
-     "lon": 95.67
+     "lon": 95.67,
+     "country": "India"
     }
    ]
   },
@@ -71,7 +74,8 @@
     {
      "name": "London",
      "lat": 51.507,
-     "lon": -0.128
+     "lon": -0.128,
+     "country": "United Kingdom"
     }
    ]
   },
@@ -95,12 +99,14 @@
     {
      "name": "Wuyi Mountains",
      "lat": 27.72,
-     "lon": 117.68
+     "lon": 117.68,
+     "country": "China"
     },
     {
      "name": "Calcutta",
      "lat": 22.57,
-     "lon": 88.36
+     "lon": 88.36,
+     "country": "India"
     }
    ]
   },
@@ -126,12 +132,14 @@
     {
      "name": "Upper Assam",
      "lat": 26.98,
-     "lon": 94.63
+     "lon": 94.63,
+     "country": "India"
     },
     {
      "name": "London",
      "lat": 51.507,
-     "lon": -0.128
+     "lon": -0.128,
+     "country": "United Kingdom"
     }
    ]
   },
@@ -152,7 +160,8 @@
     {
      "name": "Calcutta",
      "lat": 22.57,
-     "lon": 88.36
+     "lon": 88.36,
+     "country": "India"
     }
    ]
   },
@@ -173,7 +182,8 @@
     {
      "name": "Amgoorie estate",
      "lat": 26.82,
-     "lon": 94.52
+     "lon": 94.52,
+     "country": "India"
     }
    ]
   },
@@ -195,7 +205,8 @@
     {
      "name": "Howrah station",
      "lat": 22.583,
-     "lon": 88.342
+     "lon": 88.342,
+     "country": "India"
     }
    ]
   },
@@ -221,12 +232,14 @@
     {
      "name": "Calcutta",
      "lat": 22.57,
-     "lon": 88.36
+     "lon": 88.36,
+     "country": "India"
     },
     {
      "name": "Darjeeling",
      "lat": 27.04,
-     "lon": 88.26
+     "lon": 88.26,
+     "country": "India"
     }
    ]
   },
@@ -249,7 +262,8 @@
     {
      "name": "India",
      "lat": 22.5,
-     "lon": 79.0
+     "lon": 79.0,
+     "country": "India"
     }
    ]
   }
