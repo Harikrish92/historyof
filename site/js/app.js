@@ -159,9 +159,51 @@ function renderHero() {
   setInterval(() => { if (document.hidden || views.home.classList.contains('hide')) return; i = (i + 1) % words.length; flap(slot, words[i], { stagger: true }); }, 3200);
 }
 
+/* ---- episodes menu: grows with the line (search + groups + scroll) ---- */
 function renderNav() {
-  $('#nav-eps').innerHTML = EPS.filter(e => e.data).map(e => `<a href="#${esc(e.id)}" data-nav="${esc(e.id)}">${esc(topic(e))}</a>`).join('');
+  const now = new Date();
+  const row = e => {
+    const i = EPS.indexOf(e), d = DATA[e.id], [st, cls] = status(e);
+    // search text includes stop years and places so "1983" or "Assam" finds the episode
+    const extra = d ? d.stops.map(s => s.year + ' ' + s.place + ' ' + s.title).join(' ') : '';
+    const body = `<span class="em-pf" style="--tk:${esc(e.accent || '#D9822B')}">${String(i + 1).padStart(2, '0')}</span>
+      <span class="em-t"><b>${esc(topic(e))}</b><small>${esc(e.hook)}</small></span>
+      <span class="em-m"><span class="st ${cls}">${st}</span><small>${esc(fmtDate(e.date))}</small></span>`;
+    return d ? `<a class="em-row" href="#${esc(e.id)}" data-id="${esc(e.id)}" data-s="${esc((e.title + ' ' + e.hook + ' ' + extra).toLowerCase())}">${body}</a>`
+             : `<div class="em-row soon" data-s="${esc((e.title + ' ' + e.hook).toLowerCase())}" aria-disabled="true">${body}</div>`;
+  };
+  const on = EPS.filter(e => e.data && premiere(e.date) <= now).reverse(), up = EPS.filter(e => !(e.data && premiere(e.date) <= now));
+  $('#em-list').innerHTML = (on.length ? `<div class="em-g"><h4>On the line <span>${on.length}</span></h4>${on.map(row).join('')}</div>` : '') +
+    (up.length ? `<div class="em-g"><h4>Coming up <span>${up.length}</span></h4>${up.map(row).join('')}</div>` : '') +
+    '<p class="em-none" hidden>No episode matches that. Try another word.</p>';
+  $('#em-count').textContent = `${EPS.length} episodes · ${EPS.filter(e => e.data).length} with pages`;
 }
+const emBtn = $('#ep-btn'), em = $('#epmenu');
+function emOpen(open) {
+  if (open === undefined) open = em.hidden;
+  em.hidden = !open; $('#em-scrim').hidden = !open; emBtn.setAttribute('aria-expanded', open);
+  document.body.classList.toggle('em-lock', open && innerWidth < 600);
+  if (open) { $('#em-q').value = ''; emFilter(); setTimeout(() => (innerWidth >= 600 ? $('#em-q') : $('#em-x')).focus(), 30); const c = $('.em-row.cur', em); if (c) c.scrollIntoView({ block: 'nearest' }); }
+}
+function emFilter() {
+  const q = $('#em-q').value.trim().toLowerCase(); let n = 0;
+  $$('.em-row', em).forEach(r => { const hit = !q || q.split(/\s+/).every(w => r.dataset.s.includes(w)); r.hidden = !hit; n += hit; });
+  $$('.em-g', em).forEach(g => { g.hidden = !$$('.em-row', g).some(r => !r.hidden); });
+  $('.em-none', em).hidden = n > 0;
+}
+emBtn.addEventListener('click', () => emOpen());
+$('#em-x').addEventListener('click', () => { emOpen(false); emBtn.focus(); });
+$('#em-scrim').addEventListener('click', () => emOpen(false));
+$('#em-q').addEventListener('input', emFilter);
+em.addEventListener('click', e => { if (e.target.closest('a')) emOpen(false); });
+document.addEventListener('click', e => { if (!em.hidden && !em.contains(e.target) && !emBtn.contains(e.target)) emOpen(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !em.hidden) { emOpen(false); emBtn.focus(); } });
+em.addEventListener('keydown', e => {
+  const rows = $$('a.em-row', em).filter(r => !r.hidden), i = rows.indexOf(document.activeElement);
+  if (e.key === 'ArrowDown') { e.preventDefault(); const r = rows[i + 1] || rows[0]; if (r) r.focus(); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); if (i <= 0) $('#em-q').focus(); else rows[i - 1].focus(); }
+  else if (e.key === 'Enter' && document.activeElement.id === 'em-q' && rows[0]) { location.hash = rows[0].getAttribute('href'); emOpen(false); }
+});
 
 function renderStats() {
   const live = EPS.filter(e => DATA[e.id]);
@@ -461,6 +503,8 @@ async function route() {
   const [h, sub] = (decodeURIComponent(location.hash.slice(1)) || 'home').split('/');
   const meta = EPS.find(e => e.id === h && e.data);
   $$('.top nav a').forEach(a => a.toggleAttribute('aria-current', a.dataset.nav === (meta ? meta.id : h)));
+  emBtn.toggleAttribute('aria-current', !!meta); $('#ep-cur').textContent = meta ? topic(meta) : '';
+  $$('.em-row', em).forEach(r => r.classList.toggle('cur', !!meta && r.dataset.id === meta.id));
   if (meta) {
     views.home.classList.add('hide'); views.ep.classList.remove('hide');
     document.title = meta.title + ' · History Of ___?';

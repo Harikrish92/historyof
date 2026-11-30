@@ -26,12 +26,19 @@
   <button class="iconbtn theme-m" id="theme" aria-label="Switch light or dark theme" title="Light / dark"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
   <nav aria-label="Main">
     <a href="#home" data-nav="home">Line</a>
-    <span id="nav-eps" style="display:contents"></span>
+    <button class="navbtn" id="ep-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="epmenu">Episodes <span class="cur" id="ep-cur"></span><span class="caret" aria-hidden="true">▾</span></button>
     <a href="#departures" data-nav="departures">Departures</a>
     <a href="#about" data-nav="about">About</a>
     
   </nav>
-</div><div class="progress" id="progress"></div></header>
+</div><div class="progress" id="progress"></div>
+</header>
+<div class="epmenu" id="epmenu" role="dialog" aria-label="All episodes" hidden>
+  <div class="em-head"><input type="search" id="em-q" placeholder="Find an episode, e.g. diamonds, 1983, Assam" aria-label="Find an episode" autocomplete="off"><button class="em-x" id="em-x" aria-label="Close menu">✕</button></div>
+  <div class="em-list" id="em-list"></div>
+  <div class="em-foot"><span id="em-count"></span><a href="#departures">Departures board →</a></div>
+</div>
+<div class="em-scrim" id="em-scrim" hidden></div>
 
 <!-- ================= HOME ================= -->
 <main id="home-view">

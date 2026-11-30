@@ -7,6 +7,7 @@ Live site (after Pages is enabled): https://harikrish92.github.io/historyof/
 
 ## What's on the site
 
+- **Episodes menu**: one searchable menu in the top bar (grouped into *On the line* and *Coming up*, scrolls as the list grows); on phones it opens as a bottom sheet. Episodes added to `episodes.json` appear in it automatically.
 - **Departures board + ticket**: every episode on a split-flap board with a live IST clock; tap a row to see its ticket (stops, sources, premiere countdown).
 - **Episode pages** (`#chai`, `#shampoo`, deep links like `#chai/s1848`):
   - **Journey**: a train rides the line between stops; swipe, use arrow keys, or press *Ride the line*.
