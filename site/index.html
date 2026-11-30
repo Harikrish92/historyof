@@ -27,7 +27,7 @@
   <nav aria-label="Main">
     <a href="#home" data-nav="home">Line</a>
     <span id="nav-eps" style="display:contents"></span>
-    <a href="#atlas" data-nav="atlas">Atlas</a>
+    <a href="#departures" data-nav="departures">Departures</a>
     <a href="#about" data-nav="about">About</a>
     
   </nav>
@@ -40,34 +40,25 @@
       <span class="eyebrow">A weekly stick-figure history channel</span>
       <h1>History Of<br><span id="slot" aria-live="polite"></span><span class="qm">?</span></h1>
       <p class="champ" id="champ"></p>
-      <p class="pitch"><b>Everyday things, told from India's side.</b> Each episode rides one everyday thing through its key dates. Every claim has a source, and this site shows you exactly where it's used: at which stop, at which second of the video, and where on the map.</p>
-      <div class="cta"><a class="btn main" id="hero-btn" href="#chai">Board the train →</a><a class="btn" href="#atlas">Open the source atlas</a></div>
+      <p class="pitch"><b>Everyday things, told from India's side.</b> Each episode rides one everyday thing through its key dates. Every claim has a source, and this site shows you exactly where it's used: at which stop, at which second of the video, and in which place.</p>
+      <div class="cta"><a class="btn main" id="hero-btn" href="#chai">Board the train →</a><a class="btn" href="#departures">See all departures</a></div>
     </div>
-    <div class="dep" role="region" aria-label="Departures board: episodes">
-      <div class="dep-head"><b>DEPARTURES</b><span class="clock">IST<span id="clock">--:--</span></span></div>
-      <div class="dep-row th" aria-hidden="true"><span>DATE</span><span>DESTINATION</span><span class="pf">PF</span><span>STATUS</span></div>
-      <div id="dep-rows"></div>
-      <div class="dep-foot">New departures every Sunday at 19:30 IST</div>
-    </div>
+    <div><a class="shot tilt hero-shot" id="hero-shot" href="#chai"><img id="hero-img" src="img/chai-thumb.jpg" alt="" width="1280" height="720"><span class="hero-play" id="hero-play">▶ Now showing</span></a>
+      <p class="cap" id="hero-cap"></p></div>
   </div></section>
 
-  <section class="band" style="padding-top:0"><div class="wrap">
-    <span class="eyebrow">Pick your ticket</span>
-    <h2>The line so far</h2>
-    <p class="lede">Swipe, drag or use the arrows. Each ticket is one episode: its stops, its sources and the story behind it.</p>
-    <div class="cf" id="cf" tabindex="0" aria-roledescription="carousel" aria-label="Episodes">
-      <div class="cf-track" id="cf-track"></div>
-      <div class="cf-nav"><button class="btn sm" id="cf-prev" aria-label="Previous episode">←</button><div class="cf-dots" id="cf-dots"></div><button class="btn sm" id="cf-next" aria-label="Next episode">→</button></div>
-    </div>
-  </div></section>
-
-  <section class="band" id="atlas-sec" style="background:var(--bg2);border-block:3px solid var(--line)"><div class="wrap">
-    <span class="eyebrow">Where it happened</span>
-    <h2>The source atlas</h2>
-    <p class="lede">Every place every episode stops at. Tap a pin to see what happened there, which sources back it, and jump straight to that stop.</p>
-    <div class="map-grid">
-      <div><div class="mapbox" id="atlas-map"></div><div class="legend" id="atlas-legend"></div></div>
-      <div class="placecard" id="atlas-card"><span class="eyebrow">Tap a pin</span><h3>Pick a place</h3><p class="lede" style="margin:0">London, Assam, Brighton, Cuddalore… each pin is a place where one of our stories stopped.</p></div>
+  <section class="band" id="departures-sec" style="padding-top:0"><div class="wrap">
+    <span class="eyebrow">Pick your train</span>
+    <h2>Departures</h2>
+    <p class="lede">Every episode is a train on the line. Tap a departure to see its ticket: its stops, its sources and when it leaves.</p>
+    <div class="dep-grid">
+      <div class="dep" role="region" aria-label="Departures board: episodes">
+        <div class="dep-head"><b>DEPARTURES</b><span class="clock">IST<span id="clock">--:--</span></span></div>
+        <div class="dep-row th" aria-hidden="true"><span>DATE</span><span>DESTINATION</span><span class="pf">PF</span><span>STATUS</span></div>
+        <div id="dep-rows"></div>
+        <div class="dep-foot">New departures every Sunday at 19:30 IST</div>
+      </div>
+      <article class="ticket" id="ticket" aria-live="polite"></article>
     </div>
   </div></section>
 
@@ -101,7 +92,7 @@
   <nav class="subnav" aria-label="Episode sections"><div class="wrap" id="subnav">
     <button data-go="journey">🚂 Journey</button>
     <button data-go="watch">▶ Watch with sources</button>
-    <button data-go="map">🗺 Map</button>
+    <button data-go="map">🛂 Passport</button>
     <button data-go="sources">📚 All sources</button>
     <button data-go="myths">❓ Myth or history</button>
   </div></nav>
@@ -146,11 +137,11 @@
   </div></section>
 
   <section class="band" id="sec-map"><div class="wrap">
-    <span class="eyebrow">Where on the map</span>
-    <h2>The route</h2>
-    <p class="lede">Each pin is a place in the story; dashed lines are journeys inside a stop. Drag to pan, scroll or use the buttons to zoom.</p>
-    <div class="map-grid">
-      <div class="mapbox" id="ep-map"></div>
+    <span class="eyebrow">Where it happened</span>
+    <h2>The passport</h2>
+    <p class="lede">Every place this story stops at, stamped in the order the journey reaches it. Tap a stamp to see what happened there and the sources behind it.</p>
+    <div class="pp-grid">
+      <div class="passport"><div class="pp-head"><span id="pp-title">Passport</span><span id="pp-count"></span></div><div class="ctys" id="ctys"></div><div class="stamps wait" id="stamps"></div></div>
       <div class="placecard" id="ep-place"></div>
     </div>
   </div></section>
@@ -181,8 +172,6 @@
 <footer class="band" style="padding-block:26px"><div class="wrap"><span>History Of · stick-figure history from India's side</span><span>Sources link to their publishers. Notes on this site are our own summaries.</span></div></footer>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="vendor/d3.min.js" defer></script>
-<script src="vendor/topojson-client.min.js" defer></script>
 <script src="js/scenes.js" defer></script>
 <script src="js/app.js" defer></script>
 </body>

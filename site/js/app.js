@@ -12,8 +12,10 @@ const fmtShort = d => new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { da
 const toSec = t => String(t || '0').split(':').reduce((a, b) => a * 60 + (+b || 0), 0);
 const fmtT = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
 const ytId = u => (String(u || '').match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/|live\/)([\w-]{11})/) || [])[1];
-const ytAt = (meta, sec) => { const id = ytId(meta && meta.youtube); return id ? `https://www.youtube.com/watch?v=${id}&t=${Math.floor(sec)}s` : null; };
 const premiere = d => new Date(d + 'T19:30:00+05:30');
+// a video counts as live only once its premiere time (Sunday 19:30 IST) has passed
+const isLive = e => !!(e && ytId(e.youtube) && premiere(e.date) <= new Date());
+const ytAt = (meta, sec) => isLive(meta) ? `https://www.youtube.com/watch?v=${ytId(meta.youtube)}&t=${Math.floor(sec)}s` : null;
 const topic = e => e.title.replace(/^History of /i, '');
 const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
 
@@ -90,29 +92,65 @@ addEventListener('scroll', () => { const h = document.documentElement.scrollHeig
 
 /* ============================================================ HOME */
 function status(e) {
-  const now = new Date(), t = premiere(e.date);
-  if (e.data && e.youtube && t <= now) return ['NOW SHOWING', 'live'];
-  if (e.data && t <= now) return ['ARRIVED', 'live'];
-  if (e.data) return ['BOARDING', 'board-now'];
+  const past = premiere(e.date) <= new Date();
+  if (e.data && isLive(e)) return ['NOW SHOWING', 'live'];
+  if (e.data && !past) return ['BOARDING', 'board-now'];
+  if (e.data) return ['ARRIVED', 'live'];
   return ['SCHEDULED', 'sched'];
 }
-const champion = () => [...EPS].reverse().find(e => e.data) || EPS[0];
+// the latest episode that has premiered; falls back to the first with a page
+const champion = () => [...EPS].reverse().find(e => e.data && premiere(e.date) <= new Date()) || EPS.find(e => e.data) || EPS[0];
+const upcoming = () => EPS.find(e => premiere(e.date) > new Date());
+
+function countdown(to) {
+  let s = Math.max(0, (to - new Date()) / 1000) | 0;
+  const d = s / 86400 | 0; s %= 86400; const h = s / 3600 | 0; s %= 3600; const m = s / 60 | 0;
+  return d ? `${d}d ${h}h ${m}m` : `${h}h ${m}m ${s % 60}s`;
+}
+function tickCountdowns() { $$('[data-to]').forEach(el => { const t = new Date(+el.dataset.to); el.textContent = t > new Date() ? (el.dataset.pre || '') + countdown(t) : 'Premiered'; }); }
 
 function renderBoard() {
   const W = Math.max(...EPS.map(e => topic(e).length));
   $('#dep-rows').innerHTML = EPS.map((e, i) => {
-    const [st, cls] = status(e), tag = e.data ? 'a' : 'div';
-    return `<${tag} class="dep-row" ${e.data ? `href="#${esc(e.id)}"` : ''} aria-label="${esc(e.title)}, ${esc(fmtDate(e.date))}, ${st.toLowerCase()}"><span class="d" data-t="${esc(fmtShort(e.date))}"></span><span class="t" data-t="${esc(topic(e))}" data-w="${W}"></span><span class="pf"><span class="p" data-t="${String(i + 1).padStart(2, '0')}"></span></span><span class="st ${cls}">${st}</span></${tag}>`;
+    const [st, cls] = status(e);
+    return `<button class="dep-row" data-i="${i}" aria-pressed="false" aria-label="${esc(e.title)}, ${esc(fmtDate(e.date))}, ${st.toLowerCase()}"><span class="d" data-t="${esc(fmtShort(e.date))}"></span><span class="t" data-t="${esc(topic(e))}" data-w="${W}"></span><span class="pf"><span class="p" data-t="${String(i + 1).padStart(2, '0')}"></span></span><span class="st ${cls}">${st}</span></button>`;
   }).join('');
   $$('#dep-rows .dep-row').forEach((row, r) => $$('[data-t]', row).forEach(el => flap(el, el.dataset.t, { width: +el.dataset.w || 0, tiles: true, delay: r * 140, stagger: true })));
-  const tick = () => { try { $('#clock').textContent = new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit' }); } catch (e) {} };
+  $('#dep-rows').addEventListener('click', e => { const b = e.target.closest('.dep-row'); if (b) pickTicket(+b.dataset.i, true); });
+  const tick = () => { try { $('#clock').textContent = new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit' }); } catch (e) {} tickCountdowns(); };
   tick(); setInterval(tick, 1000);
+  pickTicket(Math.max(0, EPS.indexOf(champion())));
+}
+
+function pickTicket(i, user) {
+  const e = EPS[i], d = DATA[e.id], live = isLive(e), future = premiere(e.date) > new Date();
+  $$('#dep-rows .dep-row').forEach((r, j) => { r.classList.toggle('sel', j === i); r.setAttribute('aria-pressed', j === i); });
+  const t = $('#ticket'); t.style.setProperty('--tk', e.accent || '#D9822B');
+  const line = d ? `<div class="tk-line" aria-label="${d.stops.length} stops">${d.stops.map(s => `<i title="${esc(s.year)}: ${esc(s.title)}"></i>`).join('')}</div><div class="tk-ends"><span>${esc(d.stops[0].year)}</span><span>${esc(d.stops[d.stops.length - 1].year)}</span></div>` : '';
+  const stats = d
+    ? `<span><b>${d.stops.length}</b>stops</span><span><b>${Object.keys(d.sources).length}</b>sources</span><span><b>${esc(d.length)}</b>runtime</span>`
+    : `<span><b>${esc(fmtShort(e.date))}</b>departs</span><span><b>19:30</b>IST</span>`;
+  t.innerHTML = `<div class="tk-img">${e.thumb ? `<img src="${esc(e.thumb)}" alt="Thumbnail for ${esc(e.title)}" width="640" height="360">` : '<div class="soon">?</div>'}${live ? '<span class="tk-badge">▶ Now showing</span>' : future && d ? '<span class="tk-badge up">Boarding</span>' : ''}</div>
+    <div class="tk-body"><div class="tk-no"><span>Platform ${i + 1} · Episode ${i + 1}</span><span>${esc(fmtDate(e.date))}</span></div>
+    <div class="tk-title">${esc(topic(e))}</div><div class="tk-hook">${esc(e.hook)}</div>${line}
+    <div class="tk-stats">${stats}</div>
+    ${future ? `<div class="tk-count"><span>Premieres in</span> <b data-to="${premiere(e.date).getTime()}"></b></div>` : ''}
+    <div class="cta">${d ? `<a class="btn main" href="#${esc(e.id)}">Board this train →</a>` : ''}${live ? `<a class="btn" href="${esc(e.youtube)}" target="_blank" rel="noopener">▶ YouTube</a>` : ''}</div>
+    ${d ? '' : '<span class="tk-stamp">Ticket not issued yet</span>'}</div>`;
+  tickCountdowns();
+  t.classList.remove('swap'); void t.offsetWidth; t.classList.add('swap');
+  if (user && innerWidth < 900) t.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'nearest' });
 }
 
 function renderHero() {
-  const ch = champion(), name = topic(ch);
-  $('#champ').textContent = "★ This week's champion: " + name;
+  const ch = champion(), name = topic(ch), nx = upcoming();
+  $('#champ').textContent = (isLive(ch) ? '▶ Now showing: ' : '★ On the line: ') + name + (nx ? ' · Next: ' + topic(nx) + ', ' + fmtDate(nx.date).replace(/ \d{4}$/, '') : '');
   const b = $('#hero-btn'); b.href = '#' + ch.id; b.textContent = 'Board the ' + name + ' line →';
+  $('#hero-shot').href = '#' + ch.id; $('#hero-shot').setAttribute('aria-label', 'Open ' + ch.title);
+  if (ch.thumb) { $('#hero-img').src = ch.thumb; $('#hero-img').alt = 'Thumbnail for ' + ch.title; }
+  $('#hero-play').textContent = isLive(ch) ? '▶ Now showing' : 'Boarding';
+  $('#hero-cap').textContent = DATA[ch.id] ? `${ch.title}: ${DATA[ch.id].stops.length} stops, ${Object.keys(DATA[ch.id].sources).length} sources, ${DATA[ch.id].length} minutes.` : '';
+  tilt($('#hero-shot'), 8);
   document.documentElement.style.setProperty('--acc', ch.accent || '#D9822B');
   const words = [name, ...EPS.map(topic).filter(w => w !== name)];
   const slot = $('#slot'); let i = 0;
@@ -125,162 +163,20 @@ function renderNav() {
   $('#nav-eps').innerHTML = EPS.filter(e => e.data).map(e => `<a href="#${esc(e.id)}" data-nav="${esc(e.id)}">${esc(topic(e))}</a>`).join('');
 }
 
-/* coverflow of episode tickets */
-let cfActive = 0;
-function renderCoverflow() {
-  const tr = $('#cf-track');
-  tr.innerHTML = EPS.map((e, i) => {
-    const d = DATA[e.id], live = !!d, days = Math.ceil((premiere(e.date) - new Date()) / 864e5);
-    const stats = live
-      ? `<span><b>${d.stops.length}</b>stops</span><span><b>${Object.keys(d.sources).length}</b>sources</span><span><b>${esc(d.length)}</b>runtime</span>`
-      : `<span><b>${esc(fmtShort(e.date))}</b>departs</span><span><b>${days > 0 ? days : '—'}</b>${days === 1 ? 'day to go' : 'days to go'}</span>`;
-    return `<a class="ticket" style="--tk:${esc(e.accent || '#D9822B')}" data-i="${i}" ${live ? `href="#${esc(e.id)}"` : 'role="group"'} aria-label="${esc(e.title)}">
-      <div class="tk-img">${e.thumb ? `<img src="${esc(e.thumb)}" alt="" loading="lazy" width="640" height="360">` : '<div class="soon">?</div>'}</div>
-      <div class="tk-body"><div class="tk-no"><span>Episode ${i + 1}</span><span>${esc(fmtDate(e.date))}</span></div>
-      <div class="tk-title">${esc(topic(e))}</div><div class="tk-hook">${esc(e.hook)}</div>
-      <div class="tk-stats">${stats}</div><div class="tk-cta">${live ? 'Board this train →' : 'Ticket not issued yet'}</div></div></a>`;
-  }).join('');
-  $('#cf-dots').innerHTML = EPS.map((e, i) => `<button aria-label="${esc(e.title)}" data-i="${i}"></button>`).join('');
-  cfActive = Math.max(0, EPS.indexOf(champion()));
-  layoutCf();
-  let x0 = null, moved = false;
-  tr.addEventListener('pointerdown', e => { x0 = e.clientX; moved = false; });
-  tr.addEventListener('pointermove', e => { if (x0 !== null && Math.abs(e.clientX - x0) > 8) moved = true; });
-  tr.addEventListener('pointerup', e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 50) cfGo(cfActive + (dx < 0 ? 1 : -1)); });
-  tr.addEventListener('click', e => {
-    const t = e.target.closest('.ticket'); if (!t) return;
-    const i = +t.dataset.i;
-    if (moved || i !== cfActive) { e.preventDefault(); if (!moved) cfGo(i); }
-  });
-  $('#cf-prev').onclick = () => cfGo(cfActive - 1);
-  $('#cf-next').onclick = () => cfGo(cfActive + 1);
-  $('#cf-dots').onclick = e => { const b = e.target.closest('button'); if (b) cfGo(+b.dataset.i); };
-  $('#cf').addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { cfGo(cfActive - 1); e.preventDefault(); } if (e.key === 'ArrowRight') { cfGo(cfActive + 1); e.preventDefault(); } });
-}
-function cfGo(i) { cfActive = Math.max(0, Math.min(EPS.length - 1, i)); layoutCf(); }
-function layoutCf() {
-  $$('#cf-track .ticket').forEach((t, i) => {
-    const o = i - cfActive, a = Math.abs(o);
-    t.style.transform = `translateX(${o * 58}%) translateZ(${-a * 140}px) rotateY(${-Math.sign(o) * Math.min(a, 1) * 32}deg) scale(${1 - Math.min(a, 3) * .05})`;
-    t.style.zIndex = 100 - a; t.style.opacity = a > 3 ? 0 : 1 - a * .15; t.style.filter = a ? 'saturate(.55)' : '';
-    t.style.pointerEvents = a > 3 ? 'none' : '';
-    t.tabIndex = a ? -1 : 0; t.setAttribute('aria-hidden', a ? 'true' : 'false');
-  });
-  $$('#cf-dots button').forEach((b, i) => b.setAttribute('aria-current', i === cfActive));
-  $('#cf-prev').disabled = cfActive === 0; $('#cf-next').disabled = cfActive === EPS.length - 1;
-}
-
 function renderStats() {
   const live = EPS.filter(e => DATA[e.id]);
   const stops = live.reduce((a, e) => a + DATA[e.id].stops.length, 0);
-  const urls = new Set(), kinds = new Set(), places = new Set();
-  live.forEach(e => { const d = DATA[e.id]; Object.values(d.sources).forEach(s => { urls.add(s.url); kinds.add(s.kind); }); d.stops.forEach(s => (s.geo || []).forEach(g => places.add(g.name))); });
-  $('#stats').innerHTML = [[EPS.length, 'episodes on the line'], [stops, 'stops explored'], [urls.size, 'sources cited'], [places.size, 'places on the map'], [kinds.size, 'kinds of source']]
+  const urls = new Set(), kinds = new Set(), places = new Set(), ctys = new Set();
+  live.forEach(e => { const d = DATA[e.id]; Object.values(d.sources).forEach(s => { urls.add(s.url); kinds.add(s.kind); }); d.stops.forEach(s => (s.geo || []).forEach(g => { places.add(g.name); ctys.add(g.country); })); });
+  $('#stats').innerHTML = [[EPS.length, 'episodes on the line'], [stops, 'stops explored'], [urls.size, 'sources cited'], [places.size, 'places stamped'], [ctys.size, 'countries visited'], [kinds.size, 'kinds of source']]
     .map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
   $$('#stats b').forEach(counter);
   reveal($$('#stats .stat'));
 }
 
-/* ============================================================ MAPS */
-let worldP = null;
-const world = () => worldP || (worldP = fetch('vendor/countries-110m.json').then(r => r.json()));
-
-function makeMap(box, { places, routes = [], journey = [], onPick }) {
-  if (!window.d3 || !window.topojson) { box.innerHTML = '<p style="padding:20px">The map could not load.</p>'; return null; }
-  const W = 720, H = 405, d3 = window.d3;
-  box.innerHTML = '';
-  const svg = d3.select(box).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', 'Map of places in the story');
-  const g = svg.append('g'), pinsG = svg.append('g');
-  const pts = places.map(p => [p.lon, p.lat]);
-  const proj = d3.geoNaturalEarth1().fitExtent([[70, 64], [W - 70, H - 40]], { type: 'MultiPoint', coordinates: pts });
-  if (proj.scale() > 1100) proj.scale(1100).center(d3.geoCentroid({ type: 'MultiPoint', coordinates: pts })).translate([W / 2, H / 2]);
-  const path = d3.geoPath(proj);
-  const api = { select() {}, places };
-  world().then(topo => {
-    const land = window.topojson.feature(topo, topo.objects.countries).features;
-    g.insert('path', ':first-child').datum(d3.geoGraticule10()).attr('class', 'grat').attr('d', path);
-    g.insert('g', '.routes').selectAll('path').data(land).join('path').attr('class', d => 'country' + (d.id === '356' ? ' home' : '')).attr('d', path).append('title').text(d => d.properties.name);
-  });
-  const rG = g.append('g').attr('class', 'routes');
-  if (journey.length > 1) rG.append('path').attr('class', 'journey').attr('d', d3.line().curve(d3.curveCatmullRom)(journey.map(p => proj(p))));
-  const arc = (a, b) => { const [x1, y1] = proj(a), [x2, y2] = proj(b), mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = x2 - x1, dy = y2 - y1, k = .22; return `M${x1},${y1} Q${mx - dy * k},${my + dx * k} ${x2},${y2}`; };
-  const routeEls = rG.selectAll('.route').data(routes).join('path').attr('class', 'route').attr('d', r => arc(r.from, r.to)).attr('stroke', r => r.color);
-  places.forEach(p => { [p.x, p.y] = proj([p.lon, p.lat]); });
-  const pin = pinsG.selectAll('.pin').data(places).join('g').attr('class', 'pin').attr('tabindex', 0).attr('role', 'button')
-    .attr('aria-label', p => p.name).attr('transform', p => `translate(${p.x},${p.y})`);
-  pin.append('circle').attr('class', 'ring').attr('r', 9).style('display', 'none');
-  pin.append('path').attr('d', 'M0 0V-10').attr('stroke', '#141414').attr('stroke-width', 2.5);
-  pin.each(function (p) {
-    const s = d3.select(this), w = 12 + p.label.length * 7.4;
-    s.append('rect').attr('x', -w / 2).attr('y', -32).attr('width', w).attr('height', 22).attr('rx', 4).attr('fill', p.color).attr('stroke', '#141414').attr('stroke-width', 2.5);
-    s.append('text').attr('y', -17).attr('text-anchor', 'middle').attr('fill', p.ink || '#141414').text(p.label);
-    s.append('circle').attr('class', 'p').attr('r', 4.5).attr('fill', '#141414');
-    s.append('text').attr('class', 'lbl').attr('x', w / 2 + 6).attr('y', -16).text(p.name).style('display', 'none');
-    s.append('title').text(p.name);
-  });
-  pin.on('mouseenter', function () { d3.select(this).raise().select('.lbl').style('display', null); })
-     .on('mouseleave', function (e, p) { if (!p.on) d3.select(this).select('.lbl').style('display', 'none'); })
-     .on('click', (e, p) => onPick && onPick(p))
-     .on('keydown', (e, p) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPick && onPick(p); } });
-  let T = d3.zoomIdentity, first = true;
-  const zoom = d3.zoom().scaleExtent([1, 14]).translateExtent([[-W, -H], [2 * W, 2 * H]]).on('zoom', e => {
-    T = e.transform; g.attr('transform', T);
-    pin.attr('transform', p => `translate(${T.applyX(p.x)},${T.applyY(p.y)})`);
-  });
-  svg.call(zoom).on('wheel.zoom', null); // page scroll stays page scroll; use buttons / pinch / dbl-click
-  svg.on('wheel', e => { if (e.ctrlKey || e.metaKey) { e.preventDefault(); svg.call(zoom.scaleBy, e.deltaY < 0 ? 1.25 : .8, d3.pointer(e)); } }, { passive: false });
-  const tools = document.createElement('div'); tools.className = 'map-tools';
-  tools.innerHTML = '<button aria-label="Zoom in">+</button><button aria-label="Zoom out">−</button><button aria-label="Reset map" style="font-size:16px">⟲</button>';
-  box.appendChild(tools);
-  const [zi, zo, zr] = tools.children;
-  const tr = () => svg.transition().duration(RM ? 0 : 450);
-  zi.onclick = () => tr().call(zoom.scaleBy, 1.6); zo.onclick = () => tr().call(zoom.scaleBy, .625); zr.onclick = () => tr().call(zoom.transform, d3.zoomIdentity);
-  const hint = document.createElement('div'); hint.className = 'map-hint'; hint.textContent = 'Drag to pan · ＋/− or Ctrl+scroll to zoom'; box.appendChild(hint);
-  api.select = (key, routeFilter, follow) => {
-    places.forEach(p => { p.on = p.key === key; });
-    pin.select('.ring').style('display', p => p.on ? null : 'none');
-    pin.select('.lbl').style('display', p => p.on ? null : 'none');
-    pin.filter(p => p.on).raise();
-    routeEls.classed('on', r => routeFilter ? routeFilter(r) : false);
-    const p = places.find(q => q.key === key);
-    if (!p) return;
-    if (first) { first = false; return; }
-    const crowded = places.some(q => q !== p && Math.hypot((q.x - p.x) * T.k, (q.y - p.y) * T.k) < 34);
-    if (crowded) tr().call(zoom.transform, d3.zoomIdentity.translate(W / 2, H / 2).scale(Math.min(14, Math.max(T.k * 1.8, 4))).translate(-p.x, -p.y));
-    else if (follow) { const x = T.applyX(p.x), y = T.applyY(p.y); if (x < 40 || x > W - 40 || y < 40 || y > H - 20) tr().call(zoom.translateTo, p.x, p.y); }
-  };
-  return api;
-}
-
-/* home atlas: every place of every episode */
-let atlas = null;
-function renderAtlas() {
-  const live = EPS.filter(e => DATA[e.id]), P = {};
-  live.forEach(e => DATA[e.id].stops.forEach((s, i) => (s.geo || []).forEach(gp => {
-    const p = P[gp.name] || (P[gp.name] = { key: gp.name, name: gp.name, lat: gp.lat, lon: gp.lon, items: [] });
-    if (!p.items.some(it => it.e === e && it.i === i)) p.items.push({ e, s, i });
-  })));
-  const places = Object.values(P).map(p => {
-    const eps = [...new Set(p.items.map(it => it.e))];
-    return Object.assign(p, { label: String(p.items.length), color: eps.length > 1 ? '#F5C518' : eps[0].accent, ink: eps.length > 1 ? '#141414' : '#fff' });
-  });
-  const routes = [];
-  live.forEach(e => DATA[e.id].stops.forEach(s => { if ((s.geo || []).length > 1) routes.push({ from: [s.geo[0].lon, s.geo[0].lat], to: [s.geo[1].lon, s.geo[1].lat], color: e.accent }); }));
-  atlas = makeMap($('#atlas-map'), { places, routes, onPick: pickAtlas });
-  $('#atlas-legend').innerHTML = live.map(e => `<span><i style="background:${esc(e.accent)}"></i>${esc(e.title)}</span>`).join('') + '<span><i style="background:#F5C518"></i>Shared by several episodes</span>';
-  const start = places.find(p => p.name === 'London') || places[0];
-  if (start && atlas) pickAtlas(start);
-}
-function pickAtlas(p) {
-  atlas.select(p.key);
-  const n = p.items.reduce((a, it) => a + it.s.sources.length, 0);
-  $('#atlas-card').innerHTML = `<span class="eyebrow">${p.items.length} stop${p.items.length > 1 ? 's' : ''} · ${n} source mentions</span><h3>${esc(p.name)}</h3>
-    <div class="pl-stops">${p.items.map(({ e, s }) => `<a class="pl-stop" href="#${esc(e.id)}/${esc(s.id)}" style="text-decoration:none;border-left:6px solid ${esc(e.accent)}"><span>${esc(topic(e))} · ${esc(s.year)}</span><b>${esc(s.title)}</b><span>${s.sources.length} sources · ${esc(s.t)} in the video →</span></a>`).join('')}</div>`;
-}
-
 /* ============================================================ EPISODE */
 const TRAIN = `<svg viewBox="0 0 96 58" width="96" height="58" aria-hidden="true"><g stroke="#141414" stroke-width="3" stroke-linejoin="round"><rect x="8" y="18" width="52" height="26" rx="4" fill="var(--acc)"/><rect x="56" y="6" width="28" height="38" rx="3" fill="var(--acc)"/><rect x="62" y="12" width="16" height="12" rx="2" fill="#F5C518"/><rect x="18" y="4" width="12" height="16" fill="#141414"/><path d="M8 44 L0 54 H16 Z" fill="#F5C518"/><rect x="52" y="2" width="36" height="6" rx="2" fill="#141414"/></g><g fill="#fff" stroke="#141414" stroke-width="3"><circle cx="24" cy="48" r="8"/><circle cx="46" cy="48" r="8"/><circle cx="72" cy="48" r="8"/></g><path d="M24 48h48" stroke="#141414" stroke-width="3"/></svg>`;
-let rideT = null, map = null, player = null, ytPoll = null, curGeo = null, mythSeen = new Set();
+let rideT = null, player = null, ytPoll = null, curGeo = null, places = [], mythSeen = new Set();
 
 async function loadEp(id) {
   if (DATA[id]) return DATA[id];
@@ -297,8 +193,9 @@ function buildEpisode(meta) {
   $('#ep-thumb').src = meta.thumb || ''; $('#ep-thumb').alt = 'Thumbnail for ' + EP.title;
   tilt($('#ep-shot'), 10);
   const w = $('#ep-watch');
-  if (meta.youtube) { w.href = meta.youtube; w.textContent = '▶ Watch on YouTube'; w.target = '_blank'; w.rel = 'noopener'; }
-  else { w.removeAttribute('href'); w.textContent = (premiere(meta.date) > new Date() ? 'Premieres ' : 'Video link coming · ') + fmtDate(meta.date); }
+  w.removeAttribute('target');
+  if (isLive(meta)) { w.href = meta.youtube; w.textContent = '▶ Watch on YouTube'; w.target = '_blank'; w.rel = 'noopener'; }
+  else { w.removeAttribute('href'); w.textContent = (premiere(meta.date) > new Date() ? 'Premieres ' + fmtDate(meta.date) + ', 7:30 PM IST' : 'Video link coming soon'); }
   $('#ep-facts').innerHTML = [[EP.stops.length, 'stops'], [Object.keys(EP.sources).length, 'sources'], [EP.length, 'minutes']].map(([b, s]) => `<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
   $$('#ep-facts b').slice(0, 2).forEach(counter);
 
@@ -323,7 +220,7 @@ function buildEpisode(meta) {
   const nb = $('#nx-btn');
   if (nx && nx.data) { nb.href = '#' + nx.id; nb.textContent = 'Ride to ' + topic(nx) + ' →'; } else { nb.href = '#home'; nb.textContent = 'All episodes'; }
 
-  buildWatch(); buildMap();
+  buildWatch(); buildPassport();
 }
 
 /* ---- the one shared "current stop" ---- */
@@ -332,7 +229,7 @@ function setStop(i, opt = {}) {
   const dir = i < idx ? -1 : 1, changed = i !== idx; idx = i;
   renderStop(changed ? dir : 0);
   if (opt.from !== 'video') syncWatch(); else renderNow();
-  syncMap(opt.from === 'map');
+  syncPassport(opt.from === 'map');
   store.set('ho-stop-' + EP.id, idx);
   history.replaceState(null, '', '#' + EP.id + '/' + EP.stops[idx].id);
   if (opt.scroll) $('#sec-journey').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' });
@@ -407,11 +304,11 @@ function buildWatch() {
     segs.map(g => { const s = EP.stops[g.i]; return `<button class="vt-seg" data-i="${g.i}" style="left:${pct(g.a)};width:${pct(g.b - g.a)}" aria-label="${esc(s.t)}: ${esc(s.title)}, ${s.sources.length} sources">${esc(s.board || s.year)}<span class="dots">${s.sources.map(() => '<i></i>').join('')}</span></button>`; }).join('') +
     '<div class="vt-head" id="vt-head"></div>';
   $('#vt-ticks').innerHTML = [0, .25, .5, .75, 1].map(f => `<span>${fmtT(total * f)}</span>`).join('');
-  const id = ytId(META.youtube);
+  const id = isLive(META) && ytId(META.youtube);
   const future = premiere(META.date) > new Date();
   $('#player').innerHTML = `<div class="poster"><img src="${esc(META.thumb || '')}" alt=""><div class="msg">${id
     ? `<button class="playbig" id="play" aria-label="Play the episode here">▶</button><b>Play here and follow the sources</b><span>Sources update as the video plays</span>`
-    : `<b>${future ? 'Premieres ' + esc(fmtDate(META.date)) + ', 7:30 PM IST' : 'Video link coming soon'}</b><span>Until then, tap the chapters below to explore each stop's sources.</span>`}</div></div>`;
+    : `<b>${future ? 'Premieres ' + esc(fmtDate(META.date)) + ', 7:30 PM IST' : 'Video link coming soon'}</b>${future ? `<span class="tk-count" style="justify-content:center"><span>in</span> <b data-to="${premiere(META.date).getTime()}"></b></span>` : ''}<span>Until then, tap the chapters below to explore each stop's sources.</span>`}</div></div>`;
   if (id) $('#play').onclick = () => startPlayer(id, segs[idx] ? segs[idx].a : 0);
   syncWatch();
 }
@@ -473,27 +370,45 @@ function startPlayer(id, start) {
 }
 function destroyPlayer() { clearInterval(ytPoll); ytPoll = null; try { player && player.destroy && player.destroy(); } catch (e) {} player = null; }
 
-/* ---- episode map ---- */
-function buildMap() {
-  const P = {}, routes = [], journey = [];
-  EP.stops.forEach((s, i) => {
-    (s.geo || []).forEach(gp => { const p = P[gp.name] || (P[gp.name] = { key: gp.name, name: gp.name, lat: gp.lat, lon: gp.lon, stops: [] }); if (!p.stops.includes(i)) p.stops.push(i); });
-    if ((s.geo || []).length > 1) routes.push({ from: [s.geo[0].lon, s.geo[0].lat], to: [s.geo[1].lon, s.geo[1].lat], color: META.accent, i });
-    if (s.geo && s.geo[0]) journey.push([s.geo[s.geo.length - 1].lon, s.geo[s.geo.length - 1].lat]);
-  });
-  const places = Object.values(P).map(p => Object.assign(p, { label: p.stops.map(i => i + 1).join('·'), color: '#F5C518' }));
-  map = makeMap($('#ep-map'), { places, routes, journey, onPick: p => { curGeo = p.key; setStop(p.stops.includes(idx) ? idx : p.stops[0], { from: 'map' }); } });
+/* ---- passport: each place is a stamp ---- */
+const CTY = { India: '#D9822B', 'United Kingdom': '#2D5DA8', China: '#C0392B', Ireland: '#2E8B57', Germany: '#7A4FA8', 'United States': '#1F7A8C' };
+const hash = t => [...t].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+function buildPassport() {
+  const P = {};
+  EP.stops.forEach((s, i) => (s.geo || []).forEach(g => { const p = P[g.name] || (P[g.name] = { key: g.name, name: g.name, country: g.country || '', stops: [] }); if (!p.stops.includes(i)) p.stops.push(i); }));
+  places = Object.values(P);
+  const ct = {}; places.forEach(p => { ct[p.country] = (ct[p.country] || 0) + 1; });
+  $('#pp-title').textContent = 'Passport · ' + topic(META);
+  $('#pp-count').textContent = `${places.length} stamps · ${Object.keys(ct).length} countries`;
+  $('#ctys').innerHTML = Object.entries(ct).sort((a, b) => b[1] - a[1]).map(([c, n]) => `<span class="cty" style="--c:${CTY[c] || '#6e7781'}">${esc(c)} <b>${n}</b></span>`).join('');
+  $('#stamps').innerHTML = places.map((p, k) => {
+    const h = hash(p.name), shape = ['round', 'rect', 'oval'][h % 3], rot = (h % 11) - 5;
+    const yrs = [...new Set(p.stops.map(i => EP.stops[i].year))];
+    return `<button class="stamp s-${shape}" data-key="${esc(p.key)}" style="--c:${CTY[p.country] || '#6e7781'};--r:${rot}deg;--d:${k * 90}ms" aria-label="${esc(p.name)}, ${esc(p.country)}: stop ${p.stops.map(i => i + 1).join(', ')}">
+      <span class="st-c">${esc(p.country)}</span><b>${esc(p.name)}</b><span class="st-y">${esc(yrs.length > 2 ? yrs[0] + ' +' + (yrs.length - 1) : yrs.join(' · '))}</span><span class="st-n">Stop ${p.stops.map(i => i + 1).join(' · ')}</span></button>`;
+  }).join('');
+  const st = $('#stamps'); st.classList.add('wait'); st.classList.remove('inked');
+  const ink = () => { st.classList.remove('wait'); st.classList.add('inked'); };
+  if (RM || !('IntersectionObserver' in window)) ink();
+  else { const o = new IntersectionObserver(es => { if (es[0].isIntersecting) { ink(); o.disconnect(); } }, { threshold: .2 }); o.observe(st); }
   curGeo = null;
 }
-function syncMap(fromMap) {
-  if (!map) return;
+$('#stamps').addEventListener('click', e => {
+  const b = e.target.closest('.stamp'); if (!b) return;
+  const p = places.find(q => q.key === b.dataset.key); curGeo = p.key;
+  stopRide(); setStop(p.stops.includes(idx) ? idx : p.stops[0], { from: 'map' });
+});
+function syncPassport(fromStamp) {
   const s = EP.stops[idx];
-  const keys = map.places.filter(p => p.stops.includes(idx)).map(p => p.key);
-  if (!fromMap || !keys.includes(curGeo)) curGeo = (s.geo && s.geo[0] && s.geo[0].name) || keys[0];
-  map.select(curGeo, r => r.i === idx, !fromMap);
-  const p = map.places.find(q => q.key === curGeo); if (!p) return;
+  const keys = places.filter(p => p.stops.includes(idx)).map(p => p.key);
+  if (!fromStamp || !keys.includes(curGeo)) curGeo = (s.geo && s.geo[0] && s.geo[0].name) || keys[0];
+  $$('#stamps .stamp').forEach(b => { b.classList.toggle('on', b.dataset.key === curGeo); b.classList.toggle('here', keys.includes(b.dataset.key)); });
+  const p = places.find(q => q.key === curGeo); if (!p) return;
   const srcs = s.sources.map(k => EP.sources[k]).filter(Boolean);
-  $('#ep-place').innerHTML = `<span class="eyebrow">📍 ${p.stops.length} stop${p.stops.length > 1 ? 's' : ''} here</span><h3>${esc(p.name)}</h3>
+  const other = keys.filter(k => k !== curGeo);
+  $('#ep-place').style.setProperty('--c', CTY[p.country] || 'var(--acc)');
+  $('#ep-place').innerHTML = `<span class="eyebrow">${esc(p.country)} · ${p.stops.length} stop${p.stops.length > 1 ? 's' : ''} here</span><h3>${esc(p.name)}</h3>
+    ${other.length ? `<p class="lede" style="margin:0 0 6px">This stop also travels to ${other.map(esc).join(', ')}.</p>` : ''}
     <div class="pl-stops">${p.stops.map(i => { const t = EP.stops[i]; return `<button class="pl-stop${i === idx ? ' on' : ''}" data-i="${i}"><span>Stop ${i + 1} · ${esc(t.year)} · ${esc(t.place)}</span><b>${esc(t.title)}</b><span>${t.sources.length} sources</span></button>`; }).join('')}</div>
     <p class="kicker" style="margin-top:18px">Sources for ${esc(s.year)} <span class="cnt">${srcs.length}</span></p><div class="srcs">${srcs.map(sourceCard).join('')}</div>`;
 }
@@ -562,7 +477,7 @@ async function route() {
     views.ep.classList.add('hide'); views.home.classList.remove('hide');
     document.title = 'History Of ___?';
     const ch = champion(); document.documentElement.style.setProperty('--acc', (ch && ch.accent) || '#D9822B');
-    const target = { atlas: '#atlas-sec', about: '#about-sec' }[h];
+    const target = { departures: '#departures-sec', about: '#about-sec' }[h];
     if (target) requestAnimationFrame(() => $(target).scrollIntoView({ behavior: lastView === 'home' && !RM ? 'smooth' : 'auto' }));
     else if (lastView !== 'home') scrollTo(0, 0);
     lastView = 'home';
@@ -574,7 +489,7 @@ addEventListener('hashchange', route);
 fetch('data/episodes.json').then(r => r.json()).then(async list => {
   EPS = list;
   await Promise.all(EPS.filter(e => e.data).map(e => loadEp(e.id).catch(() => { e.data = null; })));
-  renderNav(); renderHero(); renderBoard(); renderCoverflow(); renderStats(); renderAtlas();
+  renderNav(); renderHero(); renderBoard(); renderStats();
   reveal($$('#home-view h2, .ep-head, #ep-view h2'));
   route();
 }).catch(() => { $('#dep-rows').textContent = 'Episodes could not load.'; });

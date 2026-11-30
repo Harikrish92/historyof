@@ -1,5 +1,5 @@
 [
-{"id": "chai", "title": "History of Chai", "hook": "How India took Britain's tea and made it its own", "date": "2026-11-29", "status": "Premieres", "youtube": "", "thumb": "img/chai-thumb.jpg", "accent": "#D9822B", "data": "data/chai.json"},
+{"id": "chai", "title": "History of Chai", "hook": "How India took Britain's tea and made it its own", "date": "2026-11-29", "status": "Premieres", "youtube": "https://youtu.be/i6v2Af-M4XY", "thumb": "img/chai-thumb.jpg", "accent": "#D9822B", "data": "data/chai.json"},
 {"id": "shampoo", "title": "History of Shampoo", "hook": "The Indian who taught Britain to wash its hair", "date": "2026-12-06", "status": "Premieres", "accent": "#5B8C3A", "youtube": "https://youtu.be/ek-WleJTytc", "thumb": "img/shampoo-thumb.jpg", "data": "data/shampoo.json"},
 {"id": "snakes-ladders", "title": "History of Snakes & Ladders", "hook": "A board game about karma, from India", "date": "2026-12-13", "status": "Coming soon", "accent": "#5B8C3A"},
 {"id": "pyjamas", "title": "History of Pyjamas", "hook": "The Hindustani word the whole world sleeps in", "date": "2026-12-20", "status": "Coming soon", "accent": "#7A5BA6"},

@@ -7,19 +7,19 @@ Live site (after Pages is enabled): https://harikrish92.github.io/historyof/
 
 ## What's on the site
 
-- **Departures board & ticket carousel**: every episode, with split-flap animations and a live IST clock.
-- **Source atlas**: a world map of every place every episode stops at.
+- **Departures board + ticket**: every episode on a split-flap board with a live IST clock; tap a row to see its ticket (stops, sources, premiere countdown).
 - **Episode pages** (`#chai`, `#shampoo`, deep links like `#chai/s1848`):
   - **Journey**: a train rides the line between stops; swipe, use arrow keys, or press *Ride the line*.
   - **Watch with sources**: the video split into chapters; while it plays, the sources for that moment appear alongside.
-  - **Map**: where each stop happened, with its sources.
+  - **Passport**: every place the story stops at, as a rubber stamp; tap one for its stops and sources.
   - **All sources**: searchable reference table, filter by stop or type, with links into the video at the exact second.
   - **Myth or history**: flip cards.
 
 ## Adding an episode
 
 1. Add a row to `site/data/episodes.json` (`id`, `title`, `hook`, `date`, `accent`, `thumb`, `youtube`, `data`).
-2. Create `site/data/<id>.json` following `chai.json`: `stops` (each with `t` = timestamp in the video, `sources` keys, optional `photo`, and `geo` = list of `{name, lat, lon}`), `myths`, `sources`.
+2. Create `site/data/<id>.json` following `chai.json`: `stops` (each with `t` = timestamp in the video, `sources` keys, optional `photo`, and `geo` = list of `{name, country, lat, lon}`), `myths`, `sources`.
+   The YouTube link only goes live on the site once the premiere time (episode `date`, 19:30 IST) has passed.
 3. Put images in `site/img/`. Push to `main` and the site redeploys.
 
 Rows without a `data` file show as "Scheduled" / "Ticket not issued yet".
@@ -34,5 +34,5 @@ Then open http://localhost:8000.
 
 ## Tech
 
-Plain HTML, CSS and JavaScript, with no build step. d3 and topojson-client (for the maps) and the world map data are vendored in `site/vendor/`.
+Plain HTML, CSS and JavaScript, with no build step and no dependencies.
 Deployed by `.github/workflows/pages.yml`.
