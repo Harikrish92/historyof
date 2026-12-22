@@ -1,0 +1,360 @@
+{
+ "id": "pyjamas",
+ "title": "History of Pyjamas",
+ "subtitle": "India's word, your bed",
+ "length": "5:46",
+ "intro": "Pay means leg and jama means garment. What began as everyday trousers in India became lounge wear for a few rich Englishmen, then bedtime for much of the world. Along the way came a ban on Indian cotton and India's own answer to it. Seven stops, from 1631 to a global lockdown.",
+ "turn": "The story turns around 1870. Until then pyjamas are something Britons meet in India. Then they come home, replace the nightshirt, and set off for beaches, jazz slang and, in the end, video calls.",
+ "stops": [
+  {
+   "id": "s1631",
+   "year": "1631",
+   "title": "An earl in Indian trousers",
+   "board": "EARL",
+   "icon": "glasses",
+   "t": "0:26",
+   "place": "England and India",
+   "story": "William Feilding, the Earl of Denbigh, went to India on his own account and probably met Shah Jahan. Back home, Anthony van Dyck painted him in loose Indian trousers with an Indian attendant. For a while rich Englishmen lounged in what they called mogul's breeches, and then the fashion passed.",
+   "sources": [
+    "feil",
+    "natgeo",
+    "wpj",
+    "brit"
+   ],
+   "photo": {
+    "src": "img/pyjamas/stop-1631.jpg",
+    "alt": "A painter at work on a portrait of the earl in loose trousers",
+    "credit": "Still from the episode, History Of"
+   },
+   "geo": [
+    {
+     "name": "London",
+     "lat": 51.507,
+     "lon": -0.128,
+     "country": "United Kingdom"
+    },
+    {
+     "name": "India",
+     "lat": 22.5,
+     "lon": 79.0,
+     "country": "India"
+    }
+   ]
+  },
+  {
+   "id": "s1700",
+   "year": "1700",
+   "title": "A ban on printed cotton",
+   "board": "CALICO",
+   "icon": "glasses",
+   "t": "1:06",
+   "place": "Bengal and England",
+   "story": "England loved bright Indian calico, and its wool weavers did not. Parliament banned most printed calico from being worn in 1700, and went further in 1721, with wearing or selling it illegal from Christmas Day 1722. Raw cotton stayed legal and fed Britain's mills. The bans were lifted in 1774, and Bengal's weavers were still weaving.",
+   "sources": [
+    "wcal",
+    "bcal"
+   ],
+   "photo": {
+    "src": "img/pyjamas/stop-1700.jpg",
+    "alt": "Rolls of printed calico beside a Bengal station board",
+    "credit": "Still from the episode, History Of"
+   },
+   "geo": [
+    {
+     "name": "Bengal",
+     "lat": 23.0,
+     "lon": 88.0,
+     "country": "India"
+    },
+    {
+     "name": "London",
+     "lat": 51.507,
+     "lon": -0.128,
+     "country": "United Kingdom"
+    }
+   ]
+  },
+  {
+   "id": "s1801",
+   "year": "1801",
+   "title": "The word lands in English",
+   "board": "WORD",
+   "icon": "glasses",
+   "t": "1:54",
+   "place": "Indian bazaars",
+   "story": "In India a pyjama was everyday trousers with a tie waist, not nightwear. The word reached English print in spellings such as pai jamahs and paee-jams. By 1854 a guidebook said most Europeans in India wore them for the afternoon nap.",
+   "sources": [
+    "wpj",
+    "natgeo",
+    "npr",
+    "home"
+   ],
+   "photo": {
+    "src": "img/pyjamas/stop-1801.jpg",
+    "alt": "A man in loose tie-waist trousers in a bazaar",
+    "credit": "Still from the episode, History Of"
+   },
+   "geo": [
+    {
+     "name": "India",
+     "lat": 22.5,
+     "lon": 79.0,
+     "country": "India"
+    }
+   ]
+  },
+  {
+   "id": "s1870",
+   "year": "1870",
+   "title": "Into British bedrooms",
+   "board": "BEDTIME",
+   "icon": "glasses",
+   "t": "2:23",
+   "place": "Britain",
+   "story": "Officers and officials brought the habit home, where men still slept in long nightshirts. The Hobson-Jobson glossary explained the word in 1886, English gave it an s, pyjamas were normal sleepwear by the end of the century, and Harrods was selling them by 1903.",
+   "sources": [
+    "brit",
+    "ency",
+    "npr",
+    "wpj",
+    "natgeo"
+   ],
+   "photo": {
+    "src": "img/pyjamas/stop-1870.jpg",
+    "alt": "A Harrods shop window with pyjamas on display",
+    "credit": "Still from the episode, History Of"
+   },
+   "geo": [
+    {
+     "name": "London",
+     "lat": 51.507,
+     "lon": -0.128,
+     "country": "United Kingdom"
+    }
+   ]
+  },
+  {
+   "id": "s1919",
+   "year": "1919",
+   "title": "Pyjamas on the beach",
+   "board": "BEACH",
+   "icon": "glasses",
+   "t": "3:06",
+   "place": "Deauville, France",
+   "story": "Vogue reported black lace pyjamas on the beach at Deauville. Beach pyjamas spread along Europe's coast, with Coco Chanel an early fan, and gave many women an accepted way to wear trousers in public. A vicar called them sinful in 1931. Meanwhile American slang made anything brilliant the cat's pyjamas.",
+   "sources": [
+    "hist",
+    "natgeo",
+    "ency",
+    "cats"
+   ],
+   "photo": {
+    "src": "img/pyjamas/stop-1919.jpg",
+    "alt": "A woman in black lace pyjamas walking on a beach beside a magazine cover",
+    "credit": "Still from the episode, History Of"
+   },
+   "geo": [
+    {
+     "name": "Deauville",
+     "lat": 49.36,
+     "lon": 0.07,
+     "country": "France"
+    }
+   ]
+  },
+  {
+   "id": "s1921",
+   "year": "1921",
+   "title": "India takes its cloth back",
+   "board": "KHADI",
+   "icon": "glasses",
+   "t": "3:40",
+   "place": "Bombay and Sabarmati",
+   "story": "The Swadeshi movement had urged Indians to buy Indian goods since 1905. Gandhi asked them to spin khadi, first woven at his Sabarmati ashram. On 31 July 1921 about 150,000 pieces of English cloth were burned in Bombay. The spinning wheel became a symbol of freedom, India set up a commission for khadi in 1957, and 7 August is now National Handloom Day.",
+   "sources": [
+    "swad",
+    "khadi"
+   ],
+   "photo": {
+    "src": "img/pyjamas/stop-1921.jpg",
+    "alt": "Gandhi, drawn as a stick figure, at a spinning wheel with a bolt of khadi",
+    "credit": "Still from the episode, History Of"
+   },
+   "geo": [
+    {
+     "name": "Mumbai",
+     "lat": 19.08,
+     "lon": 72.88,
+     "country": "India"
+    },
+    {
+     "name": "Sabarmati",
+     "lat": 23.06,
+     "lon": 72.58,
+     "country": "India"
+    }
+   ]
+  },
+  {
+   "id": "s2020",
+   "year": "2020",
+   "title": "The pyjama planet",
+   "board": "LOCKDOWN",
+   "icon": "glasses",
+   "t": "4:27",
+   "place": "Everywhere",
+   "story": "With the world at home, US online pyjama sales rose 143% from March to April while trouser sales fell, and a school district in Illinois had to rule pyjamas out of online class. In India the kurta-pyjama had never gone anywhere: it is still worn at weddings and festivals.",
+   "sources": [
+    "cnbc",
+    "yahoo",
+    "wpj",
+    "natgeo",
+    "npr"
+   ],
+   "photo": {
+    "src": "img/pyjamas/stop-2020.jpg",
+    "alt": "A video call with shirts above the desk and pyjamas below",
+    "credit": "Still from the episode, History Of"
+   },
+   "geo": [
+    {
+     "name": "Illinois",
+     "lat": 39.8,
+     "lon": -89.6,
+     "country": "United States"
+    },
+    {
+     "name": "India",
+     "lat": 22.5,
+     "lon": 79.0,
+     "country": "India"
+    }
+   ]
+  }
+ ],
+ "myths": [
+  {
+   "q": "Pyjamas were always sleepwear.",
+   "a": "In India they were daytime trousers. The bedtime use grew among Europeans in India and in Britain."
+  },
+  {
+   "q": "Britain banned all Indian cotton.",
+   "a": "The laws hit most printed and dyed calico. Raw cotton was still allowed in."
+  },
+  {
+   "q": "Coco Chanel invented beach pyjamas.",
+   "a": "She was an early champion. They were already being reported at Deauville in 1919."
+  },
+  {
+   "q": "\"Pyjamas\" has always had an s.",
+   "a": "The Hindustani word is pyjama. English added the s, as with trousers."
+  }
+ ],
+ "sources": {
+  "wpj": {
+   "name": "Wikipedia",
+   "title": "Pajamas",
+   "url": "https://en.wikipedia.org/wiki/Pajamas",
+   "note": "The word from Persian for leg and garment; early English spellings; lounging wear in the 1600s; Hobson-Jobson; the Illinois school rule.",
+   "kind": "Encyclopedia"
+  },
+  "natgeo": {
+   "name": "National Geographic",
+   "title": "The origin of pajamas",
+   "url": "https://www.nationalgeographic.com/history/article/origin-pajamas-pjs",
+   "note": "Feilding and van Dyck; everyday trousers in India; Britain by the late 1800s; Harrods in 1903; kurta-pyjama today.",
+   "kind": "Magazine"
+  },
+  "brit": {
+   "name": "Britannica",
+   "title": "Pajamas",
+   "url": "https://www.britannica.com/topic/pajamas",
+   "note": "Lounging wear in the 1600s; return as sleepwear around 1870.",
+   "kind": "Encyclopedia"
+  },
+  "ency": {
+   "name": "Encyclopedia.com",
+   "title": "Pajamas",
+   "url": "https://www.encyclopedia.com/fashion/encyclopedias-almanacs-transcripts-and-maps/pajamas-0",
+   "note": "Pyjamas replacing the nightshirt; trousers for women.",
+   "kind": "Encyclopedia"
+  },
+  "npr": {
+   "name": "NPR Code Switch",
+   "title": "From foreign garb to fashion fad",
+   "url": "https://www.npr.org/sections/codeswitch/2014/04/13/302548746/from-foreign-garb-to-fashion-fad-pajamas-have-traveled-far",
+   "note": "The 1854 guidebook; the added s; mainstream in Britain.",
+   "kind": "News"
+  },
+  "home": {
+   "name": "Homegrown",
+   "title": "The evolving history of the South Asian pyjama",
+   "url": "https://homegrown.co.in/article/804838/the-evolving-history-of-the-south-asian-pyjamas",
+   "note": "The garment in South Asia and the word in English.",
+   "kind": "Magazine"
+  },
+  "feil": {
+   "name": "Wikipedia",
+   "title": "William Feilding, 1st Earl of Denbigh",
+   "url": "https://en.wikipedia.org/wiki/William_Feilding,_1st_Earl_of_Denbigh",
+   "note": "His unofficial trip to India and what he said he brought back.",
+   "kind": "Encyclopedia"
+  },
+  "wcal": {
+   "name": "Wikipedia",
+   "title": "Calico Acts",
+   "url": "https://en.wikipedia.org/wiki/Calico_Acts",
+   "note": "The protests, the 1700 and 1721 laws, the raw cotton exemption and the 1774 repeal.",
+   "kind": "Encyclopedia"
+  },
+  "bcal": {
+   "name": "Britannica",
+   "title": "Calico Act",
+   "url": "https://www.britannica.com/topic/Calico-Act",
+   "note": "The laws and their repeal.",
+   "kind": "Encyclopedia"
+  },
+  "hist": {
+   "name": "History.com",
+   "title": "How beachwear led women to pants",
+   "url": "https://www.history.com/articles/womens-pants-origins-beachwear",
+   "note": "Deauville in 1919, Chanel, and the 1931 vicar.",
+   "kind": "Magazine"
+  },
+  "cats": {
+   "name": "Phrases.org.uk",
+   "title": "The cat's pajamas",
+   "url": "https://phrases.org.uk/meanings/the-cats-pajamas.html",
+   "note": "The slang in print from 1918.",
+   "kind": "Reference"
+  },
+  "swad": {
+   "name": "Wikipedia",
+   "title": "Swadeshi movement",
+   "url": "https://en.wikipedia.org/wiki/Swadeshi",
+   "note": "The 1905 launch, the 1921 Bombay bonfire and National Handloom Day.",
+   "kind": "Encyclopedia"
+  },
+  "khadi": {
+   "name": "Wikipedia",
+   "title": "Khadi",
+   "url": "https://en.wikipedia.org/wiki/Khadi",
+   "note": "Sabarmati ashram, the spinning wheel and the 1957 commission.",
+   "kind": "Encyclopedia"
+  },
+  "cnbc": {
+   "name": "CNBC",
+   "title": "What shoppers bought as the virus kept them home",
+   "url": "https://www.cnbc.com/2020/05/12/what-shoppers-are-buying-comfort-is-key-as-virus-keeps-people-home.html",
+   "note": "US online pyjama sales up 143% from March to April 2020, trousers down.",
+   "kind": "News"
+  },
+  "yahoo": {
+   "name": "Yahoo Finance UK",
+   "title": "Working from home triggers a pyjama sales boom",
+   "url": "https://uk.finance.yahoo.com/news/wfh-triggers-pyjamas-sales-boom-183825183.html",
+   "note": "The wider sleepwear boom.",
+   "kind": "News"
+  }
+ }
+}

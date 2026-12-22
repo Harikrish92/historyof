@@ -1,0 +1,455 @@
+{
+ "id": "candy",
+ "title": "History of Candy",
+ "subtitle": "A Sanskrit word hiding in your sweet wrapper",
+ "length": "5:50",
+ "intro": "Candy comes from khanda, Sanskrit for a broken piece. India learned to turn cane juice into crystals, China came to study how, and Europe sold the result as medicine. Then sugar crossed the ocean and changed millions of lives. Nine stops, from a reed that made honey without bees to a one-rupee sweet with a salty surprise.",
+ "turn": "The story turns in 1493. Until then sugar is an Indian skill that the world comes to learn, and a pinch of medicine. After Columbus carries cane to the Caribbean it becomes a plantation crop, cut first by enslaved Africans and later by indentured Indians, whose descendants went on to build nations.",
+ "stops": [
+  {
+   "id": "s325bc",
+   "year": "325 BC",
+   "title": "Honey without bees",
+   "board": "INDUS",
+   "icon": "cane",
+   "t": "0:29",
+   "place": "Indus Valley",
+   "story": "Alexander the Great's army reached India, and his admiral Nearchus described a reed that gave honey with no bees involved. Greeks sweetened their food with honey, so a sweet stick you could simply chew was a wonder. The reed was sugarcane.",
+   "sources": [
+    "whs",
+    "greek",
+    "wcandy"
+   ],
+   "geo": [
+    {
+     "name": "Indus Valley",
+     "lat": 27.7,
+     "lon": 68.9,
+     "country": "India"
+    },
+    {
+     "name": "Greece",
+     "lat": 37.98,
+     "lon": 23.73,
+     "country": "Greece"
+    }
+   ]
+  },
+  {
+   "id": "s350",
+   "year": "350",
+   "title": "The broken piece",
+   "board": "KHANDA",
+   "icon": "crystal",
+   "t": "0:52",
+   "place": "Ganges plain",
+   "story": "Around this time Indian sugar makers were boiling cane juice down into crystals. Juice sours in days; crystals keep for months and travel. Sanskrit had two words for them: sharkara, grit or pebbles, which became sugar, and khanda, a broken piece, which became candy. Healers used sugar in medicine for centuries.",
+   "sources": [
+    "whs",
+    "oxford",
+    "sep",
+    "tricycle",
+    "wcandy"
+   ],
+   "geo": [
+    {
+     "name": "Ganges plain",
+     "lat": 25.4,
+     "lon": 82.0,
+     "country": "India"
+    }
+   ]
+  },
+  {
+   "id": "s647",
+   "year": "647",
+   "title": "China comes to learn",
+   "board": "BIHAR",
+   "icon": "mission",
+   "t": "1:24",
+   "place": "China → Bihar",
+   "story": "China's emperor Taizong sent a mission to Bihar, in the Ganges valley, to study how Indians made sugar. The monk Xuanzang, who crossed India in the same years, found sugar candy to be an everyday food there. China planted cane of its own and began refining.",
+   "sources": [
+    "hatlas",
+    "whs",
+    "tricycle"
+   ],
+   "geo": [
+    {
+     "name": "China",
+     "lat": 34.34,
+     "lon": 108.94,
+     "country": "China"
+    },
+    {
+     "name": "Bihar",
+     "lat": 25.6,
+     "lon": 85.1,
+     "country": "India"
+    }
+   ]
+  },
+  {
+   "id": "s1319",
+   "year": "1319",
+   "title": "Candy on prescription",
+   "board": "VENICE",
+   "icon": "apothecary",
+   "t": "1:52",
+   "place": "Venice → England",
+   "story": "Europeans had met sugar during the Crusades, and Venice became the hub of the trade. The first large shipment we know of reached England in 1319. French sucre candi became English sugar candy, but it was not a treat yet: apothecaries, the chemists of the day, sold it as medicine.",
+   "sources": [
+    "mcgee",
+    "whs",
+    "mw",
+    "wcandy"
+   ],
+   "geo": [
+    {
+     "name": "Venice",
+     "lat": 45.44,
+     "lon": 12.33,
+     "country": "Italy"
+    },
+    {
+     "name": "London",
+     "lat": 51.507,
+     "lon": -0.128,
+     "country": "United Kingdom"
+    }
+   ]
+  },
+  {
+   "id": "s1493",
+   "year": "1493",
+   "title": "Sugar crosses the ocean",
+   "board": "HISPANIOLA",
+   "icon": "crossing",
+   "t": "2:21",
+   "place": "Hispaniola, Caribbean",
+   "story": "On his second voyage Columbus carried sugarcane to Hispaniola, and sugar became a plantation crop worked by enslaved Africans. About 12 million people were forced across the Atlantic; in the 1700s around four in five were taken to the Caribbean and Brazil. Enslaved people rose up again and again. Haiti, once the biggest sugar colony, won its freedom in 1804, and Britain passed its law ending slavery in the empire in 1833.",
+   "sources": [
+    "whs",
+    "whe",
+    "openstax",
+    "windent"
+   ],
+   "geo": [
+    {
+     "name": "Hispaniola",
+     "lat": 19.0,
+     "lon": -71.0,
+     "country": "Caribbean"
+    },
+    {
+     "name": "Haiti",
+     "lat": 18.54,
+     "lon": -72.34,
+     "country": "Haiti"
+    }
+   ]
+  },
+  {
+   "id": "s1778",
+   "year": "1778",
+   "title": "A word comes back from China",
+   "board": "ACHIPUR",
+   "icon": "mill",
+   "t": "3:03",
+   "place": "Achipur, near Calcutta",
+   "story": "Tong Atchew, a Chinese trader, settled near Calcutta. Governor-General Warren Hastings gave him land on the Hooghly river, where he built a sugar mill. The village is still called Achipur after him, and Kolkata's Chinese families visit his grave around the Lunar New Year. A popular story says that is why fine white sugar is called cheeni: from China.",
+   "sources": [
+    "lhi",
+    "outlook",
+    "dh"
+   ],
+   "geo": [
+    {
+     "name": "Achipur",
+     "lat": 22.45,
+     "lon": 88.13,
+     "country": "India"
+    },
+    {
+     "name": "Kolkata",
+     "lat": 22.57,
+     "lon": 88.36,
+     "country": "India"
+    }
+   ]
+  },
+  {
+   "id": "s1834",
+   "year": "1834",
+   "title": "The girmitiyas sail",
+   "board": "CALCUTTA",
+   "icon": "girmit",
+   "t": "3:38",
+   "place": "Calcutta → Mauritius",
+   "story": "As slavery ended, plantations looked for new workers. The Atlas sailed from Calcutta to Mauritius with 36 Indian labourers. Over 1.6 million Indians followed under a contract they called girmit, mostly to cut cane. The work was brutal and wages were often held back. The system ended in 1917, but the girmitiyas stayed and built nations. About two in three Mauritians have Indian roots, and the depot at Aapravasi Ghat is a World Heritage Site.",
+   "sources": [
+    "windent",
+    "whe",
+    "aapravasi"
+   ],
+   "geo": [
+    {
+     "name": "Kolkata",
+     "lat": 22.57,
+     "lon": 88.36,
+     "country": "India"
+    },
+    {
+     "name": "Mauritius",
+     "lat": -20.16,
+     "lon": 57.5,
+     "country": "Mauritius"
+    },
+    {
+     "name": "Fiji",
+     "lat": -17.7,
+     "lon": 178.0,
+     "country": "Fiji"
+    },
+    {
+     "name": "South Africa",
+     "lat": -29.86,
+     "lon": 31.02,
+     "country": "South Africa"
+    }
+   ]
+  },
+  {
+   "id": "s1897",
+   "year": "1897",
+   "title": "The dentist's floss",
+   "board": "FLOSS",
+   "icon": "floss",
+   "t": "4:20",
+   "place": "United States",
+   "story": "William Morrison, a dentist, and John C. Wharton, a confectioner, invented a machine that spins sugar into fluff. At the 1904 World's Fair in St. Louis it sold 68,655 boxes as fairy floss. In Delhi, vendors still sell it from bicycles as budhiya ke baal, the old lady's hair.",
+   "sources": [
+    "wcotton",
+    "natgeo",
+    "dwalla"
+   ],
+   "geo": [
+    {
+     "name": "Nashville",
+     "lat": 36.16,
+     "lon": -86.78,
+     "country": "United States"
+    },
+    {
+     "name": "St. Louis",
+     "lat": 38.63,
+     "lon": -90.2,
+     "country": "United States"
+    },
+    {
+     "name": "Delhi",
+     "lat": 28.61,
+     "lon": 77.21,
+     "country": "India"
+    }
+   ]
+  },
+  {
+   "id": "s2015",
+   "year": "2015",
+   "title": "One rupee",
+   "board": "PULSE",
+   "icon": "pulse",
+   "t": "4:45",
+   "place": "India",
+   "story": "Pulse, a one-rupee raw-mango candy with a tangy, salty centre, went on sale. Its maker says it sold ₹100 crore's worth in eight months. The cane had come home too: in the 2021–22 season India was the world's largest producer and consumer of sugar.",
+   "sources": [
+    "wpulse",
+    "ys",
+    "pib"
+   ],
+   "geo": [
+    {
+     "name": "India",
+     "lat": 22.5,
+     "lon": 79.0,
+     "country": "India"
+    }
+   ]
+  }
+ ],
+ "myths": [
+  {
+   "q": "Candy is an English word.",
+   "a": "It started as Sanskrit khanda, a broken piece, and travelled through Persian, Arabic and French before English picked it up."
+  },
+  {
+   "q": "Candy was always a treat for children.",
+   "a": "In medieval Europe it was sold by apothecaries as medicine, and India's healers used sugar in remedies for centuries."
+  },
+  {
+   "q": "Cheeni proves that sugar came from China.",
+   "a": "China sent a mission to India in 647 to learn sugar-making. The name cheeni is popularly linked to Chinese makers of white sugar in Bengal, much later."
+  },
+  {
+   "q": "No dentist would ever invent a sweet.",
+   "a": "William Morrison did. He was a dentist, and he co-invented the candy floss machine in 1897."
+  }
+ ],
+ "sources": {
+  "whs": {
+   "name": "Wikipedia",
+   "title": "History of sugar",
+   "url": "https://en.wikipedia.org/wiki/History_of_sugar",
+   "note": "Nearchus and the reed; crystals around 350 CE; the Chinese mission and plantations; Venice; Columbus; Saint-Domingue.",
+   "kind": "Encyclopedia"
+  },
+  "greek": {
+   "name": "Greek Reporter",
+   "title": "Alexander the Great, Europe and Asia",
+   "url": "https://greekreporter.com/2026/12/06/alexander-the-great-europe-asia/",
+   "note": "A second account of the reed that gives honey without bees.",
+   "kind": "News"
+  },
+  "wcandy": {
+   "name": "Wikipedia",
+   "title": "Candy",
+   "url": "https://en.wikipedia.org/wiki/Candy",
+   "note": "The word from Sanskrit to English; honey before sugar; early sweets as medicine.",
+   "kind": "Encyclopedia"
+  },
+  "oxford": {
+   "name": "Oxford Companion to Sugar and Sweets",
+   "title": "Indian beginnings",
+   "url": "https://app.ckbk.com/reference/swee13396c03s001e011se001/indian-beginnings",
+   "note": "What khanda and sarkara meant, and early Indian crystal sugar.",
+   "kind": "Book excerpt"
+  },
+  "sep": {
+   "name": "Saturday Evening Post",
+   "title": "In a Word: Like taking candy from a yogi",
+   "url": "https://www.saturdayeveningpost.com/2025/05/in-a-word-like-taking-candy-from-a-yogi/",
+   "note": "The route of the words sugar and candy; sugar in Indian medicine.",
+   "kind": "Magazine"
+  },
+  "tricycle": {
+   "name": "Tricycle",
+   "title": "History of sugar",
+   "url": "https://tricycle.org/article/history-of-sugar/",
+   "note": "Xuanzang on sugar candy as everyday food; sugar's use in medicine.",
+   "kind": "Magazine"
+  },
+  "hatlas": {
+   "name": "History Atlas",
+   "title": "Emperor Taizong sends a Chinese mission to study sugar",
+   "url": "https://www.historyatlas.com/events/emperor-taizong-sends-a-chinese-mission-to-st/",
+   "note": "The 647 mission to Bihar.",
+   "kind": "Article"
+  },
+  "mcgee": {
+   "name": "McGee, On Food and Cooking",
+   "title": "In Europe: a spice and medicine",
+   "url": "https://app.ckbk.com/reference/food00011c12s001e001se004/in-europe-a-spice-and-medicine",
+   "note": "The Crusades, the Venice trade, the 1319 shipment and apothecary sweets.",
+   "kind": "Book excerpt"
+  },
+  "mw": {
+   "name": "Merriam-Webster",
+   "title": "candy",
+   "url": "https://www.merriam-webster.com/dictionary/candy",
+   "note": "English sugar candy from French sucre candi.",
+   "kind": "Dictionary"
+  },
+  "whe": {
+   "name": "World History Encyclopedia",
+   "title": "Sugar and the rise of the plantation system",
+   "url": "https://www.worldhistory.org/article/1784/sugar--the-rise-of-the-plantation-system/",
+   "note": "Columbus's cane, the plantations, and indentured labour after slavery.",
+   "kind": "Encyclopedia"
+  },
+  "openstax": {
+   "name": "OpenStax",
+   "title": "World History Volume 2: The Atlantic slave trade",
+   "url": "https://openstax.org/books/world-history-volume-2/pages/5-4-the-atlantic-slave-trade",
+   "note": "About 12 million people forced across the Atlantic, and where they were taken in the 1700s.",
+   "kind": "University"
+  },
+  "windent": {
+   "name": "Wikipedia",
+   "title": "Indian indenture system",
+   "url": "https://en.wikipedia.org/wiki/Indian_indenture_system",
+   "note": "The 1833 abolition, the Atlas and its 36 labourers, the 1.6 million, girmit, and the end in 1917.",
+   "kind": "Encyclopedia"
+  },
+  "lhi": {
+   "name": "Live History India",
+   "title": "Achipur: India's first Chinese settler",
+   "url": "https://livehistoryindia.com/story/living-culture/achipur-indias-first-chinese-settler",
+   "note": "Tong Atchew, the land from Hastings, the mill and the cheeni story.",
+   "kind": "Magazine"
+  },
+  "outlook": {
+   "name": "Outlook Traveller",
+   "title": "Kolkata: homage to Tong Achew",
+   "url": "https://www.outlooktraveller.com/experiences/heritage/kolkata-homage-tong-achew",
+   "note": "Achipur today and the Lunar New Year visits to his grave.",
+   "kind": "Magazine"
+  },
+  "dh": {
+   "name": "Deccan Herald",
+   "title": "Sugar rush",
+   "url": "https://www.deccanherald.com/features/sugar-rush-972302.html",
+   "note": "The popular link between cheeni and Chinese sugar makers.",
+   "kind": "News"
+  },
+  "aapravasi": {
+   "name": "Wikipedia",
+   "title": "Aapravasi Ghat",
+   "url": "https://en.wikipedia.org/wiki/Aapravasi_Ghat",
+   "note": "The depot, its 2006 World Heritage listing, and the share of Mauritians with Indian roots.",
+   "kind": "Encyclopedia"
+  },
+  "wcotton": {
+   "name": "Wikipedia",
+   "title": "Cotton candy",
+   "url": "https://en.wikipedia.org/wiki/Cotton_candy",
+   "note": "Morrison and Wharton, and the 68,655 boxes at the 1904 fair.",
+   "kind": "Encyclopedia"
+  },
+  "natgeo": {
+   "name": "National Geographic",
+   "title": "The sticky-sweet history of cotton candy",
+   "url": "https://www.nationalgeographic.com/culture/article/the-sticky-sweet-history-of-cotton-candy",
+   "note": "A second account of the dentist, the machine and the fair.",
+   "kind": "Magazine"
+  },
+  "dwalla": {
+   "name": "The Delhi Walla",
+   "title": "City Food: Budiya ke Baal",
+   "url": "https://thedelhiwalla.blog/2016/11/10/city-food-budiya-ke-baal-green-park-2/",
+   "note": "Delhi's cycle vendors and the old lady's hair.",
+   "kind": "Article"
+  },
+  "wpulse": {
+   "name": "Wikipedia",
+   "title": "Pass Pass Pulse",
+   "url": "https://en.wikipedia.org/wiki/Pass_Pass_Pulse",
+   "note": "The 2015 launch, the price, the flavour and the sales figure.",
+   "kind": "Encyclopedia"
+  },
+  "ys": {
+   "name": "YourStory",
+   "title": "Pulse candy",
+   "url": "https://yourstory.com/2016/04/pulse-candy/",
+   "note": "The maker's ₹100 crore in eight months claim.",
+   "kind": "News"
+  },
+  "pib": {
+   "name": "Press Information Bureau",
+   "title": "India as the largest producer and consumer of sugar",
+   "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1865320",
+   "note": "Government release of 5 October 2022 on the 2021–22 season.",
+   "kind": "Government"
+  }
+ }
+}

@@ -12,9 +12,12 @@ const fmtShort = d => new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { da
 const toSec = t => String(t || '0').split(':').reduce((a, b) => a * 60 + (+b || 0), 0);
 const fmtT = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
 const ytId = u => (String(u || '').match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/|live\/)([\w-]{11})/) || [])[1];
-const premiere = d => new Date(d + 'T19:30:00+05:30');
-// a video counts as live only once its premiere time (Sunday 19:30 IST) has passed
-const isLive = e => !!(e && ytId(e.youtube) && premiere(e.date) <= new Date());
+// premiere time is 19:30 IST unless the episode row sets its own "time" (24-hour IST)
+const epTime = e => e.time || '19:30';
+const time12 = e => { const [h, m] = epTime(e).split(':'); return (h % 12 || 12) + ':' + m + (h < 12 ? ' AM' : ' PM'); };
+const premiere = e => new Date(e.date + 'T' + epTime(e) + ':00+05:30');
+// a video counts as live only once its premiere time has passed
+const isLive = e => !!(e && ytId(e.youtube) && premiere(e) <= new Date());
 const ytAt = (meta, sec) => isLive(meta) ? `https://www.youtube.com/watch?v=${ytId(meta.youtube)}&t=${Math.floor(sec)}s` : null;
 const topic = e => e.title.replace(/^History of /i, '');
 const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
@@ -23,7 +26,7 @@ const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { ret
 const KIND = {
   Government: ['#1f6feb', '🏛'], 'International body': ['#0a7ea4', '🌐'], University: ['#8250df', '🎓'], Research: ['#6639ba', '🔬'],
   Museum: ['#bf3989', '🖼'], Library: ['#9a3b8a', '📚'], Archive: ['#8a5a2b', '🗄'], 'Primary source': ['#a0522d', '📜'],
-  Encyclopedia: ['#57606a', '📖'], Dictionary: ['#4d5a66', '🔤'], Book: ['#b35900', '📕'], 'Book excerpt': ['#b35900', '📕'], Journal: ['#7d4e00', '📑'],
+  Encyclopedia: ['#57606a', '📖'], Dictionary: ['#4d5a66', '🔤'], Reference: ['#4d5a66', '🔖'], Book: ['#b35900', '📕'], 'Book excerpt': ['#b35900', '📕'], Journal: ['#7d4e00', '📑'],
   News: ['#cf222e', '📰'], Magazine: ['#d1453b', '🗞'], Article: ['#e16f24', '📄'], Biography: ['#9e6a03', '👤'],
   Industry: ['#2f7d4f', '🏭'], Company: ['#2f7d4f', '🏢'], Summary: ['#6e7781', '📝']
 };
@@ -92,15 +95,15 @@ addEventListener('scroll', () => { const h = document.documentElement.scrollHeig
 
 /* ============================================================ HOME */
 function status(e) {
-  const past = premiere(e.date) <= new Date();
+  const past = premiere(e) <= new Date();
   if (e.data && isLive(e)) return ['NOW SHOWING', 'live'];
   if (e.data && !past) return ['BOARDING', 'board-now'];
   if (e.data) return ['ARRIVED', 'live'];
   return ['SCHEDULED', 'sched'];
 }
 // the latest episode that has premiered; falls back to the first with a page
-const champion = () => [...EPS].reverse().find(e => e.data && premiere(e.date) <= new Date()) || EPS.find(e => e.data) || EPS[0];
-const upcoming = () => EPS.find(e => premiere(e.date) > new Date());
+const champion = () => [...EPS].reverse().find(e => e.data && premiere(e) <= new Date()) || EPS.find(e => e.data) || EPS[0];
+const upcoming = () => EPS.find(e => premiere(e) > new Date());
 
 function countdown(to) {
   let s = Math.max(0, (to - new Date()) / 1000) | 0;
@@ -123,18 +126,18 @@ function renderBoard() {
 }
 
 function pickTicket(i, user) {
-  const e = EPS[i], d = DATA[e.id], live = isLive(e), future = premiere(e.date) > new Date();
+  const e = EPS[i], d = DATA[e.id], live = isLive(e), future = premiere(e) > new Date();
   $$('#dep-rows .dep-row').forEach((r, j) => { r.classList.toggle('sel', j === i); r.setAttribute('aria-pressed', j === i); });
   const t = $('#ticket'); t.style.setProperty('--tk', e.accent || '#D9822B');
   const line = d ? `<div class="tk-line" aria-label="${d.stops.length} stops">${d.stops.map(s => `<i title="${esc(s.year)}: ${esc(s.title)}"></i>`).join('')}</div><div class="tk-ends"><span>${esc(d.stops[0].year)}</span><span>${esc(d.stops[d.stops.length - 1].year)}</span></div>` : '';
   const stats = d
     ? `<span><b>${d.stops.length}</b>stops</span><span><b>${Object.keys(d.sources).length}</b>sources</span><span><b>${esc(d.length)}</b>runtime</span>`
-    : `<span><b>${esc(fmtShort(e.date))}</b>departs</span><span><b>19:30</b>IST</span>`;
+    : `<span><b>${esc(fmtShort(e.date))}</b>departs</span><span><b>${esc(epTime(e))}</b>IST</span>`;
   t.innerHTML = `<div class="tk-img">${e.thumb ? `<img src="${esc(e.thumb)}" alt="Thumbnail for ${esc(e.title)}" width="640" height="360">` : '<div class="soon">?</div>'}${live ? '<span class="tk-badge">▶ Now showing</span>' : future && d ? '<span class="tk-badge up">Boarding</span>' : ''}</div>
     <div class="tk-body"><div class="tk-no"><span>Platform ${i + 1} · Episode ${i + 1}</span><span>${esc(fmtDate(e.date))}</span></div>
     <div class="tk-title">${esc(topic(e))}</div><div class="tk-hook">${esc(e.hook)}</div>${line}
     <div class="tk-stats">${stats}</div>
-    ${future ? `<div class="tk-count"><span>Premieres in</span> <b data-to="${premiere(e.date).getTime()}"></b></div>` : ''}
+    ${future ? `<div class="tk-count"><span>Premieres in</span> <b data-to="${premiere(e).getTime()}"></b></div>` : ''}
     <div class="cta">${d ? `<a class="btn main" href="#${esc(e.id)}">Board this train →</a>` : ''}${live ? `<a class="btn" href="${esc(e.youtube)}" target="_blank" rel="noopener">▶ YouTube</a>` : ''}</div>
     ${d ? '' : '<span class="tk-stamp">Ticket not issued yet</span>'}</div>`;
   tickCountdowns();
@@ -172,7 +175,7 @@ function renderNav() {
     return d ? `<a class="em-row" href="#${esc(e.id)}" data-id="${esc(e.id)}" data-s="${esc((e.title + ' ' + e.hook + ' ' + extra).toLowerCase())}">${body}</a>`
              : `<div class="em-row soon" data-s="${esc((e.title + ' ' + e.hook).toLowerCase())}" aria-disabled="true">${body}</div>`;
   };
-  const on = EPS.filter(e => e.data && premiere(e.date) <= now).reverse(), up = EPS.filter(e => !(e.data && premiere(e.date) <= now));
+  const on = EPS.filter(e => e.data && premiere(e) <= now).reverse(), up = EPS.filter(e => !(e.data && premiere(e) <= now));
   $('#em-list').innerHTML = (on.length ? `<div class="em-g"><h4>On the line <span>${on.length}</span></h4>${on.map(row).join('')}</div>` : '') +
     (up.length ? `<div class="em-g"><h4>Coming up <span>${up.length}</span></h4>${up.map(row).join('')}</div>` : '') +
     '<p class="em-none" hidden>No episode matches that. Try another word.</p>';
@@ -237,7 +240,7 @@ function buildEpisode(meta) {
   const w = $('#ep-watch');
   w.removeAttribute('target');
   if (isLive(meta)) { w.href = meta.youtube; w.textContent = '▶ Watch on YouTube'; w.target = '_blank'; w.rel = 'noopener'; }
-  else { w.removeAttribute('href'); w.textContent = (premiere(meta.date) > new Date() ? 'Premieres ' + fmtDate(meta.date) + ', 7:30 PM IST' : 'Video link coming soon'); }
+  else { w.removeAttribute('href'); w.textContent = (premiere(meta) > new Date() ? 'Premieres ' + fmtDate(meta.date) + ', ' + time12(meta) + ' IST' : 'Video link coming soon'); }
   $('#ep-facts').innerHTML = [[EP.stops.length, 'stops'], [Object.keys(EP.sources).length, 'sources'], [EP.length, 'minutes']].map(([b, s]) => `<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
   $$('#ep-facts b').slice(0, 2).forEach(counter);
 
@@ -284,7 +287,7 @@ function renderStop(dir) {
   const sc = $('#scene');
   const art = s.photo ? `<img src="${esc(s.photo.src)}" alt="${esc(s.photo.alt || s.title)}">`
     : `<svg viewBox="0 0 320 224" role="img" aria-label="${esc(s.title)} illustration" style="color:var(--ink)">${(window.SCENES[s.icon] || window.SCENES.glasses)()}</svg>`;
-  sc.innerHTML = `<div class="layer" style="--dir:${dir * 40}px">${art}</div><span class="board stamp">${esc(s.year)}</span><span class="swipe">← swipe →</span>`;
+  sc.innerHTML = `<div class="layer" style="--dir:${dir * 40}px">${art}</div><span class="board scene-yr">${esc(s.year)}</span><span class="swipe">← swipe →</span>`;
   $('#scene-cap').textContent = s.photo ? (s.photo.credit || '') : "Illustration in the episode's stick-figure style.";
   const yt = ytAt(META, toSec(s.t));
   $('#st-meta').innerHTML = `<span>Stop ${idx + 1} of ${EP.stops.length}</span><span>📍 ${esc(s.place)}</span>` +
@@ -347,10 +350,10 @@ function buildWatch() {
     '<div class="vt-head" id="vt-head"></div>';
   $('#vt-ticks').innerHTML = [0, .25, .5, .75, 1].map(f => `<span>${fmtT(total * f)}</span>`).join('');
   const id = isLive(META) && ytId(META.youtube);
-  const future = premiere(META.date) > new Date();
+  const future = premiere(META) > new Date();
   $('#player').innerHTML = `<div class="poster"><img src="${esc(META.thumb || '')}" alt=""><div class="msg">${id
     ? `<button class="playbig" id="play" aria-label="Play the episode here">▶</button><b>Play here and follow the sources</b><span>Sources update as the video plays</span>`
-    : `<b>${future ? 'Premieres ' + esc(fmtDate(META.date)) + ', 7:30 PM IST' : 'Video link coming soon'}</b>${future ? `<span class="tk-count" style="justify-content:center"><span>in</span> <b data-to="${premiere(META.date).getTime()}"></b></span>` : ''}<span>Until then, tap the chapters below to explore each stop's sources.</span>`}</div></div>`;
+    : `<b>${future ? 'Premieres ' + esc(fmtDate(META.date)) + ', ' + time12(META) + ' IST' : 'Video link coming soon'}</b>${future ? `<span class="tk-count" style="justify-content:center"><span>in</span> <b data-to="${premiere(META).getTime()}"></b></span>` : ''}<span>Until then, tap the chapters below to explore each stop's sources.</span>`}</div></div>`;
   if (id) $('#play').onclick = () => startPlayer(id, segs[idx] ? segs[idx].a : 0);
   syncWatch();
 }
@@ -413,7 +416,8 @@ function startPlayer(id, start) {
 function destroyPlayer() { clearInterval(ytPoll); ytPoll = null; try { player && player.destroy && player.destroy(); } catch (e) {} player = null; }
 
 /* ---- passport: each place is a stamp ---- */
-const CTY = { India: '#D9822B', 'United Kingdom': '#2D5DA8', China: '#C0392B', Ireland: '#2E8B57', Germany: '#7A4FA8', 'United States': '#1F7A8C' };
+const CTY = { India: '#D9822B', 'United Kingdom': '#2D5DA8', China: '#C0392B', Ireland: '#2E8B57', Germany: '#7A4FA8', 'United States': '#1F7A8C',
+  France: '#3F51B5', Italy: '#2F7D4F', Greece: '#2B7BB9', Caribbean: '#B5472F', Haiti: '#8E3B63', Mauritius: '#0F8A7E', Fiji: '#2A8FA8', 'South Africa': '#6B7F1E' };
 const hash = t => [...t].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
 function buildPassport() {
   const P = {};

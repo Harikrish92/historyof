@@ -18,9 +18,9 @@ Live site (after Pages is enabled): https://harikrish92.github.io/historyof/
 
 ## Adding an episode
 
-1. Add a row to `site/data/episodes.json` (`id`, `title`, `hook`, `date`, `accent`, `thumb`, `youtube`, `data`).
-2. Create `site/data/<id>.json` following `chai.json`: `stops` (each with `t` = timestamp in the video, `sources` keys, optional `photo`, and `geo` = list of `{name, country, lat, lon}`), `myths`, `sources`.
-   The YouTube link only goes live on the site once the premiere time (episode `date`, 19:30 IST) has passed.
+1. Add a row to `site/data/episodes.json` (`id`, `title`, `hook`, `date`, `accent`, `thumb`, `youtube`, `data`, and `time` if it does not premiere at 19:30 IST).
+2. Create `site/data/<id>.json` following `chai.json`: `stops` (each with `t` = timestamp in the video, `sources` keys, optional `photo` (without one, `icon` names a drawing in `site/js/scenes.js`), and `geo` = list of `{name, country, lat, lon}`), `myths`, `sources`.
+   The YouTube link only goes live on the site once the premiere time (episode `date` at `time`, default 19:30 IST) has passed.
 3. Put images in `site/img/`. Push to `main` and the site redeploys.
 
 Rows without a `data` file show as "Scheduled" / "Ticket not issued yet".
