@@ -1,0 +1,393 @@
+{
+ "id": "snakes-ladders",
+ "title": "History of Snakes & Ladders",
+ "subtitle": "It was never a game about winning",
+ "length": "5:15",
+ "intro": "The first boards had more snakes than ladders, and their squares were named after virtues and vices. Snakes & Ladders began in India as a lesson in karma, travelled to London as a curiosity, became a race to 100, and is still played all night in South India before Vaikunta Ekadasi. Eight stops, from a Jain hymn to tonight's family game.",
+ "turn": "The story turns in 1892. Until then the board is a map of the soul, with no finish line and more falls than climbs. A London toymaker evens out the snakes and ladders, drops the vices, and turns heaven into square 100.",
+ "stops": [
+  {
+   "id": "s900",
+   "year": "900s",
+   "title": "A Jain lesson on cloth",
+   "board": "KARMA",
+   "icon": "glasses",
+   "t": "0:23",
+   "place": "Western India",
+   "story": "Some scholars read a passage in the Jain poet Dhanapala's tenth-century hymn, the Rishabha Panchashika, as an early mention of the game. Jain teachers later painted it on cloth: 84 numbered squares, each with a short lesson on conduct. Good deeds were ladders, bad ones were snakes, and there was no finish at 100: the soul kept going, life after life, until it was free.",
+   "sources": [
+    "wikigc",
+    "dh",
+    "vamjain",
+    "scroll",
+    "map"
+   ],
+   "photo": {
+    "src": "img/snakes-ladders/stop-900s.jpg",
+    "alt": "A Jain teacher beside an 84-square cloth board with kindness and anger squares",
+    "credit": "Still from the episode, History Of"
+   },
+   "geo": [
+    {
+     "name": "Western India",
+     "lat": 23.0,
+     "lon": 72.6,
+     "country": "India"
+    }
+   ]
+  },
+  {
+   "id": "s1200",
+   "year": "1200s",
+   "title": "A saint's legend",
+   "board": "LEGEND",
+   "icon": "glasses",
+   "t": "0:55",
+   "place": "Maharashtra",
+   "story": "A popular story credits the Marathi poet-saint Dnyaneshwar, who lived around 1275 to 1296, with inventing the game. It is a lovely story, but the oldest written version we know comes from 1871, in a Sanskrit astrology book by Venkatarama Harikrishna of Aurangabad. Treat it as a legend.",
+   "sources": [
+    "scroll",
+    "map",
+    "dh"
+   ],
+   "photo": {
+    "src": "img/snakes-ladders/stop-1200s.jpg",
+    "alt": "A poet-saint under a tree with a speech bubble holding a ladder",
+    "credit": "Still from the episode, History Of"
+   },
+   "geo": [
+    {
+     "name": "Maharashtra",
+     "lat": 19.0,
+     "lon": 75.7,
+     "country": "India"
+    },
+    {
+     "name": "Aurangabad",
+     "lat": 19.88,
+     "lon": 75.34,
+     "country": "India"
+    }
+   ]
+  },
+  {
+   "id": "s1700",
+   "year": "c. 1700",
+   "title": "Many faiths, one board",
+   "board": "HEAVENS",
+   "icon": "glasses",
+   "t": "1:27",
+   "place": "Across India",
+   "story": "By the 1700s there were Jain boards that ended in liberation, Hindu boards that ended in Vaikuntha, Vishnu's home, and a Mughal-era Muslim version of 100 squares climbing to the throne of God. Boards came in 72, 84, 100 and 128 squares, and the game was a favourite with women at Rajasthan's royal courts.",
+   "sources": [
+    "map",
+    "dh",
+    "wikigc",
+    "scroll",
+    "vamjain"
+   ],
+   "photo": {
+    "src": "img/snakes-ladders/stop-1700.jpg",
+    "alt": "Jain, Hindu and Muslim boards on three easels",
+    "credit": "Still from the episode, History Of"
+   },
+   "geo": [
+    {
+     "name": "Rajasthan",
+     "lat": 26.9,
+     "lon": 75.8,
+     "country": "India"
+    }
+   ]
+  },
+  {
+   "id": "s1780",
+   "year": "1780",
+   "title": "A board for 'Rupee' Johnson",
+   "board": "LUCKNOW",
+   "icon": "glasses",
+   "t": "1:53",
+   "place": "Lucknow → London",
+   "story": "Around 1780 the East India Company officer Richard Johnson, nicknamed 'Rupee' Johnson, had a board made in Lucknow for his collection. He was tied to the seizure of treasure from the Begums of Oudh, the royal women of Awadh, and much of India's art reached London this way. The board survived and is in the British Library: snakes, scorpions and ladders climbing to five heavens.",
+   "sources": [
+    "scroll",
+    "map"
+   ],
+   "photo": {
+    "src": "img/snakes-ladders/stop-1780.jpg",
+    "alt": "The Lucknow board in a glass case at the British Library",
+    "credit": "Still from the episode, History Of"
+   },
+   "geo": [
+    {
+     "name": "Lucknow",
+     "lat": 26.85,
+     "lon": 80.95,
+     "country": "India"
+    },
+    {
+     "name": "London",
+     "lat": 51.507,
+     "lon": -0.128,
+     "country": "United Kingdom"
+    }
+   ]
+  },
+  {
+   "id": "s1831",
+   "year": "1831",
+   "title": "A gift to London",
+   "board": "LONDON",
+   "icon": "ship",
+   "t": "2:21",
+   "place": "Maharashtra → London",
+   "story": "In 1831 Henry Dundas Robertson gave the Royal Asiatic Society a board painted around 1800 by an artist from Maharashtra, 84 by 90 centimetres. Families coming home from India helped carry the game into English homes, still covered in Indian virtues and vices.",
+   "sources": [
+    "ras",
+    "scroll",
+    "wikisl"
+   ],
+   "photo": {
+    "src": "img/snakes-ladders/stop-1831.jpg",
+    "alt": "Robertson presents a painted board at the Royal Asiatic Society",
+    "credit": "Still from the episode, History Of"
+   },
+   "geo": [
+    {
+     "name": "Maharashtra",
+     "lat": 19.0,
+     "lon": 75.7,
+     "country": "India"
+    },
+    {
+     "name": "London",
+     "lat": 51.507,
+     "lon": -0.128,
+     "country": "United Kingdom"
+    }
+   ]
+  },
+  {
+   "id": "s1892",
+   "year": "1892",
+   "title": "The race to 100",
+   "board": "RACE",
+   "icon": "glasses",
+   "t": "2:54",
+   "place": "London",
+   "story": "In 1892 the London toymaker F. H. Ayres registered a Snakes and Ladders design: a round board of 100 squares with five snakes and five ladders. Snakes and ladders were now even, the Indian virtues and vices were dropped, and heaven became square 100. A game about the soul had become a race.",
+   "sources": [
+    "vamayres",
+    "scroll",
+    "dh",
+    "wikisl",
+    "jaques"
+   ],
+   "photo": {
+    "src": "img/snakes-ladders/stop-1892.jpg",
+    "alt": "A toymaker beside a round spiral board stamped REGISTERED",
+    "credit": "Still from the episode, History Of"
+   },
+   "geo": [
+    {
+     "name": "London",
+     "lat": 51.507,
+     "lon": -0.128,
+     "country": "United Kingdom"
+    }
+   ]
+  },
+  {
+   "id": "s1943",
+   "year": "1943",
+   "title": "Chutes and cookies",
+   "board": "CHUTES",
+   "icon": "glasses",
+   "t": "3:27",
+   "place": "Britain · USA",
+   "story": "Wartime Britain's boards went plain, numbers only, with the Indian pictures gone. In America Milton Bradley launched Chutes and Ladders in 1943, reportedly dropping snakes so as not to scare children. Good deeds like mowing the lawn climbed; eating too many cookies slid you down.",
+   "sources": [
+    "wikisl",
+    "sahapedia",
+    "toytales",
+    "dh"
+   ],
+   "photo": {
+    "src": "img/snakes-ladders/stop-1943.jpg",
+    "alt": "A boy mowing a lawn by a ladder and a cookie jar by a slide",
+    "credit": "Still from the episode, History Of"
+   },
+   "geo": [
+    {
+     "name": "United States",
+     "lat": 39.8,
+     "lon": -98.6,
+     "country": "United States"
+    },
+    {
+     "name": "London",
+     "lat": 51.507,
+     "lon": -0.128,
+     "country": "United Kingdom"
+    }
+   ]
+  },
+  {
+   "id": "stoday",
+   "year": "Today",
+   "title": "A night for Vaikuntha",
+   "board": "PARAMAPADAM",
+   "icon": "glasses",
+   "t": "3:55",
+   "place": "Tamil Nadu, Andhra Pradesh, Telangana, Karnataka",
+   "story": "In South India the board still carries its old name, Paramapada Sopanam, the stairway to the highest place. Many families play it through the night before Vaikunta Ekadasi, and temples open the Paramapada Vasal, the doorway to heaven, that morning. For one night a year, the race is a prayer again.",
+   "sources": [
+    "scroll",
+    "dtnext",
+    "ch"
+   ],
+   "photo": {
+    "src": "img/snakes-ladders/stop-today.jpg",
+    "alt": "A family playing by an oil lamp at night, a temple in the window",
+    "credit": "Still from the episode, History Of"
+   },
+   "geo": [
+    {
+     "name": "Tamil Nadu",
+     "lat": 11.1,
+     "lon": 78.7,
+     "country": "India"
+    },
+    {
+     "name": "Andhra Pradesh",
+     "lat": 15.9,
+     "lon": 79.7,
+     "country": "India"
+    },
+    {
+     "name": "Telangana",
+     "lat": 17.4,
+     "lon": 78.5,
+     "country": "India"
+    },
+    {
+     "name": "Karnataka",
+     "lat": 12.97,
+     "lon": 77.59,
+     "country": "India"
+    }
+   ]
+  }
+ ],
+ "myths": [
+  {
+   "q": "Snakes & Ladders was invented in Victorian England.",
+   "a": "Britain adopted it in the 1800s. The game came from India, where it was played for centuries as gyan chaupar, moksha patam and paramapada sopanam."
+  },
+  {
+   "q": "Saint Dnyaneshwar invented the game in the 1200s.",
+   "a": "It is a popular legend. The earliest written version of the claim we know dates from 1871."
+  },
+  {
+   "q": "There have always been as many ladders as snakes.",
+   "a": "Indian boards often had more snakes than ladders. The even split came with the English race version, like the 1892 board with five of each."
+  },
+  {
+   "q": "Chutes and Ladders is a different game.",
+   "a": "It is the same board, renamed by Milton Bradley in 1943 with playground slides in place of snakes."
+  }
+ ],
+ "sources": {
+  "wikigc": {
+   "name": "Wikipedia",
+   "title": "Gyan chauper",
+   "url": "https://en.wikipedia.org/wiki/Gyan_chauper",
+   "note": "Jain, Hindu and Muslim versions; the 84-square Jain board; the Mughal-era 100-square version; Dhanapala's Rishabha Panchashika.",
+   "kind": "Encyclopedia"
+  },
+  "wikisl": {
+   "name": "Wikipedia",
+   "title": "Snakes and ladders",
+   "url": "https://en.wikipedia.org/wiki/Snakes_and_ladders",
+   "note": "Lists the vice squares of the Indian board; arrival in England in the 1890s; plainer boards by the 1940s; Chutes and Ladders in 1943.",
+   "kind": "Encyclopedia"
+  },
+  "dh": {
+   "name": "Deccan Herald",
+   "title": "An Indian game that transfixed Victorian England",
+   "url": "https://www.deccanherald.com/features/an-indian-game-that-transfixed-victorian-england-1230460.html",
+   "note": "Snakes often outnumbered ladders; Vaishnava and Sufi versions; Ayres's 1892 patent; Chutes and Ladders reportedly avoided snakes to spare children.",
+   "kind": "News"
+  },
+  "scroll": {
+   "name": "Scroll.in",
+   "title": "Gyan chaupar to snakes and ladders",
+   "url": "https://scroll.in/article/972864/gyan-chaupar-to-snakes-and-ladders-how-a-game-about-a-karmic-journey-became-a-plaything-for-kids",
+   "note": "The Johnson board from Lucknow, the 1871 Dnyaneshwar claim, board sizes of 72 to 128 squares, the 1892 patent and Paramapada Sopanam on Vaikunta Ekadasi.",
+   "kind": "News"
+  },
+  "map": {
+   "name": "MAP Academy",
+   "title": "Gyan Chaupar",
+   "url": "https://mapacademy.io/?p=1250",
+   "note": "The Johnson board's snakes, scorpions and five heavens; Vaishnava boards ending in Vaikuntha; the game played over many rebirths.",
+   "kind": "Encyclopedia"
+  },
+  "vamjain": {
+   "name": "Victoria and Albert Museum",
+   "title": "Gyanbazi (CIRC.324-1972)",
+   "url": "https://collections.vam.ac.uk/item/O59776/gyanbazi-game-unknown/",
+   "note": "A Jain cloth board from Gujarat with 84 squares of conduct; popular with women at Rajasthani courts in the 18th and 19th centuries.",
+   "kind": "Museum"
+  },
+  "vamayres": {
+   "name": "Victoria and Albert Museum",
+   "title": "Snakes and ladders, F. H. Ayres (B.892-1993)",
+   "url": "https://collections.vam.ac.uk/item/O26344/snakes-and-ladders-board-game/",
+   "note": "Registered in 1892: a round board of 100 squares with five snakes and five ladders.",
+   "kind": "Museum"
+  },
+  "ras": {
+   "name": "Royal Asiatic Society",
+   "title": "Snakes and Ladders",
+   "url": "https://royalasiaticsociety.org/snakes-and-ladders/",
+   "note": "Board painted c. 1800 by a Maharashtra artist, 84 × 90 cm, given by Henry Dundas Robertson in 1831.",
+   "kind": "Archive"
+  },
+  "sahapedia": {
+   "name": "Sahapedia",
+   "title": "Gyan Chaupar: the game that became Snakes and Ladders",
+   "url": "https://www.sahapedia.org/gyan-chaupar-game-became-snakes-and-ladders-british-india",
+   "note": "Wartime pressures produced the plain, chance-based game common today.",
+   "kind": "Encyclopedia"
+  },
+  "toytales": {
+   "name": "Toy Tales",
+   "title": "Chutes and Ladders from Milton Bradley (1943)",
+   "url": "https://toytales.ca/chutes-ladders-milton-bradley-1943/",
+   "note": "Playground slides replaced snakes; mowing the lawn moves you up, too many cookies move you down.",
+   "kind": "Article"
+  },
+  "jaques": {
+   "name": "Jaques of London",
+   "title": "Who invented Snakes and Ladders?",
+   "url": "https://www.jaqueslondon.co.uk/blogs/posts/who-invented-snakes-and-ladders",
+   "note": "The Indian original had more snakes than ladders; the Victorian edition evened them out and dropped the vices.",
+   "kind": "Company"
+  },
+  "dtnext": {
+   "name": "DT Next",
+   "title": "Vaikunta Ekadasi, doorway to heaven",
+   "url": "https://www.dtnext.in/lifestyle/spirituality/vaikunta-ekadasi-doorway-to-heaven",
+   "note": "Children and adults play snakes and ladders through the night before Vaikunta Ekadasi.",
+   "kind": "News"
+  },
+  "ch": {
+   "name": "Culture and Heritage",
+   "title": "Vaikunta Ekadasi in the Vishnu temples of Tamil Nadu",
+   "url": "https://cultureandheritage.org/vaikunta-ekadasi-in-the-vishnu-perumal-temples-of-tamil-nadu",
+   "note": "The Paramapada Vasal, the gateway to Vaikuntha, opens on Vaikunta Ekadasi.",
+   "kind": "Article"
+  }
+ }
+}

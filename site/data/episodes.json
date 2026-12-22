@@ -1,9 +1,10 @@
 [
-{"id": "chai", "title": "History of Chai", "hook": "How India took Britain's tea and made it its own", "date": "2026-11-29", "status": "Premieres", "youtube": "https://youtu.be/i6v2Af-M4XY", "thumb": "img/chai-thumb.jpg", "accent": "#D9822B", "data": "data/chai.json"},
-{"id": "shampoo", "title": "History of Shampoo", "hook": "The Indian who taught Britain to wash its hair", "date": "2026-12-06", "status": "Premieres", "accent": "#5B8C3A", "youtube": "https://youtu.be/ek-WleJTytc", "thumb": "img/shampoo-thumb.jpg", "data": "data/shampoo.json"},
-{"id": "snakes-ladders", "title": "History of Snakes & Ladders", "hook": "A board game about karma, from India", "date": "2026-12-13", "status": "Coming soon", "accent": "#5B8C3A"},
-{"id": "pyjamas", "title": "History of Pyjamas", "hook": "The Hindustani word the whole world sleeps in", "date": "2026-12-20", "status": "Coming soon", "accent": "#7A5BA6"},
-{"id": "candy", "title": "History of Candy", "hook": "Where the word, and the sugar crystal, came from", "date": "2026-12-27", "status": "Coming soon", "accent": "#D9486B"},
+{"id": "chai", "title": "History of Chai", "hook": "How India took Britain's tea and made it its own", "date": "2026-11-29", "status": "Live", "youtube": "https://youtu.be/i6v2Af-M4XY", "thumb": "img/chai-thumb.jpg", "accent": "#D9822B", "data": "data/chai.json"},
+{"id": "shampoo", "title": "History of Shampoo", "hook": "The Indian who taught Britain to wash its hair", "date": "2026-12-06", "status": "Live", "accent": "#5B8C3A", "youtube": "https://youtu.be/ek-WleJTytc", "thumb": "img/shampoo-thumb.jpg", "data": "data/shampoo.json", "time": "18:30"},
+{"id": "snakes-ladders", "title": "History of Snakes & Ladders", "hook": "A board game about karma, from India", "date": "2026-12-13", "status": "Live", "accent": "#3A9D5D", "time": "18:30", "youtube": "https://youtu.be/fR9BinfVMq8", "thumb": "img/snakes-ladders-thumb.jpg", "data": "data/snakes-ladders.json"},
+{"id": "pyjamas", "title": "History of Pyjamas", "hook": "The Hindustani word the whole world sleeps in", "date": "2026-12-20", "status": "Live", "accent": "#3F51B5", "youtube": "https://youtu.be/z7iVaHf4t4w", "thumb": "img/pyjamas-thumb.jpg", "data": "data/pyjamas.json"},
+{"id": "candy", "title": "History of Candy", "hook": "Where the word, and the sugar crystal, came from", "date": "2026-12-27", "status": "Premieres", "accent": "#D9486B", "time": "18:30", "youtube": "https://youtu.be/zXGB_fMxGB0", "thumb": "img/candy-thumb.jpg", "data": "data/candy.json"},
 {"id": "buttons", "title": "History of Buttons", "hook": "One of the oldest was found in the Indus Valley", "date": "2027-01-03", "status": "Coming soon", "accent": "#8A6A3B"},
-{"id": "diamonds", "title": "History of Diamonds", "hook": "Golconda, the Koh-i-Noor and India's ancient mines", "date": "2027-01-10", "status": "Coming soon", "accent": "#4B7BA8"}
+{"id": "diamonds", "title": "History of Diamonds", "hook": "Golconda, the Koh-i-Noor and India's ancient mines", "date": "2027-01-10", "status": "Coming soon", "accent": "#4B7BA8"},
+{"id": "black-pepper", "title": "History of Black Pepper", "hook": "The Malabar spice that sent ships around the world", "date": "2027-01-17", "status": "Coming soon", "accent": "#3B3B3B"}
 ]
