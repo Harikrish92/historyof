@@ -20,7 +20,7 @@ export async function create(host, { level, players, still, onDie }) {
   });
   const SKIN = ['#3a9d5d', '#d9534a', '#3f7fbf', '#8e5bb0', '#e08a2e'];
   level.snakes.forEach(([a, b], k) => {
-    let [x, y] = at(a); x += 27; y -= 14; const [u, v] = at(b), nx = (v - y) * .14, ny = -(u - x) * .14, m = [(x + u) / 2, (y + v) / 2], d = `M${x} ${y}Q${(x + m[0]) / 2 + nx} ${(y + m[1]) / 2 + ny} ${m[0]} ${m[1]}T${u} ${v}`;
+    let [x, y] = at(a); x += 27; y -= 14; let [u, v] = at(b); if (cell(a).r - cell(b).r < 2) u += 26; const nx = (v - y) * .14, ny = -(u - x) * .14, m = [(x + u) / 2, (y + v) / 2], d = `M${x} ${y}Q${(x + m[0]) / 2 + nx} ${(y + m[1]) / 2 + ny} ${m[0]} ${m[1]}T${u} ${v}`;
     s += `<g fill="none" stroke-linecap="round"><path d="${d}" stroke="#1b1b1b" stroke-width="20"/><path d="${d}" stroke="${SKIN[k % 5]}" stroke-width="14"/><path d="${d}" stroke="#ffe9a8" stroke-width="3" stroke-dasharray="7 12"/></g><circle cx="${x}" cy="${y}" r="16" fill="${SKIN[k % 5]}" stroke="#1b1b1b" stroke-width="3"/><circle cx="${x - 6}" cy="${y - 4}" r="4" fill="#fff"/><circle cx="${x + 6}" cy="${y - 4}" r="4" fill="#fff"/>`;
   });
   const wrap = document.createElement('div'); wrap.className = 'bd-flat';

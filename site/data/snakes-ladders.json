@@ -428,7 +428,7 @@
   }
  ],
  "board": {
-  "note": "Real boards were bigger: Jain boards had 84 squares and the 1892 London board had 100 and was round. Ours has 36 so a game fits in a lesson. The words on the squares are the kind of good and bad deeds named on old Indian boards.",
+  "note": "Real boards were bigger and harder: Jain boards had 84 squares, the 1892 London board had 100 and was round, and old Indian boards often had more snakes than ladders. Ours has 36 squares and friendly snakes, so everyone can reach the top. The words are the kind of good and bad deeds named on old Indian boards.",
   "levels": [
    {
     "id": "old",
@@ -436,13 +436,18 @@
     "short": "Old Indian board",
     "when": "Before 1892",
     "words": true,
-    "intro": "Good deeds lift you up. Bad deeds slide you down. Watch out: there are more snakes than ladders!",
+    "intro": "Good deeds lift you up. Bad deeds slide you down. Our board is a kind one, with more ladders than snakes. The real old boards often had more snakes!",
     "goal": "FREEDOM",
     "ladders": [
      [
       2,
       14,
       "KINDNESS"
+     ],
+     [
+      4,
+      16,
+      "FAITH"
      ],
      [
       8,
@@ -453,33 +458,28 @@
       13,
       25,
       "KNOWLEDGE"
+     ],
+     [
+      19,
+      31,
+      "RELIABILITY"
      ]
     ],
     "snakes": [
      [
       35,
-      23,
+      26,
       "PRIDE"
      ],
      [
-      34,
+      28,
       21,
-      "GREED"
-     ],
-     [
-      30,
-      7,
       "ANGER"
      ],
      [
-      22,
+      15,
       10,
       "LYING"
-     ],
-     [
-      16,
-      4,
-      "THEFT"
      ]
     ],
     "stories": [
@@ -487,7 +487,7 @@
      11,
      17,
      24,
-     28,
+     29,
      33
     ],
     "stop": "s900"
@@ -510,30 +510,22 @@
       20
      ],
      [
-      13,
-      25
-     ],
-     [
-      21,
-      32
+      19,
+      31
      ]
     ],
     "snakes": [
      [
       35,
-      23
+      26
      ],
      [
-      30,
-      7
+      28,
+      21
      ],
      [
-      22,
+      15,
       10
-     ],
-     [
-      16,
-      4
      ]
     ],
     "stories": [
@@ -541,7 +533,7 @@
      11,
      17,
      24,
-     27,
+     29,
      33
     ],
     "stop": "s1892"
@@ -620,6 +612,7 @@
      "Every full moon"
     ]
    }
-  ]
+  ],
+  "maxSlides": 2
  }
 }

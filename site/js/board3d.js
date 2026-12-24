@@ -70,8 +70,8 @@ export async function create(host, { level, players, still, onDie }) {
   /* ---- snakes ---- */
   const SKIN = [0x3a9d5d, 0xd9534a, 0x3f7fbf, 0x8e5bb0, 0xe08a2e];
   level.snakes.forEach(([a, b], k) => {
-    const p = at(a, .3), q = at(b, .24); p.x += .26; p.z -= .12; const d = q.clone().sub(p), side = new T.Vector3(-d.z, 0, d.x).normalize(), pts = [], M = 28, waves = Math.max(1.5, Math.round(d.length()) * .5 + .5);
-    for (let i = 0; i <= M; i++) { const t = i / M; pts.push(p.clone().lerp(q, t).addScaledVector(side, Math.sin(t * Math.PI * 2 * waves / 1.5) * .18 * Math.min(1, t * 5, (1 - t) * 5) * (side.x < 0 ? -1 : 1))); }
+    const p = at(a, .3), q = at(b, .24); p.x += .26; p.z -= .12; if (cell(a).r - cell(b).r < 2) q.x += .24; const d = q.clone().sub(p), side = new T.Vector3(-d.z, 0, d.x).normalize(), pts = [], M = 28, waves = Math.max(1.5, Math.round(d.length()) * .5 + .5);
+    for (let i = 0; i <= M; i++) { const t = i / M; pts.push(p.clone().lerp(q, t).addScaledVector(side, Math.sin(t * Math.PI * 2 * waves / 1.5) * (d.length() < 1.6 ? .07 : .18) * Math.min(1, t * 5, (1 - t) * 5) * (side.x < 0 ? -1 : 1))); }
     const curve = new T.CatmullRomCurve3(pts), S = 90, R = 10;
     const tube = rad => { // taper towards the tail
       const g = new T.TubeGeometry(curve, S, rad, R), pos = g.attributes.position, v = new T.Vector3(), c = new T.Vector3();

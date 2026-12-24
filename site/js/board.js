@@ -76,7 +76,8 @@ export function start(root, { ep, ui, still, level: first }) {
     await R.roll(n); if (!alive(id)) return;
     msg(`${p.name} rolled ${n}.`);
     for (let k = 0; k < n && p.pos < LAST; k++) { await R.step(i, p.pos, p.pos + 1); if (!alive(id)) return; p.pos++; sfx('step'); who(); }
-    const up = L.ladders.find(l => l[0] === p.pos), down = L.snakes.find(s => s[0] === p.pos), hit = up || down;
+    const up = L.ladders.find(l => l[0] === p.pos), snake = L.snakes.find(s => s[0] === p.pos), asleep = snake && p.slides >= B.maxSlides, down = asleep ? null : snake, hit = up || down;
+    if (asleep) { msg(`Shh! The snake is asleep. ${p.name} ${p.name === 'You' ? 'tiptoe' : 'tiptoes'} past.`); sfx('yes'); await wait(1200); if (!alive(id)) return; } // nobody slides more than maxSlides times in a game
     if (hit) {
       const w = (hit[2] || '').toLowerCase();
       msg(up ? (w ? `${p.name} showed ${w}. Up the ladder!` : `Up the ladder, ${p.name}!`) : (w ? `Oh no, ${w}! ${p.name} ${p.name === 'You' ? 'slide' : 'slides'} down.` : `Whoops! ${p.name} ${p.name === 'You' ? 'slide' : 'slides'} down. No lesson here, just bad luck.`));
@@ -95,7 +96,7 @@ export function start(root, { ep, ui, still, level: first }) {
     msg(`${p.name} ${p.name === 'You' ? 'win' : 'wins'}!`); who();
     ui.finish('board', {
       title: mine ? (p.name === 'You' ? 'You reached the top!' : `${p.name} reached the top!`) : 'Chalky got there first!',
-      text: L.words ? `The old board was a lesson: it is hard to climb and easy to slip. ${all.slides} ${all.slides === 1 ? 'slide' : 'slides'} and ${all.climbs} ${all.climbs === 1 ? 'climb' : 'climbs'} this game.` : 'Same game, new idea. Without the good and bad deeds, it is a race and nothing else.',
+      text: L.words ? `The old game was a lesson: good deeds take you up. Real boards often had more snakes than ladders, so it was much harder! ${all.slides} ${all.slides === 1 ? 'slide' : 'slides'} and ${all.climbs} ${all.climbs === 1 ? 'climb' : 'climbs'} this game.` : 'Same game, new idea. Without the good and bad deeds, it is a race and nothing else.',
       extra: table, stop: L.stop, again: () => setup(), more: { label: `Play the ${other.short}`, go: () => { L = other; setup(); } }
     });
   }
