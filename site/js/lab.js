@@ -70,6 +70,8 @@ export function start(root, { game, ui, still, teams }) {
   const { esc, sfx } = ui, shuffle = ui.shuffle; let dead = false, S = null, raf = 0, run = 0, off = [];
   root.innerHTML = `<div class="bd lab"><div class="bd-stage" id="lab-stage"></div><div class="bd-side"><div class="lab-top"><span class="tag" id="lab-n"></span><span class="tag team" id="lab-t" hidden></span></div><h2 id="lab-h"></h2><p class="lab-say" id="lab-say" aria-live="polite"></p><div class="lab-ctl" id="lab-ctl"></div></div></div>`;
   const $ = q => root.querySelector(q), ctl = $('#lab-ctl'), focus = () => { const b = ctl.querySelector('button:not([disabled])'); if (b) b.focus({ preventScroll: true }); };
+  /* how many choices are showing, for the layout (older tablets have no :has()) */
+  const mo = new MutationObserver(() => { const n = ctl.querySelectorAll('[data-i]').length; [1, 3, 5].forEach(k => ctl.classList.toggle('m' + k, n >= k)); }); mo.observe(ctl, { childList: true });
   const clean = () => { cancelAnimationFrame(raf); off.forEach(f => f()); off = []; if (S) S.onTap(null); };
   const never = new Promise(() => {}), guard = id => p => p.then(v => dead || id !== run ? never : v);
   let turn = -1;
@@ -115,11 +117,12 @@ export function start(root, { game, ui, still, teams }) {
     const id = ++run; clean(); ctl.innerHTML = ''; let scenes = null;
     if (!S && hasGL()) { try { const m = await import('./labscenes.js'); if (dead) return; S = await m.stage($('#lab-stage'), { still }); S.m = m; } catch (e) { S = null; $('#lab-stage').innerHTML = ''; } if (dead) { if (S) S.destroy(); return; } }
     root.firstChild.classList.toggle('no3d', !S);
+    if (!S && !$('.lab-note')) $('.bd-side').insertAdjacentHTML('beforeend', '<p class="lab-note">This device cannot show the 3D picture, but the game still works.</p>');
     if (S) { const wrap = o => new Proxy(o, { get: (t, k) => k === 'road' ? n => S.m.road(S, { foam: 0x5b8c3a, crystal: 0xd9486b }[game], n) : t[k] }); scenes = { brew: S.m.brew(S), foam: wrap(S.m.foam(S)), crystal: wrap(S.m.crystal(S)), market: () => S.m.market(S) }; }
     else scenes = flat();
     const end = await SCRIPTS[game](engine(id), scenes); if (dead || id !== run) return;
     ui.finish(game, { ...end, again: play });
   }
   play();
-  return { destroy() { dead = true; run++; clean(); if (S) S.destroy(); } };
+  return { destroy() { dead = true; run++; clean(); mo.disconnect(); if (S) S.destroy(); } };
 }
