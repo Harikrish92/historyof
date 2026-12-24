@@ -12,6 +12,10 @@ let meta = null, ep = null, game = null, live = null, keys = null;
 /* ---------- games ---------- */
 const ART = {
   board: '<path d="M8 86h26V68h24V50h24V32h30v60H8z" fill="#FBF0D3"/><path d="M34 86V68M58 68V50M82 50V32M8 86h104" /><path d="M96 26c-16-8-22 8-34 6S52 44 40 44" fill="none" stroke-width="13"/><path d="M96 26c-16-8-22 8-34 6S52 44 40 44" fill="none" stroke="#3A9D5D" stroke-width="7"/><circle cx="98" cy="25" r="9" fill="#3A9D5D"/><circle cx="100" cy="22" r="2" fill="#1b1b1b" stroke="none"/><rect x="14" y="52" width="20" height="20" rx="4" fill="#fffdf8"/><circle cx="20" cy="58" r="2" fill="#1b1b1b" stroke="none"/><circle cx="28" cy="66" r="2" fill="#1b1b1b" stroke="none"/>',
+  brew: '<path d="M34 34h46l-6 54H40z" fill="#fffdf8"/><path d="M37 54h40l-4 34H41z" fill="#c07a3c"/><path d="M46 22c-6-6 6-8 0-15M60 22c-6-6 6-8 0-15M74 22c-6-6 6-8 0-15"/><path d="M92 78c-8-18 6-26 16-26 2 14-4 24-16 26zM92 78l10-16" fill="#8fc75a"/>',
+  foam: '<path d="M18 52h84c0 24-16 38-42 38S18 76 18 52z" fill="#c77b4a"/><circle cx="38" cy="44" r="13" fill="#fff"/><circle cx="60" cy="34" r="17" fill="#fff"/><circle cx="83" cy="44" r="13" fill="#fff"/><circle cx="92" cy="20" r="6" fill="#fff"/><circle cx="28" cy="20" r="5" fill="#fff"/>',
+  market: '<rect x="14" y="50" width="70" height="30" rx="15" fill="#d9534a"/><circle cx="84" cy="65" r="15" fill="#fbf0d3"/><circle cx="84" cy="65" r="5"/><path d="M30 58v.1M46 70v.1M60 58v.1M30 74v.1M60 74v.1" stroke="#fff" stroke-width="7"/><circle cx="88" cy="28" r="18" fill="#fffdf8"/><path d="M80 20l16 16M96 20L80 36" stroke="#d9364a" stroke-width="6"/>',
+  crystal: '<path d="M60 10l26 30-10 48H44L34 40z" fill="#f3a9bd"/><path d="M34 40h52M60 10l-8 30 8 48 8-48z"/><path d="M20 58l12 10-4 20H12L8 68zM100 58l12 10-4 20H92l-4-20z" fill="#f3a9bd"/>',
   order: '<path d="M10 84h100"/><rect x="10" y="38" width="28" height="36" rx="4" fill="#F5C518" transform="rotate(-6 24 56)"/><rect x="46" y="28" width="28" height="36" rx="4" fill="#A9D3E8"/><rect x="82" y="38" width="28" height="36" rx="4" fill="#F0A39B" transform="rotate(6 96 56)"/><circle cx="24" cy="84" r="6" fill="#fffdf8"/><circle cx="60" cy="84" r="6" fill="#fffdf8"/><circle cx="96" cy="84" r="6" fill="#fffdf8"/>',
   jigsaw: '<path d="M22 28h30c-6-14 16-14 10 0h30v28c-14-6-14 16 0 10v26H62c6-14-16-14-10 0H22V66c-14 6-14-16 0-10z" fill="#A9D3E8"/><path d="M57 40v36M40 58h36" stroke-dasharray="4 7"/>',
   myth: '<rect x="14" y="26" width="42" height="58" rx="7" fill="#F0A39B" transform="rotate(-7 35 55)"/><rect x="62" y="26" width="42" height="58" rx="7" fill="#9BD0A8" transform="rotate(7 83 55)"/><path d="M27 47l17 17M44 47L27 64M73 57l8 9 15-20" stroke-width="5"/>'
@@ -19,11 +23,16 @@ const ART = {
 const art = k => `<svg viewBox="0 0 120 104" aria-hidden="true" fill="none" stroke="#1b1b1b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">${ART[k]}</svg>`;
 const GAMES = {
   board: { name: 'Climb the board', line: 'Roll the die on a 3D board. Climb ladders, dodge snakes!', stamp: 'Climber' },
+  brew: { name: 'Make the chai', line: 'Pick the leaf, run the machine, boil it and pour. All in 3D!', stamp: 'Chai maker' },
+  foam: { name: 'The foam lab', line: 'Make foam from plants, then give a champi head massage!', stamp: 'Champi champ' },
+  market: { name: 'Cloth inspector', line: 'London, 1722. Which cloth is against the law? You decide!', stamp: 'Inspector' },
+  crystal: { name: 'Crystal kitchen', line: 'Squeeze sugarcane, boil it into crystals, then smash!', stamp: 'Sugar maker' },
   order: { name: 'Fix the timeline', line: 'The story is mixed up. Put it back in order.', stamp: 'Time keeper' },
   jigsaw: { name: 'Picture puzzle', line: 'Swap the pieces to find the hidden scene.', stamp: 'Puzzler' },
   myth: { name: 'Myth or history?', line: 'Is it true, or just a tall tale?', stamp: 'Myth buster' }
 };
-const gamesOf = d => ['board', 'order', 'jigsaw', 'myth'].filter(k => k !== 'board' || d.board);
+const QUICK = ['order', 'jigsaw', 'myth'], isBig = k => !!k && !QUICK.includes(k);
+const gamesOf = d => GAMES[d.game] ? [d.game, ...QUICK] : QUICK; // "game" in the episode's JSON names its big 3D game
 
 /* ---------- stamps (this browser only) ---------- */
 const stamps = () => { try { return JSON.parse(store.get('ho-stamps') || '{}') || {}; } catch (e) { return {}; } };
@@ -95,12 +104,12 @@ const classOn = () => root.dataset.class === 'on';
 const TEAMS = [['Red', '#D9534A'], ['Blue', '#2F6FB5'], ['Green', '#2E8B57'], ['Purple', '#7A4FA8']];
 let score; try { score = JSON.parse(sessionStorage.getItem('ho-score')); } catch (e) {} if (!Array.isArray(score) || score.length < 2) score = [0, 0];
 function teamBar() {
-  const bar = $('#teams'); bar.hidden = !(classOn() && game && game !== 'board' && !view.classList.contains('hide')); if (bar.hidden) return;
+  const bar = $('#teams'); bar.hidden = !(classOn() && game && !isBig(game) && !view.classList.contains('hide')); if (bar.hidden) return;
   bar.innerHTML = `<span class="tl">Tap a team to give a point</span>${score.map((n, i) => `<button data-t="${i}" style="--p:${TEAMS[i][1]}" aria-label="${TEAMS[i][0]} team, ${n} points. Add one.">${TEAMS[i][0]} <b>${n}</b></button>`).join('')}<span class="tc">${score.length < 4 ? '<button data-a="add">+ team</button>' : ''}${score.length > 2 ? '<button data-a="del">− team</button>' : ''}<button data-a="zero">Reset</button></span>`;
 }
 $('#teams').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.t) { score[b.dataset.t]++; sfx('yes'); } if (b.dataset.a === 'add') score.push(0); if (b.dataset.a === 'del') score.pop(); if (b.dataset.a === 'zero') score = score.map(() => 0); try { sessionStorage.setItem('ho-score', JSON.stringify(score)); } catch (x) {} teamBar(); });
 function setClass(on) { if (on) root.dataset.class = 'on'; else delete root.dataset.class; store.set('ho-class', on ? '1' : '0'); $$('[data-classbtn]').forEach(b => { b.setAttribute('aria-pressed', on); }); teamBar(); dispatchEvent(new Event('resize')); }
-document.addEventListener('click', e => { if (e.target.closest('[data-classbtn]')) { setClass(!classOn()); H.toast(classOn() ? 'Class mode on: big text and teams' : 'Class mode off'); if (game && game !== 'board') show(meta, game); } });
+document.addEventListener('click', e => { if (e.target.closest('[data-classbtn]')) { setClass(!classOn()); H.toast(classOn() ? 'Class mode on: big text and teams' : 'Class mode off'); if (game && !isBig(game)) show(meta, game); } });
 
 /* ---------- shared page bits ---------- */
 // stillsShowYear: the episode's stills have the date printed on them, so crop it out of the timeline game
@@ -116,7 +125,7 @@ function hub() {
       <div class="opts row">${isLive(m) ? '<button class="big" id="h-w">▶ Watch the story</button>' : `<p class="fine">${esc(soon(m))}</p>`}</div></div>
       <img class="hubimg" src="${esc(m.thumb)}" alt="" width="1280" height="720"></header>
     <h2>Pick a game</h2>
-    <div class="toys">${list.map(k => `<a class="toy g-${k}" href="#${esc(m.id)}/${k}">${art(k)}<span><b>${esc(GAMES[k].name)}</b><small>${esc(GAMES[k].line)}</small></span>${has(m.id, k) ? '<em class="got">Stamped</em>' : ''}</a>`).join('')}</div>
+    <div class="toys">${list.map(k => `<a class="toy g-${k}${isBig(k) ? ' g-big' : ''}" href="#${esc(m.id)}/${k}">${art(k)}<span><b>${esc(GAMES[k].name)}</b><small>${esc(GAMES[k].line)}</small></span>${has(m.id, k) ? '<em class="got">Stamped</em>' : ''}</a>`).join('')}</div>
     <section class="card9"><h2>My stamps <small>${n} of ${list.length}</small></h2><div class="stamprow">${list.map(k => has(m.id, k) ? `<div class="inkstamp"><small>HISTORY OF</small><b>${esc(GAMES[k].stamp)}</b><small>${esc(topic(m).toUpperCase())}</small></div>` : `<div class="inkstamp empty"><b>${esc(GAMES[k].stamp)}</b></div>`).join('')}</div>${n ? '<button class="lnk" id="h-clr">Clear my stamps on this device</button>' : ''}</section>
     <section class="deeper"><div><h2>Explore deeper</h2><p>For teachers and older students: the full story, stop by stop, with ${Object.keys(d.sources).length} sources and the second each one appears in the video.</p></div><a class="big" href="#${esc(m.id)}/story">Open the full story →</a></section></div>`;
   if (isLive(m)) $('#h-w').onclick = () => watch(m, d);
@@ -216,10 +225,10 @@ function show(m, sub) {
   root.style.setProperty('--acc', m.accent || '#D9822B');
   document.title = (game ? GAMES[game].name + ' · ' : '') + m.title + ' · History Of ___?';
   document.body.classList.toggle('in-game', !!game);
-  if (game === 'board') {
-    document.body.classList.add('in-board'); view.innerHTML = bar('board') + '<div id="bd-root"></div>'; const want = m;
-    import(new URL('js/board.js', document.baseURI).href).then(b => { if (game === 'board' && meta === want) live = b.start($('#bd-root'), { ep, still: RM, level: 0, ui: { esc, sfx, ask, store, shuffle, finish, classOn } }); })
-      .catch(() => { $('#bd-root').innerHTML = '<p class="how">The board could not load. Check the connection and try again.</p>'; });
+  if (isBig(game)) {
+    document.body.classList.add('in-board'); view.innerHTML = bar(game) + '<div id="bd-root"></div>'; const want = m, g = game;
+    import(new URL(g === 'board' ? 'js/board.js' : 'js/lab.js', document.baseURI).href).then(b => { if (game === g && meta === want) live = b.start($('#bd-root'), { ep, game: g, still: RM, level: 0, teams: () => classOn() && TEAMS.slice(0, score.length), ui: { esc, sfx, ask, store, shuffle, finish, classOn } }); })
+      .catch(() => { $('#bd-root').innerHTML = '<p class="how">The game could not load. Check the connection and try again.</p>'; });
   } else if (game) ({ order, jigsaw, myth })[game](); else hub();
   teamBar(); scrollTo(0, 0); const h = $('h1', view); if (h) h.focus({ preventScroll: true });
 }
@@ -232,7 +241,7 @@ function home() {
   faces = ready.slice(-6);
   const order = ['front', 'right', 'back', 'left', 'top', 'bottom'];
   $('#cube').innerHTML = order.map((f, i) => `<span class="cf c-${f}">${faces[i] ? `<img src="${esc(faces[i].thumb)}" alt="">` : '<b>?</b>'}</span>`).join('');
-  $('#shelf').innerHTML = ready.slice().reverse().map(e => { const l = gamesOf(H.DATA[e.id]), n = l.filter(k => has(e.id, k)).length; return `<a class="box${H.DATA[e.id].board ? ' star' : ''}" href="#${esc(e.id)}" style="--a:${esc(e.accent)}"><img src="${esc(e.thumb)}" alt="" width="640" height="360" loading="lazy"><span class="bx"><b>${esc(topic(e))}</b><small>${esc(e.hook)}</small><span class="pips" role="img" aria-label="${n} of ${l.length} stamps">${l.map(k => `<i class="${has(e.id, k) ? 'on' : ''}"></i>`).join('')}</span></span>${H.DATA[e.id].board ? '<em>3D game</em>' : ''}</a>`; }).sort((a, b) => b.includes('box star') - a.includes('box star')).join('') +
+  $('#shelf').innerHTML = ready.slice().reverse().map(e => { const l = gamesOf(H.DATA[e.id]), n = l.filter(k => has(e.id, k)).length; return `<a class="box${GAMES[H.DATA[e.id].game] ? ' star' : ''}" href="#${esc(e.id)}" style="--a:${esc(e.accent)}"><img src="${esc(e.thumb)}" alt="" width="640" height="360" loading="lazy"><span class="bx"><b>${esc(topic(e))}</b><small>${esc(e.hook)}</small><span class="pips" role="img" aria-label="${n} of ${l.length} stamps">${l.map(k => `<i class="${has(e.id, k) ? 'on' : ''}"></i>`).join('')}</span></span></a>`; }).join('') +
     E.filter(e => !e.data).map(e => `<div class="box soon" style="--a:${esc(e.accent)}"><span class="q" aria-hidden="true">?</span><span class="bx"><b>${esc(topic(e))}</b><small>Opens ${esc(fmtDate(e.date))}</small></span></div>`).join('');
 }
 const ANG = [[0, 0], [0, -90], [0, -180], [0, 90], [-90, 0], [90, 0]];

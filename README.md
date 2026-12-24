@@ -12,6 +12,7 @@ Play first, then watch, then read. Made for tablets, and checked on phones, lapt
 - **Home**: roll the story cube or pick a story from the shelf.
 - **Games** (`#snakes-ladders`, `#chai`): every episode gets three quick games built from its JSON: *Fix the timeline*, *Picture puzzle* and *Myth or history?* (`#chai/order`, `#chai/jigsaw`, `#chai/myth`).
 - **Climb the board** (`#snakes-ladders/board`): the 3D game. Play the old Indian board, then the 1892 London one, and compare. Devices without WebGL get a flat board; anyone can switch with *Flat board*.
+- **Hands-on 3D games**: *Make the chai* (`#chai/brew`), *The foam lab* (`#shampoo/foam`), *Cloth inspector* (`#pyjamas/market`) and *Crystal kitchen* (`#candy/crystal`). Every step also works from the buttons alone, so they run without WebGL.
 - **Watch**: each game ends with the video at the second that explains it, inside the page.
 - **Stamps**: one per game, stored only in this browser. No login, no tracking, no outside requests until a video is opened.
 - **Class mode**: big text, two to four teams, a score bar and *Reveal the answer*. Keys: Space rolls; 1 2 3 or A B C answer; M or H for myth or history; → for next.
@@ -33,6 +34,7 @@ Play first, then watch, then read. Made for tablets, and checked on phones, lapt
    The YouTube link only goes live on the site once the premiere time (episode `date` at `time`, default 19:30 IST) has passed.
    For the games: give each myth a `stop` (the stop its video clip is at) and add three `truths` (`q`, `a`, `stop`) in the same file.
    Optional per stop: `clue` (one line with no date, for the timeline game) and `kid` (a short, simple version of the story). Without them the games use the title and place.
+   `"game"` names the episode's big 3D game. Leave it out until there is one; the quick games work without it.
    If the stills have the year printed on them, set `"stillsShowYear": true` so the timeline game crops it out.
 3. Put images in `site/img/`. Push to `main` and the site redeploys.
 
@@ -49,7 +51,7 @@ Then open http://localhost:8000.
 ## Tech
 
 Plain HTML, CSS and JavaScript, with no build step.
-`js/app.js` (home, story pages, routing), `js/play.js` (games, stamps, class mode), `js/board.js` (board rules), `js/board3d.js` and `js/board2d.js` (how the board is drawn).
+`js/app.js` (home, story pages, routing), `js/play.js` (games, stamps, class mode), `js/board.js` (board rules), `js/board3d.js` and `js/board2d.js` (how the board is drawn), `js/lab.js` (steps and words of the hands-on games), `js/labscenes.js` and `js/stage3d.js` (their 3D).
 Fonts and three.js are kept in the repo so school networks need nothing else. three.js loads only when the 3D board opens.
-`js/vendor/three.js` is three 0.188.0 cut down to what `board3d.js` uses. If you use a new three.js class there, rebuild it: write `export {…names} from 'three';` to a file and run `npx esbuild file.js --bundle --minify --format=esm --outfile=site/js/vendor/three.js`.
+`js/vendor/three.js` is three 0.188.0 cut down to what `board3d.js`, `stage3d.js` and `labscenes.js` use. If you use a new three.js class, rebuild it: write `export {…names} from 'three';` to a file and run `npx esbuild file.js --bundle --minify --format=esm --outfile=site/js/vendor/three.js`.
 Deployed by `.github/workflows/pages.yml`.

@@ -5,6 +5,7 @@
  "length": "5:15",
  "intro": "The first boards had more snakes than ladders, and their squares were named after virtues and vices. Snakes & Ladders began in India as a lesson in karma, travelled to London as a curiosity, became a race to 100, and is still played all night in South India before Vaikunta Ekadasi. Eight stops, from a Jain hymn to tonight's family game.",
  "turn": "The story turns in 1892. Until then the board is a map of the soul, with no finish line and more falls than climbs. A London toymaker evens out the snakes and ladders, drops the vices, and turns heaven into square 100.",
+ "game": "board",
  "stops": [
   {
    "id": "s900",
