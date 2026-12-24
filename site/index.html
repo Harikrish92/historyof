@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>History Of ___?</title>
-<meta name="description" content="Everyday things, told from India's side. Every stop of every History Of episode, with the sources behind each claim, where they appear in the video, and where they happened on the map.">
+<meta name="description" content="Games, puzzles and short videos about where everyday things come from, told from India's side. Free, no login, made for tablets and classrooms.">
 <meta name="theme-color" content="#F5C518">
 <meta property="og:type" content="website">
 <meta property="og:title" content="History Of ___?">
-<meta property="og:description" content="Everyday things, told from India's side — every claim, with its source.">
+<meta property="og:description" content="Play a game, solve a puzzle, then watch the true story behind everyday things.">
 <meta property="og:image" content="https://harikrish92.github.io/historyof/img/chai-thumb.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="img/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/fredoka-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
-<script>try{var t=localStorage.getItem('ho-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="css/play.css">
+<script>try{var t=localStorage.getItem('ho-theme');if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem('ho-class')==='1')document.documentElement.dataset.class='on'}catch(e){}</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -25,11 +25,10 @@
     <span>History Of <span class="blank">___</span><span class="qm">?</span></span></a>
   <button class="iconbtn theme-m" id="theme" aria-label="Switch light or dark theme" title="Light / dark"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
   <nav aria-label="Main">
-    <a href="#home" data-nav="home">Line</a>
+    <a href="#home" data-nav="home">Play</a>
     <button class="navbtn" id="ep-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="epmenu">Episodes <span class="cur" id="ep-cur"></span><span class="caret" aria-hidden="true">▾</span></button>
-    <a href="#departures" data-nav="departures">Departures</a>
-    <a href="#about" data-nav="about">About</a>
-    
+    <a href="#teachers" data-nav="teachers">Teachers</a>
+    <button class="navbtn" data-classbtn aria-pressed="false">Class mode</button>
   </nav>
 </div><div class="progress" id="progress"></div>
 </header>
@@ -42,16 +41,24 @@
 
 <!-- ================= HOME ================= -->
 <main id="home-view">
-  <section class="band"><div class="wrap hero">
+  <section class="play"><div class="pwrap phero">
     <div>
-      <span class="eyebrow">A weekly stick-figure history channel</span>
-      <h1>History Of<br><span id="slot" aria-live="polite"></span><span class="qm">?</span></h1>
-      <p class="champ" id="champ"></p>
-      <p class="pitch"><b>Everyday things, told from India's side.</b> Each episode rides one everyday thing through its key dates. Every claim has a source, and this site shows you exactly where it's used: at which stop, at which second of the video, and in which place.</p>
-      <div class="cta"><a class="btn main" id="hero-btn" href="#chai">Board the train →</a><a class="btn" href="#departures">See all departures</a></div>
+      <h1>History Of<br><span id="slot" aria-live="off"></span><span class="qm">?</span></h1>
+      <p class="lead">Everyday things have amazing stories. Play a game, solve a puzzle, then watch what really happened.</p>
+      <div class="opts row"><button class="big go" id="cube-roll">Roll the story cube</button></div>
     </div>
-    <div><a class="shot tilt hero-shot" id="hero-shot" href="#chai"><img id="hero-img" src="img/chai-thumb.jpg" alt="" width="1280" height="720"><span class="hero-play" id="hero-play">▶ Now showing</span></a>
-      <p class="cap" id="hero-cap"></p></div>
+    <div class="cubebox"><button class="cubebtn" id="cube-btn" aria-label="Roll the story cube"><span class="cube" id="cube" aria-hidden="true"></span></button><p class="cube-out" id="cube-out" aria-live="polite"><span class="wt">Tap the cube. Which story will you get?</span></p></div>
+  </div></section>
+
+  <section class="play"><div class="pwrap"><h2>Or pick a story</h2><div class="shelf" id="shelf"></div></div></section>
+
+  <section class="play" id="teachers-sec"><div class="pwrap">
+    <h2>For teachers</h2>
+    <div class="tgrid">
+      <div class="card9"><h3>On a projector</h3><p>Turn on class mode for big text and two to four teams. Questions wait until you press <b>Reveal the answer</b>. Space rolls the die, and 1, 2, 3 or A, B, C pick an answer.</p><button class="big" data-classbtn aria-pressed="false">Class mode</button></div>
+      <div class="card9"><h3>On tablets</h3><p>Each game takes a few minutes and ends at the exact moment in the video that explains it. No login. Stamps stay on the device, and you can clear them for the next student.</p></div>
+      <div class="card9"><h3>For the lesson</h3><p>Every episode has a full story page with dated stops, sources and links into the video. Open it from <b>Explore deeper</b>. The games still work where YouTube is blocked.</p></div>
+    </div>
   </div></section>
 
   <section class="band" id="departures-sec" style="padding-top:0"><div class="wrap">
@@ -83,6 +90,9 @@
   </div></section>
 </main>
 
+<!-- ================= PLAY (filled by js/play.js) ================= -->
+<main id="play-view" class="play hide"></main>
+
 <!-- ================= EPISODE ================= -->
 <main id="ep-view" class="hide">
   <section class="band" style="padding-bottom:28px"><div class="wrap ep-head">
@@ -90,7 +100,7 @@
       <span class="board" id="ep-board" style="font-size:22px"></span>
       <h1 id="ep-title"></h1>
       <p class="intro" id="ep-intro"></p>
-      <div class="cta"><a class="btn main" id="ep-watch" href="#">Watch on YouTube</a><button class="btn" data-go="journey">Start the journey ↓</button></div>
+      <div class="cta"><a class="btn main" id="ep-watch" href="#">Watch on YouTube</a><a class="btn" id="ep-play" href="#home">Play the games</a><button class="btn" data-go="journey">Start the journey ↓</button></div>
       <div class="facts" id="ep-facts"></div>
     </div>
     <div class="shot tilt" id="ep-shot"><img id="ep-thumb" alt="" width="1280" height="720"></div>
@@ -177,9 +187,12 @@
 </main>
 
 <footer class="band" style="padding-block:26px"><div class="wrap"><span>History Of · stick-figure history from India's side</span><span>Sources link to their publishers. Notes on this site are our own summaries.</span></div></footer>
+<div class="teams" id="teams" role="group" aria-label="Team scores" hidden></div>
+<dialog id="dlg" class="play dlg"></dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="js/scenes.js" defer></script>
+<script src="js/play.js" defer></script>
 <script src="js/app.js" defer></script>
 </body>
 </html>

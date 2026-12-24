@@ -5,6 +5,7 @@
  "length": "5:15",
  "intro": "The first boards had more snakes than ladders, and their squares were named after virtues and vices. Snakes & Ladders began in India as a lesson in karma, travelled to London as a curiosity, became a race to 100, and is still played all night in South India before Vaikunta Ekadasi. Eight stops, from a Jain hymn to tonight's family game.",
  "turn": "The story turns in 1892. Until then the board is a map of the soul, with no finish line and more falls than climbs. A London toymaker evens out the snakes and ladders, drops the vices, and turns heaven into square 100.",
+ "game": "board",
  "stops": [
   {
    "id": "s900",
@@ -34,7 +35,9 @@
      "lon": 72.6,
      "country": "India"
     }
-   ]
+   ],
+   "clue": "Teachers paint a game on cloth, to show good and bad deeds.",
+   "kid": "Jain teachers painted the game on cloth with 84 squares. Good deeds were ladders and bad ones were snakes. It was a lesson you could play."
   },
   {
    "id": "s1200",
@@ -68,7 +71,9 @@
      "lon": 75.34,
      "country": "India"
     }
-   ]
+   ],
+   "clue": "A popular story says a poet-saint invented the game.",
+   "kid": "A popular story says the poet-saint Dnyaneshwar invented the game. But the oldest written version we know is from 1871, so treat it as a legend."
   },
   {
    "id": "s1700",
@@ -98,7 +103,9 @@
      "lon": 75.8,
      "country": "India"
     }
-   ]
+   ],
+   "clue": "Jain, Hindu and Muslim families each have their own boards.",
+   "kid": "Jain, Hindu and Muslim boards all climbed towards something holy. Boards came in 72, 84, 100 and 128 squares."
   },
   {
    "id": "s1780",
@@ -131,7 +138,9 @@
      "lon": -0.128,
      "country": "United Kingdom"
     }
-   ]
+   ],
+   "clue": "A board is made in Lucknow for an East India Company officer.",
+   "kid": "A board was made in Lucknow for Richard Johnson, an East India Company officer. It is now in the British Library."
   },
   {
    "id": "s1831",
@@ -165,7 +174,9 @@
      "lon": -0.128,
      "country": "United Kingdom"
     }
-   ]
+   ],
+   "clue": "A painted board is given to a society in London.",
+   "kid": "Henry Dundas Robertson gave a painted board from Maharashtra to the Royal Asiatic Society. Families coming home from India carried the game into English homes too."
   },
   {
    "id": "s1892",
@@ -195,7 +206,9 @@
      "lon": -0.128,
      "country": "United Kingdom"
     }
-   ]
+   ],
+   "clue": "A London toymaker makes the snakes and ladders even.",
+   "kid": "Toymaker F. H. Ayres registered a board with five snakes and five ladders. The lessons were gone. Now it was a race to 100."
   },
   {
    "id": "s1943",
@@ -230,7 +243,9 @@
      "lon": -0.128,
      "country": "United Kingdom"
     }
-   ]
+   ],
+   "clue": "In America, the snakes turn into playground slides.",
+   "kid": "In America the game became Chutes and Ladders. The snakes were reportedly dropped so they would not scare children."
   },
   {
    "id": "stoday",
@@ -276,25 +291,31 @@
      "lon": 77.59,
      "country": "India"
     }
-   ]
+   ],
+   "clue": "Families in South India play all night, by its old name.",
+   "kid": "In South India it is still called Paramapada Sopanam, the stairway to the highest place. Many families play through the night before Vaikunta Ekadasi."
   }
  ],
  "myths": [
   {
    "q": "Snakes & Ladders was invented in Victorian England.",
-   "a": "Britain adopted it in the 1800s. The game came from India, where it was played for centuries as gyan chaupar, moksha patam and paramapada sopanam."
+   "a": "Britain adopted it in the 1800s. The game came from India, where it was played for centuries as gyan chaupar, moksha patam and paramapada sopanam.",
+   "stop": "s1700"
   },
   {
    "q": "Saint Dnyaneshwar invented the game in the 1200s.",
-   "a": "It is a popular legend. The earliest written version of the claim we know dates from 1871."
+   "a": "It is a popular legend. The earliest written version of the claim we know dates from 1871.",
+   "stop": "s1200"
   },
   {
    "q": "There have always been as many ladders as snakes.",
-   "a": "Indian boards often had more snakes than ladders. The even split came with the English race version, like the 1892 board with five of each."
+   "a": "Indian boards often had more snakes than ladders. The even split came with the English race version, like the 1892 board with five of each.",
+   "stop": "s1892"
   },
   {
    "q": "Chutes and Ladders is a different game.",
-   "a": "It is the same board, renamed by Milton Bradley in 1943 with playground slides in place of snakes."
+   "a": "It is the same board, renamed by Milton Bradley in 1943 with playground slides in place of snakes.",
+   "stop": "s1943"
   }
  ],
  "sources": {
@@ -389,5 +410,210 @@
    "note": "The Paramapada Vasal, the gateway to Vaikuntha, opens on Vaikunta Ekadasi.",
    "kind": "Article"
   }
+ },
+ "truths": [
+  {
+   "q": "Old Indian boards could have 72, 84, 100 or 128 squares.",
+   "a": "There was no single size. The Jain cloth boards had 84 squares.",
+   "stop": "s1700"
+  },
+  {
+   "q": "An old game board made in Lucknow is kept in the British Library.",
+   "a": "It was made around 1780 for Richard Johnson, and it has snakes, scorpions and ladders climbing to five heavens.",
+   "stop": "s1780"
+  },
+  {
+   "q": "Some families play this game all night, once a year.",
+   "a": "In South India many families play Paramapada Sopanam through the night before Vaikunta Ekadasi.",
+   "stop": "stoday"
+  }
+ ],
+ "board": {
+  "note": "Real boards were bigger and harder: Jain boards had 84 squares, the 1892 London board had 100 and was round, and old Indian boards often had more snakes than ladders. Ours has 36 squares and friendly snakes, so everyone can reach the top. The words are the kind of good and bad deeds named on old Indian boards.",
+  "levels": [
+   {
+    "id": "old",
+    "name": "The old Indian board",
+    "short": "Old Indian board",
+    "when": "Before 1892",
+    "words": true,
+    "intro": "Good deeds lift you up. Bad deeds slide you down. Our board is a kind one, with more ladders than snakes. The real old boards often had more snakes!",
+    "goal": "FREEDOM",
+    "ladders": [
+     [
+      2,
+      14,
+      "KINDNESS"
+     ],
+     [
+      4,
+      16,
+      "FAITH"
+     ],
+     [
+      8,
+      20,
+      "GENEROSITY"
+     ],
+     [
+      13,
+      25,
+      "KNOWLEDGE"
+     ],
+     [
+      19,
+      31,
+      "RELIABILITY"
+     ]
+    ],
+    "snakes": [
+     [
+      35,
+      26,
+      "PRIDE"
+     ],
+     [
+      28,
+      21,
+      "ANGER"
+     ],
+     [
+      15,
+      10,
+      "LYING"
+     ]
+    ],
+    "stories": [
+     6,
+     11,
+     17,
+     24,
+     29,
+     33
+    ],
+    "stop": "s900"
+   },
+   {
+    "id": "london",
+    "name": "The 1892 London board",
+    "short": "1892 London board",
+    "when": "1892",
+    "words": false,
+    "intro": "A London toymaker took the lessons out and made snakes and ladders even. Now it is just a race!",
+    "goal": "FINISH",
+    "ladders": [
+     [
+      2,
+      14
+     ],
+     [
+      8,
+      20
+     ],
+     [
+      19,
+      31
+     ]
+    ],
+    "snakes": [
+     [
+      35,
+      26
+     ],
+     [
+      28,
+      21
+     ],
+     [
+      15,
+      10
+     ]
+    ],
+    "stories": [
+     6,
+     11,
+     17,
+     24,
+     29,
+     33
+    ],
+    "stop": "s1892"
+   }
+  ],
+  "quiz": [
+   {
+    "stop": "s900",
+    "q": "On the old Indian boards, what were the ladders?",
+    "options": [
+     "Good deeds",
+     "Lucky numbers",
+     "Tall trees"
+    ]
+   },
+   {
+    "stop": "s1200",
+    "q": "Who does a popular legend say invented the game?",
+    "options": [
+     "The poet-saint Dnyaneshwar",
+     "A London toymaker",
+     "Emperor Akbar"
+    ]
+   },
+   {
+    "stop": "s1700",
+    "q": "How many squares did the old boards have?",
+    "options": [
+     "72, 84, 100 or 128",
+     "Always exactly 100",
+     "Always exactly 50"
+    ]
+   },
+   {
+    "stop": "s1780",
+    "q": "Where is the old Lucknow board kept today?",
+    "options": [
+     "The British Library",
+     "The Taj Mahal",
+     "Inside a palace in Rajasthan"
+    ]
+   },
+   {
+    "stop": "s1831",
+    "q": "How did the game reach homes in England?",
+    "options": [
+     "Families coming home from India brought it",
+     "It washed up on a beach",
+     "A king ordered every home to have one"
+    ]
+   },
+   {
+    "stop": "s1892",
+    "q": "What did the 1892 London board leave out?",
+    "options": [
+     "The good and bad deeds",
+     "The ladders",
+     "The numbers"
+    ]
+   },
+   {
+    "stop": "s1943",
+    "q": "Why did the American game use slides, not snakes?",
+    "options": [
+     "So it would not scare children",
+     "Snakes were too hard to draw",
+     "They ran out of green paint"
+    ]
+   },
+   {
+    "stop": "stoday",
+    "q": "When do many South Indian families play it all night?",
+    "options": [
+     "The night before Vaikunta Ekadasi",
+     "The night before school starts",
+     "Every full moon"
+    ]
+   }
+  ],
+  "maxSlides": 2
  }
 }

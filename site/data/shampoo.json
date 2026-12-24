@@ -5,6 +5,7 @@
  "length": "6:12",
  "intro": "Shampoo started as a pair of Indian hands pressing your head. It sailed to Britain as a word, massaged two kings, became a bottle, and came home to India as a sachet that cost less than a rupee. Nine stops, from soapnuts to the one-rupee sachet.",
  "turn": "The story turns in 1851. Until then, shampoo is India's touch carried west by one man. After his death the word goes on without him, turns into a product, and a Tamil Nadu family shrinks it to one wash for everyone.",
+ "game": "foam",
  "stops": [
   {
    "id": "s1500",
@@ -299,19 +300,23 @@
  "myths": [
   {
    "q": "Shampoo was invented as a soap.",
-   "a": "The word began as a massage. English used it for being kneaded from 1762; the hair-wash meaning came around 1860 and the soap itself by 1866."
+   "a": "The word began as a massage. English used it for being kneaded from 1762; the hair-wash meaning came around 1860 and the soap itself by 1866.",
+   "stop": "s1762"
   },
   {
    "q": "Dean Mahomed invented shampoo.",
-   "a": "He brought champi to Britain as a massage and made it fashionable in Brighton. The hair-washing sense grew after him."
+   "a": "He brought champi to Britain as a massage and made it fashionable in Brighton. The hair-washing sense grew after him.",
+   "stop": "s1814"
   },
   {
    "q": "Shampoo came from the West to India.",
-   "a": "The plants, the practice and the word all started in India. A Tamil Nadu sachet later brought the bottled version back to everyone."
+   "a": "The plants, the practice and the word all started in India. A Tamil Nadu sachet later brought the bottled version back to everyone.",
+   "stop": "s1500"
   },
   {
    "q": "Big brands made shampoo affordable in India.",
-   "a": "A Cuddalore family did: Chinni Krishnan's sachet idea and C K Ranganathan's Chik, launched in 1983 at under a rupee. The giants followed."
+   "a": "A Cuddalore family did: Chinni Krishnan's sachet idea and C K Ranganathan's Chik, launched in 1983 at under a rupee. The giants followed.",
+   "stop": "s1983"
   }
  ],
  "sources": {
@@ -546,5 +551,22 @@
    "note": "Chik targeted rural buyers that the big companies had ignored.",
    "kind": "Book excerpt"
   }
- }
+ },
+ "truths": [
+  {
+   "q": "Shampoo once meant a massage, not a wash.",
+   "a": "An English travel account from 1762 used the word for a full-body massage. It came from the Hindi for press!",
+   "stop": "s1762"
+  },
+  {
+   "q": "Two British kings were massaged by an Indian in Brighton.",
+   "a": "Dean Mahomed counted George IV and William IV among his clients.",
+   "stop": "s1814"
+  },
+  {
+   "q": "A shampoo sachet in 1983 could cost less than a rupee.",
+   "a": "Chik, started by C K Ranganathan in Cuddalore, was priced under a rupee.",
+   "stop": "s1983"
+  }
+ ]
 }

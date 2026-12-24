@@ -5,6 +5,7 @@
  "length": "5:50",
  "intro": "Candy comes from khanda, Sanskrit for a broken piece. India learned to turn cane juice into crystals, China came to study how, and Europe sold the result as medicine. Then sugar crossed the ocean and changed millions of lives. Nine stops, from a reed that made honey without bees to a one-rupee sweet with a salty surprise.",
  "turn": "The story turns in 1493. Until then sugar is an Indian skill that the world comes to learn, and a pinch of medicine. After Columbus carries cane to the Caribbean it becomes a plantation crop, cut first by enslaved Africans and later by indentured Indians, whose descendants went on to build nations.",
+ "game": "crystal",
  "stops": [
   {
    "id": "s325bc",
@@ -281,19 +282,23 @@
  "myths": [
   {
    "q": "Candy is an English word.",
-   "a": "It started as Sanskrit khanda, a broken piece, and travelled through Persian, Arabic and French before English picked it up."
+   "a": "It started as Sanskrit khanda, a broken piece, and travelled through Persian, Arabic and French before English picked it up.",
+   "stop": "s350"
   },
   {
    "q": "Candy was always a treat for children.",
-   "a": "In medieval Europe it was sold by apothecaries as medicine, and India's healers used sugar in remedies for centuries."
+   "a": "In medieval Europe it was sold by apothecaries as medicine, and India's healers used sugar in remedies for centuries.",
+   "stop": "s1319"
   },
   {
    "q": "Cheeni proves that sugar came from China.",
-   "a": "China sent a mission to India in 647 to learn sugar-making. The name cheeni is popularly linked to Chinese makers of white sugar in Bengal, much later."
+   "a": "China sent a mission to India in 647 to learn sugar-making. The name cheeni is popularly linked to Chinese makers of white sugar in Bengal, much later.",
+   "stop": "s647"
   },
   {
    "q": "No dentist would ever invent a sweet.",
-   "a": "William Morrison did. He was a dentist, and he co-invented the candy floss machine in 1897."
+   "a": "William Morrison did. He was a dentist, and he co-invented the candy floss machine in 1897.",
+   "stop": "s1897"
   }
  ],
  "sources": {
@@ -451,5 +456,22 @@
    "note": "Government release of 5 October 2022 on the 2021–22 season.",
    "kind": "Government"
   }
- }
+ },
+ "truths": [
+  {
+   "q": "China's emperor sent people to India to learn how to make sugar.",
+   "a": "Emperor Taizong sent a mission to Bihar in 647.",
+   "stop": "s647"
+  },
+  {
+   "q": "Alexander the Great's admiral described a reed that made honey without bees.",
+   "a": "The reed was sugarcane. Nearchus described it around 325 BC.",
+   "stop": "s325bc"
+  },
+  {
+   "q": "Candy floss was once called fairy floss.",
+   "a": "At the 1904 World's Fair in St. Louis it sold 68,655 boxes under that name.",
+   "stop": "s1897"
+  }
+ ]
 }
