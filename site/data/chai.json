@@ -271,23 +271,28 @@
  "myths": [
   {
    "q": "The British discovered Indian tea.",
-   "a": "The Singpho of Assam were already brewing it. Maniram Dewan led Robert Bruce to their chief, Bessa Gam, in 1823."
+   "a": "The Singpho of Assam were already brewing it. Maniram Dewan led Robert Bruce to their chief, Bessa Gam, in 1823.",
+   "stop": "s1823"
   },
   {
    "q": "Indians have always drunk tea.",
-   "a": "In 1930 more than 90% of India's tea was still exported. Everyday chai took off with the 1930s campaign."
+   "a": "In 1930 more than 90% of India's tea was still exported. Everyday chai took off with the 1930s campaign.",
+   "stop": "s1930"
   },
   {
    "q": "Masala chai is how the British taught India to drink tea.",
-   "a": "The posters showed the British way. Vendors boiled it with milk and spices instead, and the industry grumbled about it."
+   "a": "The posters showed the British way. Vendors boiled it with milk and spices instead, and the industry grumbled about it.",
+   "stop": "s1935"
   },
   {
    "q": "All Darjeeling tea comes from Robert Fortune's plants.",
-   "a": "China seed was planted there from 1841, and many of Fortune's plants died. Darjeeling's bushes are the China type, but not all his."
+   "a": "China seed was planted there from 1841, and many of Fortune's plants died. Darjeeling's bushes are the China type, but not all his.",
+   "stop": "s1848"
   },
   {
    "q": "\"Chai tea\" is a type of tea.",
-   "a": "Chai means tea. \"Chai tea\" means tea tea."
+   "a": "Chai means tea. \"Chai tea\" means tea tea.",
+   "stop": "snow"
   }
  ],
  "sources": {
@@ -536,5 +541,22 @@
    "note": "Second source for the 2024 figures.",
    "kind": "Summary"
   }
- }
+ },
+ "truths": [
+  {
+   "q": "A tea spy once went to China in disguise.",
+   "a": "Botanist Robert Fortune did, for the East India Company, in 1848. He shipped thousands of plants and seeds to India.",
+   "stop": "s1848"
+  },
+  {
+   "q": "Free cups of tea were handed out at a railway station to get Indians drinking it.",
+   "a": "In the 1930s the Tea Market Expansion Board gave free cups at Howrah station and set up stalls on platforms.",
+   "stop": "s1935"
+  },
+  {
+   "q": "Darjeeling tea was the first Indian product with a special place-name tag.",
+   "a": "It got India's first geographical indication tag in 2004.",
+   "stop": "s1947"
+  }
+ ]
 }

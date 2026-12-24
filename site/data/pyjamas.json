@@ -232,22 +232,27 @@
    ]
   }
  ],
+ "stillsShowYear": true,
  "myths": [
   {
    "q": "Pyjamas were always sleepwear.",
-   "a": "In India they were daytime trousers. The bedtime use grew among Europeans in India and in Britain."
+   "a": "In India they were daytime trousers. The bedtime use grew among Europeans in India and in Britain.",
+   "stop": "s1801"
   },
   {
    "q": "Britain banned all Indian cotton.",
-   "a": "The laws hit most printed and dyed calico. Raw cotton was still allowed in."
+   "a": "The laws hit most printed and dyed calico. Raw cotton was still allowed in.",
+   "stop": "s1700"
   },
   {
    "q": "Coco Chanel invented beach pyjamas.",
-   "a": "She was an early champion. They were already being reported at Deauville in 1919."
+   "a": "She was an early champion. They were already being reported at Deauville in 1919.",
+   "stop": "s1919"
   },
   {
    "q": "\"Pyjamas\" has always had an s.",
-   "a": "The Hindustani word is pyjama. English added the s, as with trousers."
+   "a": "The Hindustani word is pyjama. English added the s, as with trousers.",
+   "stop": "s1870"
   }
  ],
  "sources": {
@@ -356,5 +361,22 @@
    "note": "The wider sleepwear boom.",
    "kind": "News"
   }
- }
+ },
+ "truths": [
+  {
+   "q": "An English earl was once painted wearing Indian trousers.",
+   "a": "Anthony van Dyck painted the Earl of Denbigh in loose Indian trousers, after the earl's trip to India that began in 1631.",
+   "stop": "s1631"
+  },
+  {
+   "q": "Britain once made it illegal to wear most printed cotton.",
+   "a": "Parliament banned most printed calico from being worn in 1700 and went further in 1721. The bans were lifted in 1774.",
+   "stop": "s1700"
+  },
+  {
+   "q": "A school district had to say no pyjamas in online class.",
+   "a": "It happened in Illinois in 2020, when the world was at home.",
+   "stop": "s2020"
+  }
+ ]
 }

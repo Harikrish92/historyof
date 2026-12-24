@@ -33,7 +33,9 @@ const KIND = {
 const kind = k => KIND[k] || ['#6e7781', '🔗'];
 
 let EPS = [], DATA = {}, META = null, EP = null, idx = 0;
-const views = { home: $('#home-view'), ep: $('#ep-view') };
+const views = { home: $('#home-view'), play: $('#play-view'), ep: $('#ep-view') };
+let PLAY = null;
+const showView = k => Object.entries(views).forEach(([n, v]) => v.classList.toggle('hide', n !== k));
 
 /* ------------------------------------------------------------ split-flap */
 const CH = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
@@ -138,7 +140,7 @@ function pickTicket(i, user) {
     <div class="tk-title">${esc(topic(e))}</div><div class="tk-hook">${esc(e.hook)}</div>${line}
     <div class="tk-stats">${stats}</div>
     ${future ? `<div class="tk-count"><span>Premieres in</span> <b data-to="${premiere(e).getTime()}"></b></div>` : ''}
-    <div class="cta">${d ? `<a class="btn main" href="#${esc(e.id)}">Board this train →</a>` : ''}${live ? `<a class="btn" href="${esc(e.youtube)}" target="_blank" rel="noopener">▶ YouTube</a>` : ''}</div>
+    <div class="cta">${d ? `<a class="btn main" href="#${esc(e.id)}">Play this story →</a>` : ''}${live ? `<a class="btn" href="${esc(e.youtube)}" target="_blank" rel="noopener">▶ YouTube</a>` : ''}</div>
     ${d ? '' : '<span class="tk-stamp">Ticket not issued yet</span>'}</div>`;
   tickCountdowns();
   t.classList.remove('swap'); void t.offsetWidth; t.classList.add('swap');
@@ -146,18 +148,8 @@ function pickTicket(i, user) {
 }
 
 function renderHero() {
-  const ch = champion(), name = topic(ch), nx = upcoming();
-  $('#champ').textContent = (isLive(ch) ? '▶ Now showing: ' : '★ On the line: ') + name + (nx ? ' · Next: ' + topic(nx) + ', ' + fmtDate(nx.date).replace(/ \d{4}$/, '') : '');
-  const b = $('#hero-btn'); b.href = '#' + ch.id; b.textContent = 'Board the ' + name + ' line →';
-  $('#hero-shot').href = '#' + ch.id; $('#hero-shot').setAttribute('aria-label', 'Open ' + ch.title);
-  if (ch.thumb) { $('#hero-img').src = ch.thumb; $('#hero-img').alt = 'Thumbnail for ' + ch.title; }
-  $('#hero-play').textContent = isLive(ch) ? '▶ Now showing' : 'Boarding';
-  $('#hero-cap').textContent = DATA[ch.id] ? `${ch.title}: ${DATA[ch.id].stops.length} stops, ${Object.keys(DATA[ch.id].sources).length} sources, ${DATA[ch.id].length} minutes.` : '';
-  tilt($('#hero-shot'), 8);
-  document.documentElement.style.setProperty('--acc', ch.accent || '#D9822B');
-  const words = [name, ...EPS.map(topic).filter(w => w !== name)];
-  const slot = $('#slot'); let i = 0;
-  flap(slot, words[0], { stagger: true });
+  const words = EPS.map(topic), slot = $('#slot'); let i = Math.max(0, EPS.indexOf(champion()));
+  flap(slot, words[i], { stagger: true });
   if (RM || words.length < 2) return;
   setInterval(() => { if (document.hidden || views.home.classList.contains('hide')) return; i = (i + 1) % words.length; flap(slot, words[i], { stagger: true }); }, 3200);
 }
@@ -232,7 +224,7 @@ function buildEpisode(meta) {
   META = meta; EP = DATA[meta.id];
   stopRide(); destroyPlayer();
   document.documentElement.style.setProperty('--acc', meta.accent || '#D9822B');
-  $('#ep-title').textContent = EP.title;
+  $('#ep-title').textContent = EP.title; $('#ep-play').href = '#' + meta.id;
   $('#ep-board').innerHTML = `${esc(topic(meta).toUpperCase())}<small>PLATFORM ${EPS.indexOf(meta) + 1} · ${esc(EP.stops[0].year)} → ${esc(EP.stops[EP.stops.length - 1].year)}</small>`;
   $('#ep-intro').textContent = EP.intro; $('#ep-turn').textContent = EP.turn;
   $('#ep-thumb').src = meta.thumb || ''; $('#ep-thumb').alt = 'Thumbnail for ' + EP.title;
@@ -504,13 +496,19 @@ if ('IntersectionObserver' in window) {
 /* ============================================================ ROUTER */
 let lastView = null;
 async function route() {
+  if (!PLAY) return; // still booting; boot calls route itself
   const [h, sub] = (decodeURIComponent(location.hash.slice(1)) || 'home').split('/');
   const meta = EPS.find(e => e.id === h && e.data);
   $$('.top nav a').forEach(a => a.toggleAttribute('aria-current', a.dataset.nav === (meta ? meta.id : h)));
   emBtn.toggleAttribute('aria-current', !!meta); $('#ep-cur').textContent = meta ? topic(meta) : '';
   $$('.em-row', em).forEach(r => r.classList.toggle('cur', !!meta && r.dataset.id === meta.id));
-  if (meta) {
-    views.home.classList.add('hide'); views.ep.classList.remove('hide');
+  if (meta && PLAY.isPlay(DATA[meta.id], sub)) { // #chai and #chai/myth: the play pages
+    stopRide(); if (player && player.pauseVideo) player.pauseVideo();
+    showView('play'); PLAY.show(meta, sub); lastView = 'play'; return;
+  }
+  PLAY.leave();
+  if (meta) { // #chai/story and #chai/s1848: the full story with its sources
+    showView('ep');
     document.title = meta.title + ' · History Of ___?';
     try { await loadEp(meta.id); } catch (e) { $('#ep-intro').textContent = 'This episode page could not load its data.'; return; }
     const fresh = !EP || META !== meta;
@@ -518,14 +516,14 @@ async function route() {
     let i = EP.stops.findIndex(s => s.id === sub);
     if (i < 0) i = fresh ? Math.min(+store.get('ho-stop-' + EP.id) || 0, EP.stops.length - 1) : idx;
     idx = i; setStop(i);
-    if (lastView !== meta.id) scrollTo({ top: sub ? $('#sec-journey').offsetTop - 120 : 0, behavior: 'auto' });
+    if (lastView !== meta.id) scrollTo({ top: sub !== 'story' ? $('#sec-journey').offsetTop - 120 : 0, behavior: 'auto' });
     lastView = meta.id;
   } else {
     stopRide(); if (player && player.pauseVideo) player.pauseVideo();
-    views.ep.classList.add('hide'); views.home.classList.remove('hide');
+    showView('home'); PLAY.home();
     document.title = 'History Of ___?';
     const ch = champion(); document.documentElement.style.setProperty('--acc', (ch && ch.accent) || '#D9822B');
-    const target = { departures: '#departures-sec', about: '#about-sec' }[h];
+    const target = { departures: '#departures-sec', about: '#about-sec', teachers: '#teachers-sec' }[h];
     if (target) requestAnimationFrame(() => $(target).scrollIntoView({ behavior: lastView === 'home' && !RM ? 'smooth' : 'auto' }));
     else if (lastView !== 'home') scrollTo(0, 0);
     lastView = 'home';
@@ -537,8 +535,9 @@ addEventListener('hashchange', route);
 fetch('data/episodes.json').then(r => r.json()).then(async list => {
   EPS = list;
   await Promise.all(EPS.filter(e => e.data).map(e => loadEp(e.id).catch(() => { e.data = null; })));
+  PLAY = window.HOPlay({ $, $$, esc, topic, isLive, toSec, ytId, store, premiere, fmtDate, time12, toast, DATA, eps: () => EPS });
   renderNav(); renderHero(); renderBoard(); renderStats();
   reveal($$('#home-view h2, .ep-head, #ep-view h2'));
   route();
-}).catch(() => { $('#dep-rows').textContent = 'Episodes could not load.'; });
+}).catch(e => { console.error(e); $('#dep-rows').textContent = 'Episodes could not load.'; });
 })();
