@@ -435,6 +435,8 @@ $('#stamps').addEventListener('click', e => {
   const b = e.target.closest('.stamp'); if (!b) return;
   const p = places.find(q => q.key === b.dataset.key); curGeo = p.key;
   stopRide(); setStop(p.stops.includes(idx) ? idx : p.stops[0], { from: 'map' });
+  const low = $('#ep-place').getBoundingClientRect().top - (innerHeight - 260); // the card sits under the stamps: bring its start into view
+  if (low > 0) scrollBy({ top: low, behavior: RM ? 'auto' : 'smooth' });
 });
 function syncPassport(fromStamp) {
   const s = EP.stops[idx];
