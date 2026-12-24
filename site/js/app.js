@@ -217,7 +217,7 @@ let rideT = null, player = null, ytPoll = null, curGeo = null, places = [], myth
 
 async function loadEp(id) {
   if (DATA[id]) return DATA[id];
-  const m = EPS.find(e => e.id === id); const r = await fetch(m.data); return (DATA[id] = await r.json());
+  const m = EPS.find(e => e.id === id); const r = await fetch(m.data, { cache: 'no-cache' }); return (DATA[id] = await r.json());
 }
 
 function buildEpisode(meta) {
@@ -532,7 +532,7 @@ async function route() {
 addEventListener('hashchange', route);
 
 /* ============================================================ BOOT */
-fetch('data/episodes.json').then(r => r.json()).then(async list => {
+fetch('data/episodes.json', { cache: 'no-cache' }).then(r => r.json()).then(async list => {
   EPS = list;
   await Promise.all(EPS.filter(e => e.data).map(e => loadEp(e.id).catch(() => { e.data = null; })));
   PLAY = window.HOPlay({ $, $$, esc, topic, isLive, toSec, ytId, store, premiere, fmtDate, time12, toast, DATA, eps: () => EPS });

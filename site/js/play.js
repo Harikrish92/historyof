@@ -58,11 +58,11 @@ function sfx(k) {
 
 /* ---------- dialogs ---------- */
 let onShut = null;
-function openDlg(html, cls = '') { if (dlg.open) shut(); dlg.className = 'play dlg ' + cls; dlg.innerHTML = `<div class="dlg-in">${html}</div>`; dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', ''); dlg.scrollTop = 0; const f = $('.go,[data-v],button', dlg); if (f) f.focus({ preventScroll: true }); }
-function shut() { const f = onShut; onShut = null; if (dlg.open) dlg.close ? dlg.close() : dlg.removeAttribute('open'); dlg.innerHTML = ''; if (f) f(); }
+function openDlg(html, cls = '') { if (dlg.hasAttribute('open')) shut(); dlg.className = 'play dlg ' + cls + (dlg.showModal ? '' : ' old'); dlg.innerHTML = `<div class="dlg-in">${html}</div>`; dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', ''); dlg.scrollTop = 0; const f = $('.go,[data-v],button', dlg); if (f) f.focus({ preventScroll: true }); }
+function shut() { const f = onShut; onShut = null; if (dlg.hasAttribute('open')) dlg.close ? dlg.close() : dlg.removeAttribute('open'); dlg.innerHTML = ''; if (f) f(); }
 dlg.addEventListener('cancel', e => { e.preventDefault(); shut(); });
 document.addEventListener('keydown', e => { // A/B/C or 1/2/3 answer from a keyboard or a presenter's remote
-  if (!dlg.open || !/^[1-3a-c]$/i.test(e.key)) return; const o = $$('.opts [data-v] kbd', dlg); const i = '123'.includes(e.key) ? +e.key - 1 : 'abc'.indexOf(e.key.toLowerCase()); if (o[i]) o[i].parentNode.click();
+  if (!dlg.hasAttribute('open') || !/^[1-3a-c]$/i.test(e.key)) return; const o = $$('.opts [data-v] kbd', dlg); const i = '123'.includes(e.key) ? +e.key - 1 : 'abc'.indexOf(e.key.toLowerCase()); if (o[i]) o[i].parentNode.click();
 });
 const ask = html => new Promise(res => { let done = false; const end = v => { if (done) return; done = true; onShut = null; shut(); res(v); }; openDlg(html); onShut = () => { if (!done) { done = true; res(null); } }; $$('[data-v]', dlg).forEach(b => { b.onclick = () => end(b.dataset.v); }); });
 
@@ -216,10 +216,10 @@ function myth() {
   keys = e => { const b = { m: '0', h: '1', ArrowRight: 'next' }[e.key]; const t = b && $(`#m-btn [data-m="${b}"]`); if (t) t.click(); };
   draw();
 }
-document.addEventListener('keydown', e => { if (keys && !dlg.open) keys(e); });
+document.addEventListener('keydown', e => { if (keys && !dlg.hasAttribute('open')) keys(e); });
 
 /* ---------- router hooks ---------- */
-function leave() { if (live) live.destroy(); live = null; keys = null; game = null; if (dlg.open) { onShut = null; shut(); } document.body.classList.remove('in-board', 'in-game'); teamBar(); }
+function leave() { if (live) live.destroy(); live = null; keys = null; game = null; if (dlg.hasAttribute('open')) { onShut = null; shut(); } document.body.classList.remove('in-board', 'in-game'); teamBar(); }
 function show(m, sub) {
   leave(); meta = m; ep = H.DATA[m.id]; game = gamesOf(ep).includes(sub) ? sub : null;
   root.style.setProperty('--acc', m.accent || '#D9822B');
