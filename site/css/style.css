@@ -313,12 +313,18 @@ button.dep-row:hover{background:#1f1f1f}
 .player .poster .playbig{width:84px;height:84px;margin:0 auto;border-radius:50%;background:var(--acc);border:4px solid #fff;display:grid;place-items:center;font-size:34px;color:#fff;cursor:pointer}
 .vt{margin-top:22px;position:relative}
 .vt-bar{position:relative;height:56px;border:3px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden;cursor:pointer}
-.vt-seg{position:absolute;top:0;bottom:0;border-right:2px solid var(--rule);display:flex;align-items:center;justify-content:center;font:700 12px Fredoka,sans-serif;color:var(--soft);transition:background .2s;overflow:hidden;white-space:nowrap}
+.vt-seg{position:absolute;top:0;bottom:0;border:0;border-right:2px solid var(--rule);padding:0;background:none;display:flex;align-items:center;justify-content:center;font:700 12px Fredoka,sans-serif;color:var(--soft);transition:background .2s;overflow:hidden;white-space:nowrap}
+/* the label sits above the dots; .sm and .num are set by fitLabels() in app.js when a chapter is too short for its name */
+.vt-seg .nm,.vt-seg .no{margin-bottom:12px;line-height:1.2}
+.vt-seg.sm .nm{font-size:10px}
+.vt-seg .no,.vt-seg.num .nm{display:none}
+.vt-seg.num .no{display:block;font-size:14px;margin-bottom:18px}
 .vt-seg:nth-child(odd){background:color-mix(in srgb,var(--acc) 7%,transparent)}
 .vt-seg:hover{background:color-mix(in srgb,var(--acc) 22%,transparent)}
 .vt-seg.on{background:color-mix(in srgb,var(--acc) 35%,transparent);color:var(--ink)}
-.vt-seg .dots{position:absolute;bottom:4px;left:0;right:0;display:flex;justify-content:center;gap:3px}
+.vt-seg .dots{position:absolute;bottom:7px;left:2px;right:2px;display:flex;flex-wrap:wrap;justify-content:center;gap:3px}
 .vt-seg .dots i{width:5px;height:5px;border-radius:50%;background:var(--acc)}
+.vt-seg.num .dots{gap:2px}.vt-seg.num .dots i{width:4px;height:4px}
 .vt-head{position:absolute;top:-6px;bottom:-6px;width:4px;background:var(--ink);border-radius:2px;pointer-events:none;transition:left .25s linear;z-index:2}
 .vt-head::before{content:"";position:absolute;top:-6px;left:-6px;width:16px;height:16px;background:var(--acc);border:3px solid var(--ink);border-radius:50%}
 .vt-ticks{display:flex;justify-content:space-between;font:800 12px Nunito,sans-serif;color:var(--soft);margin-top:6px}
