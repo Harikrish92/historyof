@@ -386,10 +386,15 @@ function renderNow() {
   const s = EP.stops[idx], g = segs[idx], srcs = s.sources.map(k => EP.sources[k]).filter(Boolean);
   const playing = player && player.getPlayerState && player.getPlayerState() === 1;
   const yt = ytAt(META, g.a);
-  $('#now').className = 'now' + (playing ? ' playing' : '');
-  $('#now').innerHTML = `<span class="live-dot">${playing ? 'On screen now' : 'Chapter ' + (idx + 1) + ' of ' + EP.stops.length}</span><h3>${esc(s.title)}</h3>
+  const now = $('#now');
+  // the player calls this twice a second: rebuild the card only when its content changes, or it flickers and loses its scroll
+  const html = `<span class="live-dot"></span><h3>${esc(s.title)}</h3>
     <div class="when">${esc(s.year)} · ${fmtT(g.a)}–${fmtT(g.b)}${yt ? ` · <a href="${esc(yt)}" target="_blank" rel="noopener">open on YouTube ↗</a>` : ''}</div>
     <div class="srcs">${srcs.map(sourceCard).join('')}</div>`;
+  if (now._html !== html) { now._html = html; now.innerHTML = html; }
+  now.classList.toggle('playing', !!playing);
+  const label = playing ? 'On screen now' : 'Chapter ' + (idx + 1) + ' of ' + EP.stops.length, dot = $('.live-dot', now);
+  if (dot.textContent !== label) dot.textContent = label;
 }
 function loadYT() {
   if (window.YT && window.YT.Player) return Promise.resolve();
