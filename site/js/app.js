@@ -331,7 +331,7 @@ document.addEventListener('keydown', e => {
 addEventListener('resize', () => { if (EP && !views.ep.classList.contains('hide')) moveTrain(0); });
 
 /* ---- watch with sources ---- */
-let segs = [];
+let segs = [], vidSeg = -1, wasPaused = false; // vidSeg: the chapter the video itself is in, which can differ from the stop being read
 function buildWatch() {
   const total = toSec(EP.length) || 1;
   const starts = EP.stops.map(s => toSec(s.t));
@@ -384,7 +384,7 @@ function syncWatch(t) {
 }
 function renderNow() {
   const s = EP.stops[idx], g = segs[idx], srcs = s.sources.map(k => EP.sources[k]).filter(Boolean);
-  const playing = player && player.getPlayerState && player.getPlayerState() === 1;
+  const playing = player && player.getPlayerState && player.getPlayerState() === 1 && vidSeg === idx;
   const yt = ytAt(META, g.a);
   const now = $('#now');
   // the player calls this twice a second: rebuild the card only when its content changes, or it flickers and loses its scroll
@@ -409,17 +409,25 @@ function startPlayer(id, start) {
     player = new YT.Player('yt', {
       videoId: id, host: 'https://www.youtube-nocookie.com',
       playerVars: { start: Math.floor(start), autoplay: 1, rel: 0, playsinline: 1 },
-      events: { onStateChange: renderNow }
+      events: { onStateChange: onPlayerState }
     });
+    vidSeg = idx; wasPaused = false;
     clearInterval(ytPoll);
     ytPoll = setInterval(() => {
       if (!player || !player.getCurrentTime || views.ep.classList.contains('hide')) return;
+      if (![1, 2].includes(player.getPlayerState())) return; // still loading: no real time yet
       const t = player.getCurrentTime() || 0;
       let i = segs.findIndex(g => t >= g.a && t < g.b); if (i < 0) i = t < segs[0].a ? 0 : segs.length - 1;
-      if (i !== idx) setStop(i, { from: 'video' });
+      // follow the video only when it reaches another chapter, so a stamp or stop picked by hand stays picked
+      if (i !== vidSeg) { vidSeg = i; if (i !== idx) setStop(i, { from: 'video' }); }
       syncWatch(t);
     }, 500);
   }).catch(() => { $('#player').innerHTML = `<div class="poster"><div class="msg"><b>The player could not load.</b><a class="btn main" href="${esc(META.youtube)}" target="_blank" rel="noopener">Watch on YouTube</a></div></div>`; });
+}
+function onPlayerState(e) {
+  if (e.data === 2) wasPaused = true;
+  if (e.data === 1 && wasPaused) { wasPaused = false; vidSeg = -1; } // pressing play again brings the page back to the video
+  renderNow();
 }
 function destroyPlayer() { clearInterval(ytPoll); ytPoll = null; try { player && player.destroy && player.destroy(); } catch (e) {} player = null; }
 
