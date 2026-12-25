@@ -117,8 +117,8 @@ a.box:active{transform:translateY(.35em);box-shadow:0 .1em 0 var(--a)}
 .jig.solved{gap:0}.jig.solved .pc{border-radius:0;box-shadow:none}
 
 /* ---------- myth or history ---------- */
-.dots{display:flex;justify-content:center;gap:.6em;margin:1.2em 0}.dots i{width:1em;height:1em;border-radius:50%;border:3px solid var(--line)}
-.dots .on{background:var(--yel)}.dots .ok{background:#3A9D5D}.dots .bad{background:#D9534A}
+.play .dots{display:flex;justify-content:center;gap:.6em;margin:1.2em 0}.play .dots i{width:1em;height:1em;border-radius:50%;border:3px solid var(--line)}
+.play .dots .on{background:var(--yel)}.play .dots .ok{background:#3A9D5D}.play .dots .bad{background:#D9534A}
 .fcard{perspective:60em;width:100%;max-width:38em;margin:0 auto}
 .bk .claim{font-weight:800}
 .fin{display:grid;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,.8,.3,1)}

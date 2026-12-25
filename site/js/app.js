@@ -338,9 +338,10 @@ function buildWatch() {
   segs = EP.stops.map((s, i) => ({ i, a: starts[i], b: i < starts.length - 1 ? starts[i + 1] : total }));
   const pct = v => (v / total * 100).toFixed(3) + '%';
   $('#vt-bar').innerHTML = (starts[0] > 0 ? `<div class="vt-seg" style="left:0;width:${pct(starts[0])}" data-intro="1" title="Intro">▶</div>` : '') +
-    segs.map(g => { const s = EP.stops[g.i]; return `<button class="vt-seg" data-i="${g.i}" style="left:${pct(g.a)};width:${pct(g.b - g.a)}" aria-label="${esc(s.t)}: ${esc(s.title)}, ${s.sources.length} sources">${esc(s.board || s.year)}<span class="dots">${s.sources.map(() => '<i></i>').join('')}</span></button>`; }).join('') +
+    segs.map(g => { const s = EP.stops[g.i]; return `<button class="vt-seg" data-i="${g.i}" style="left:${pct(g.a)};width:${pct(g.b - g.a)}" aria-label="${esc(s.t)}: ${esc(s.title)}, ${s.sources.length} sources"><span class="nm">${esc(s.board || s.year)}</span><span class="no">${g.i + 1}</span><span class="dots">${s.sources.map(() => '<i></i>').join('')}</span></button>`; }).join('') +
     '<div class="vt-head" id="vt-head"></div>';
   $('#vt-ticks').innerHTML = [0, .25, .5, .75, 1].map(f => `<span>${fmtT(total * f)}</span>`).join('');
+  fitLabels();
   const id = isLive(META) && ytId(META.youtube);
   const future = premiere(META) > new Date();
   $('#player').innerHTML = `<div class="poster"><img src="${esc(META.thumb || '')}" alt=""><div class="msg">${id
@@ -349,6 +350,16 @@ function buildWatch() {
   if (id) $('#play').onclick = () => startPlayer(id, segs[idx] ? segs[idx].a : 0);
   syncWatch();
 }
+// chapter names: full size, then small, then just the stop number
+function fitLabels() {
+  $$('#vt-bar .vt-seg[data-i]').forEach(b => {
+    const nm = $('.nm', b), fits = () => nm.offsetWidth <= b.clientWidth - 4;
+    b.classList.remove('sm', 'num');
+    if (!fits()) { b.classList.add('sm'); if (!fits()) b.classList.add('num'); }
+  });
+}
+if ('ResizeObserver' in window) new ResizeObserver(fitLabels).observe($('#vt-bar')); else addEventListener('resize', fitLabels);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitLabels);
 $('#vt-bar').addEventListener('click', e => {
   const b = e.target.closest('.vt-seg'); if (!b) return;
   const i = b.dataset.intro ? 0 : +b.dataset.i, t = b.dataset.intro ? 0 : segs[i].a;
