@@ -16,6 +16,8 @@ const ART = {
   foam: '<path d="M18 52h84c0 24-16 38-42 38S18 76 18 52z" fill="#c77b4a"/><circle cx="38" cy="44" r="13" fill="#fff"/><circle cx="60" cy="34" r="17" fill="#fff"/><circle cx="83" cy="44" r="13" fill="#fff"/><circle cx="92" cy="20" r="6" fill="#fff"/><circle cx="28" cy="20" r="5" fill="#fff"/>',
   market: '<rect x="14" y="50" width="70" height="30" rx="15" fill="#d9534a"/><circle cx="84" cy="65" r="15" fill="#fbf0d3"/><circle cx="84" cy="65" r="5"/><path d="M30 58v.1M46 70v.1M60 58v.1M30 74v.1M60 74v.1" stroke="#fff" stroke-width="7"/><circle cx="88" cy="28" r="18" fill="#fffdf8"/><path d="M80 20l16 16M96 20L80 36" stroke="#d9364a" stroke-width="6"/>',
   crystal: '<path d="M60 10l26 30-10 48H44L34 40z" fill="#f3a9bd"/><path d="M34 40h52M60 10l-8 30 8 48 8-48z"/><path d="M20 58l12 10-4 20H12L8 68zM100 58l12 10-4 20H92l-4-20z" fill="#f3a9bd"/>',
+  cut: '<path d="M34 26h52l20 22-46 46L14 48z" fill="#CFE6F7"/><path d="M14 48h92M34 26l12 22 14 46 14-46 12-22M46 48l14-22 14 22"/><path d="M100 12v16M92 20h16M16 14v12M10 20h12" stroke="#2F6FB3"/>',
+  button: '<circle cx="60" cy="52" r="40" fill="#3BA99C"/><circle cx="60" cy="52" r="29" fill="#7fd0c6"/><circle cx="50" cy="43" r="5" fill="#1b1b1b"/><circle cx="70" cy="43" r="5" fill="#1b1b1b"/><circle cx="50" cy="62" r="5" fill="#1b1b1b"/><circle cx="70" cy="62" r="5" fill="#1b1b1b"/><path d="M50 43l20 19M70 43L50 62" stroke="#d9364a" stroke-width="5"/>',
   order: '<path d="M10 84h100"/><rect x="10" y="38" width="28" height="36" rx="4" fill="#F5C518" transform="rotate(-6 24 56)"/><rect x="46" y="28" width="28" height="36" rx="4" fill="#A9D3E8"/><rect x="82" y="38" width="28" height="36" rx="4" fill="#F0A39B" transform="rotate(6 96 56)"/><circle cx="24" cy="84" r="6" fill="#fffdf8"/><circle cx="60" cy="84" r="6" fill="#fffdf8"/><circle cx="96" cy="84" r="6" fill="#fffdf8"/>',
   jigsaw: '<path d="M22 28h30c-6-14 16-14 10 0h30v28c-14-6-14 16 0 10v26H62c6-14-16-14-10 0H22V66c-14 6-14-16 0-10z" fill="#A9D3E8"/><path d="M57 40v36M40 58h36" stroke-dasharray="4 7"/>',
   myth: '<rect x="14" y="26" width="42" height="58" rx="7" fill="#F0A39B" transform="rotate(-7 35 55)"/><rect x="62" y="26" width="42" height="58" rx="7" fill="#9BD0A8" transform="rotate(7 83 55)"/><path d="M27 47l17 17M44 47L27 64M73 57l8 9 15-20" stroke-width="5"/>'
@@ -27,6 +29,8 @@ const GAMES = {
   foam: { name: 'The foam lab', line: 'Make foam from plants, then give a champi head massage!', stamp: 'Champi champ' },
   market: { name: 'Cloth inspector', line: 'London, 1722. Which cloth is against the law? You decide!', stamp: 'Inspector' },
   crystal: { name: 'Crystal kitchen', line: 'Squeeze sugarcane, boil it into crystals, then smash!', stamp: 'Sugar maker' },
+  cut: { name: 'Diamond workshop', line: 'Test a diamond, make a secret deal, then polish it till it sparkles!', stamp: 'Diamond cutter' },
+  button: { name: 'The button box', line: 'Drill a shell, tie a knot, cut a buttonhole and dress up a coat!', stamp: 'Button maker' },
   order: { name: 'Fix the timeline', line: 'The story is mixed up. Put it back in order.', stamp: 'Time keeper' },
   jigsaw: { name: 'Picture puzzle', line: 'Swap the pieces to find the hidden scene.', stamp: 'Puzzler' },
   myth: { name: 'Myth or history?', line: 'Is it true, or just a tall tale?', stamp: 'Myth buster' }

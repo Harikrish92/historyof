@@ -12,7 +12,7 @@ Play first, then watch, then read. Made for tablets, and checked on phones, lapt
 - **Home**: roll the story cube or pick a story from the shelf.
 - **Games** (`#snakes-ladders`, `#chai`): every episode gets three quick games built from its JSON: *Fix the timeline*, *Picture puzzle* and *Myth or history?* (`#chai/order`, `#chai/jigsaw`, `#chai/myth`).
 - **Climb the board** (`#snakes-ladders/board`): the 3D game. Play the old Indian board, then the 1892 London one, and compare. Devices without WebGL get a flat board; anyone can switch with *Flat board*.
-- **Hands-on 3D games**: *Make the chai* (`#chai/brew`), *The foam lab* (`#shampoo/foam`), *Cloth inspector* (`#pyjamas/market`) and *Crystal kitchen* (`#candy/crystal`). Every step also works from the buttons alone, so they run without WebGL.
+- **Hands-on 3D games**: *Make the chai* (`#chai/brew`), *The foam lab* (`#shampoo/foam`), *Cloth inspector* (`#pyjamas/market`), *Crystal kitchen* (`#candy/crystal`), *The button box* (`#buttons/button`) and *Diamond workshop* (`#diamonds/cut`). Every step also works from the buttons alone, so they run without WebGL.
 - **Watch**: each game ends with the video at the second that explains it, inside the page.
 - **Stamps**: one per game, stored only in this browser. No login, no tracking, no outside requests until a video is opened.
 - **Class mode**: big text, two to four teams, a score bar and *Reveal the answer*. Keys: Space rolls; 1 2 3 or A B C answer; M or H for myth or history; → for next.

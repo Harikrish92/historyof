@@ -433,7 +433,7 @@ function destroyPlayer() { clearInterval(ytPoll); ytPoll = null; try { player &&
 
 /* ---- passport: each place is a stamp ---- */
 const CTY = { India: '#D9822B', 'United Kingdom': '#2D5DA8', China: '#C0392B', Ireland: '#2E8B57', Germany: '#7A4FA8', 'United States': '#1F7A8C',
-  France: '#3F51B5', Italy: '#2F7D4F', Greece: '#2B7BB9', Caribbean: '#B5472F', Haiti: '#8E3B63', Mauritius: '#0F8A7E', Fiji: '#2A8FA8', 'South Africa': '#6B7F1E' };
+  France: '#3F51B5', Italy: '#2F7D4F', Greece: '#2B7BB9', Caribbean: '#B5472F', Haiti: '#8E3B63', Mauritius: '#0F8A7E', Fiji: '#2A8FA8', 'South Africa': '#6B7F1E', Brazil: '#1E8449', Portugal: '#A23B2A', Pakistan: '#2F6B4F', Bangladesh: '#0F7A5A' };
 const hash = t => [...t].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
 function buildPassport() {
   const P = {};

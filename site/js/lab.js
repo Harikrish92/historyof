@@ -1,4 +1,4 @@
-/* The hands-on 3D games: Chai, Shampoo, Pyjamas and Candy. Each is a short script of steps.
+/* The hands-on 3D games: Chai, Shampoo, Pyjamas, Candy, Diamonds and Buttons. Each is a short script of steps.
    Every step can be done with the big buttons alone, so the games also work without WebGL,
    from a keyboard, or with a teacher at a projector. Facts come from the episode's own stops. */
 const hasGL = () => { try { const c = document.createElement('canvas'), g = c.getContext('webgl2'); if (!g) return false; const x = g.getExtension('WEBGL_lose_context'); x && x.loseContext(); return true; } catch (e) { return false; } };
@@ -63,6 +63,41 @@ const SCRIPTS = {
     const road = await f.road(['', '', '', '', '']);
     await L.order(['Sanskrit: khanda', 'Persian', 'Arabic', 'French: sucre candi', 'English: candy'], i => road.go(i, ['khanda', 'Persian', 'Arabic', 'candi', 'candy'][i]));
     return { title: 'Sweet work!', text: 'Khanda, a broken piece, became candy. In old Europe it was sold as medicine!', stop: 's350' };
+  },
+  async cut(L, s) {
+    const f = s.cut;
+    L.step(1, 4, 'Test the diamond', 'You work in a king\'s treasury in old India. What makes a good diamond? Find all four!');
+    const desk = await f.desk(); await L.pick([['It is big', 'big', 1], ['It is heavy', 'heavy', 1], ['It is bright', 'bright', 1], ['It scratches a metal pot', 'scratch', 1, 'Scratch! The pot is not happy.'], ['It smells nice', 'smell', 0, 'Sniff… nothing. Diamonds have no smell!'], ['It bounces', 'bounce', 0, 'Clonk! Please do not bounce the king\'s diamond.']], (k, ok) => desk.test(k, ok));
+    await L.fact('This checklist is in the Arthashastra, a very old Indian handbook about running a kingdom.');
+    L.step(2, 4, 'Make a secret deal', 'You are a trader near the Golconda mines. No talking! Squeeze hands under the cloth to agree on a price.');
+    const deal = await f.deal(); await L.taps('Squeeze!', 5, i => deal.squeeze(i, 5));
+    await L.fact('A French visitor called Tavernier saw traders do this. The cloth hid their hands, so nobody else knew the price.');
+    L.step(3, 4, 'Polish it in Surat', 'Tap to spin the wheel. Keep the arrow in the green part.');
+    const wheel = await f.wheel(); await L.gauge('Spin the wheel', (h, p) => wheel.spin(h, p), ['Just right! It is starting to sparkle.', 'Too fast! Wait a moment.', 'Spin the wheel. Tap, tap, tap!', 'Sparkle']);
+    await L.fact('In 1966 India polished about 6 in every 100 of the world\'s diamonds, by weight. By 1978 it was more than half!');
+    L.step(4, 4, 'Follow the diamonds', 'Where did the big diamond news come from? Tap the places in order.');
+    const road = await f.road(['', '', '', '']);
+    await L.order(['Golconda: the famous mines', 'Brazil: diamonds found!', 'South Africa: a lucky pebble', 'Surat: the polishing city'], i => road.go(i, ['Golconda', 'Brazil', 'S. Africa', 'Surat'][i]));
+    return { title: 'It sparkles!', text: 'Today about 9 in 10 of the world\'s diamonds are cut and polished in India.', stop: 's1966' };
+  },
+  async button(L, s) {
+    const f = s.button;
+    L.step(1, 5, 'Make a shell button', 'Mohenjo-daro, about 4,500 years ago. Drill two holes in the shell!');
+    const shell = await f.shell(); await L.taps('Drill!', 6, i => shell.drill(i));
+    await L.fact('It is lovely, but it doesn\'t close anything! People wore it as jewellery. Their clothes were wrapped and tied.');
+    L.step(2, 5, 'Knot and loop', 'In old China a button got its first job. Put the steps in order.');
+    const cord = await f.cord(); await L.order(['Tie a knot', 'Make a loop', 'Push the knot through'], i => cord.go(i));
+    await L.fact('Knot, loop, done! You can still see this on a Chinese dress called a qipao.');
+    L.step(3, 5, 'Cut a buttonhole', 'Germany, the 1200s. Hold to cut. Let go when the slit is between the green lines.');
+    const cloth = await f.cloth(); let v = 0, over = false;
+    await L.hold('Hold to cut', (on, dt) => { const was = v; if (on) { v += dt * .34; over = false; } if (on || was !== v) cloth.cut(v); if (v > 1.04) { v = 0; over = true; cloth.cut(0); L.say('Too long! The button would fall out. Here is new cloth.'); return 'drop'; } if (!on && v >= .7) return true; if (!on && !over && v > .05) L.say('A little more…'); });
+    await cloth.push(); await L.fact('The buttonhole changed everything. Clothes could fit snugly and open in seconds!');
+    L.step(4, 5, 'Words from a ship', 'Portuguese ships left four words in Bengal. Find them all!');
+    const dock = await f.dock(); await L.pick([['botam: button', 'botam', 1], ['chabi: key', 'chabi', 1], ['janala: window', 'janala', 1], ['balti: bucket', 'balti', 1], ['khanda: broken piece', 'khanda', 0, 'No, khanda is Sanskrit. It gave us the word candy!'], ['champo: press!', 'champo', 0, 'No, champo is Hindi. It gave us the word shampoo!']], (k, ok) => dock.add(k, ok));
+    await L.fact('The Portuguese word for button is botão. In Bengali it became botam.');
+    L.step(5, 5, 'Button up the sherwani', 'Tap to add the buttons.');
+    const coat = await f.coat(); await L.taps('Add a button', 6, i => coat.add(i));
+    return { title: 'All buttoned up!', text: 'Indian tailors mixed the long achkan with a British coat and its buttons. They made the sherwani!', stop: 's1880s' };
   }
 };
 
@@ -91,22 +126,22 @@ export function start(root, { game, ui, still, teams }) {
       })),
       order: (list, act) => live(new Promise(res => {
         let k = 0, busy = false; const mix = shuffle(list.map((_, i) => i)); if (mix.every((x, i) => x === i)) mix.reverse(); ctl.innerHTML = mix.map(i => `<button class="big" data-i="${i}">${esc(list[i])}</button>`).join('');
-        ctl.onclick = async e => { const b = e.target.closest('button'); if (!b || busy || b.disabled) return; if (+b.dataset.i !== k) { sfx('no'); G.say(k ? `Not yet! What comes after "${list[k - 1]}"?` : 'Not that one first. Try another!'); return; } busy = true; sfx('up'); b.disabled = true; b.classList.add('yes'); G.say(k + 1 < list.length ? 'Yes! What is next?' : 'All in order!'); await act(k++); busy = false; if (k === list.length && !dead) { ctl.onclick = null; res(); } else focus(); }; focus();
+        ctl.onclick = async e => { const b = e.target.closest('[data-i]'); if (!b || busy || b.disabled) return; if (+b.dataset.i !== k) { sfx('no'); G.say(k ? `Not yet! What comes after "${list[k - 1]}"?` : 'Not that one first. Try another!'); return; } busy = true; sfx('up'); b.disabled = true; b.classList.add('yes'); G.say(k + 1 < list.length ? 'Yes! What is next?' : 'All in order!'); await act(k++); busy = false; if (k === list.length && !dead) { ctl.onclick = null; res(); } else focus(); }; focus();
       })),
       pick: (items, act) => live(new Promise(res => {
         let need = items.filter(x => x[2]).length, busy = false; const mix = shuffle(items.slice()); ctl.innerHTML = mix.map((x, i) => `<button class="big" data-i="${i}">${esc(x[0])}</button>`).join('');
-        ctl.onclick = async e => { const b = e.target.closest('button'); if (!b || busy || b.disabled) return; const [name, key, ok, line] = mix[b.dataset.i]; busy = true; b.disabled = true; b.classList.add(ok ? 'yes' : 'no'); sfx(ok ? 'yes' : 'no'); G.say(line || (ok ? `${name}. Yes!` : 'Not that one!')); if (act) await act(key, !!ok); busy = false; if (ok && !--need && !dead) { ctl.onclick = null; res(); } else focus(); }; focus();
+        ctl.onclick = async e => { const b = e.target.closest('[data-i]'); if (!b || busy || b.disabled) return; const [name, key, ok, line] = mix[b.dataset.i]; busy = true; b.disabled = true; b.classList.add(ok ? 'yes' : 'no'); sfx(ok ? 'yes' : 'no'); G.say(line || (ok ? `${name}. Yes!` : 'Not that one!')); if (act) await act(key, !!ok); busy = false; if (ok && !--need && !dead) { ctl.onclick = null; res(); } else focus(); }; focus();
       })),
-      quiz: (name, opts, right, why) => live(new Promise(res => { team(); $('#lab-h').textContent = name; G.say('Can the shop sell it?'); ctl.innerHTML = opts.map((o, i) => `<button class="big ${i ? 'no' : 'yes'}" data-i="${i}">${esc(o)}</button>`).join(''); ctl.onclick = e => { const b = e.target.closest('button'); if (!b) return; ctl.onclick = null; ctl.innerHTML = ''; const ok = +b.dataset.i === right; sfx(ok ? 'yes' : 'no'); G.say((ok ? 'Right! ' : 'Not this time. ') + why); res(ok ? 1 : 0); }; focus(); })),
+      quiz: (name, opts, right, why) => live(new Promise(res => { team(); $('#lab-h').textContent = name; G.say('Can the shop sell it?'); ctl.innerHTML = opts.map((o, i) => `<button class="big ${i ? 'no' : 'yes'}" data-i="${i}">${esc(o)}</button>`).join(''); ctl.onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; ctl.onclick = null; ctl.innerHTML = ''; const ok = +b.dataset.i === right; sfx(ok ? 'yes' : 'no'); G.say((ok ? 'Right! ' : 'Not this time. ') + why); res(ok ? 1 : 0); }; focus(); })),
       hold: (label, tick) => live(new Promise(res => {
         let on = false, t0 = 0; ctl.innerHTML = `<button class="big go hold">${esc(label)}</button>`; const b = ctl.firstChild, dn = e => { e.preventDefault(); if (e.repeat) return; on = true; b.classList.add('down'); }, up = () => { on = false; b.classList.remove('down'); };
         b.addEventListener('pointerdown', dn); b.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') dn(e); }); b.addEventListener('contextmenu', e => e.preventDefault()); ['pointerup', 'pointercancel', 'keyup', 'blur'].forEach(n => { addEventListener(n, up); off.push(() => removeEventListener(n, up)); });
         const loop = now => { if (dead || id !== run) return; const r = tick(on, Math.min(.12, (now - (t0 || now)) / 1000)); t0 = now; if (r === 'drop') up(); if (r === true) { clean(); return res(); } raf = requestAnimationFrame(loop); }; raf = requestAnimationFrame(loop); focus();
       })),
-      gauge: (label, tick) => live(new Promise(res => {
-        let h = .1, p = 0, t0 = 0; ctl.innerHTML = `<button class="big go">${esc(label)}</button><div class="heat" aria-hidden="true"><span></span><b></b></div><div class="lab-bar" role="progressbar" aria-label="Crystals"><i></i></div>`; const arrow = ctl.querySelector('.heat b'), fill = ctl.querySelector('.lab-bar i');
+      gauge: (label, tick, [fine, hot, cold, bar] = ['Just right! Crystals are growing.', 'Too hot! Wait a moment.', 'Feed the fire. Tap, tap, tap!', 'Crystals']) => live(new Promise(res => {
+        let h = .1, p = 0, t0 = 0; ctl.innerHTML = `<button class="big go">${esc(label)}</button><div class="heat" aria-hidden="true"><span></span><b></b></div><div class="lab-bar" role="progressbar" aria-label="${bar}"><i></i></div>`; const arrow = ctl.querySelector('.heat b'), fill = ctl.querySelector('.lab-bar i');
         ctl.firstChild.onclick = () => { h = Math.min(.96, h + (h > .7 ? .05 : .16)); sfx('step'); };
-        const loop = now => { if (dead || id !== run) return; const dt = Math.min(.12, (now - (t0 || now)) / 1000); t0 = now; h = Math.max(0, h - dt * (h > .85 ? .5 : .17)); const good = h >= .4 && h <= .85; if (good) p += dt / 5; G.say(good ? 'Just right! Crystals are growing.' : h > .85 ? 'Too hot! Wait a moment.' : 'Feed the fire. Tap, tap, tap!'); arrow.style.left = h * 100 + '%'; fill.style.width = Math.min(1, p) * 100 + '%'; tick(h, Math.min(1, p)); if (p >= 1) { clean(); return res(); } raf = requestAnimationFrame(loop); }; raf = requestAnimationFrame(loop); focus();
+        const loop = now => { if (dead || id !== run) return; const dt = Math.min(.12, (now - (t0 || now)) / 1000); t0 = now; h = Math.max(0, h - dt * (h > .85 ? .5 : .17)); const good = h >= .4 && h <= .85; if (good) p += dt / 5; G.say(good ? fine : h > .85 ? hot : cold); arrow.style.left = h * 100 + '%'; fill.style.width = Math.min(1, p) * 100 + '%'; tick(h, Math.min(1, p)); if (p >= 1) { clean(); return res(); } raf = requestAnimationFrame(loop); }; raf = requestAnimationFrame(loop); focus();
       }))
     };
     return G;
@@ -118,7 +153,7 @@ export function start(root, { game, ui, still, teams }) {
     if (!S && hasGL()) { try { const m = await import('./labscenes.js'); if (dead) return; S = await m.stage($('#lab-stage'), { still }); S.m = m; } catch (e) { S = null; $('#lab-stage').innerHTML = ''; } if (dead) { if (S) S.destroy(); return; } }
     root.firstChild.classList.toggle('no3d', !S);
     if (!S && !$('.lab-note')) $('.bd-side').insertAdjacentHTML('beforeend', '<p class="lab-note">This device cannot show the 3D picture, but the game still works.</p>');
-    if (S) { const wrap = o => new Proxy(o, { get: (t, k) => k === 'road' ? n => S.m.road(S, { foam: 0x5b8c3a, crystal: 0xd9486b }[game], n) : t[k] }); scenes = { brew: S.m.brew(S), foam: wrap(S.m.foam(S)), crystal: wrap(S.m.crystal(S)), market: () => S.m.market(S) }; }
+    if (S) { const wrap = o => new Proxy(o, { get: (t, k) => k === 'road' ? n => S.m.road(S, { foam: 0x5b8c3a, crystal: 0xd9486b, cut: 0x2f6fb3 }[game], n) : t[k] }); scenes = { brew: S.m.brew(S), foam: wrap(S.m.foam(S)), crystal: wrap(S.m.crystal(S)), cut: wrap(S.m.cut(S)), button: S.m.button(S), market: () => S.m.market(S) }; }
     else scenes = flat();
     const end = await SCRIPTS[game](engine(id), scenes); if (dead || id !== run) return;
     ui.finish(game, { ...end, again: play });
