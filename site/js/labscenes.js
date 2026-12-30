@@ -117,3 +117,71 @@ export const crystal = S => ({
       big.visible = false; ham.visible = false; const bits = Array.from({ length: 18 }, (_, k) => { const m = S.mesh(new T.OctahedronGeometry(rnd(.16, .32)), mat(), g, { at: [0, 1, 0], ink: .018 }); const a = k / 18 * 6.3, r = rnd(.7, 1.9); m.userData.to = [Math.cos(a) * r, .16, Math.sin(a) * r]; return m; }); await S.tween(800, t => bits.forEach((m, k) => { const [x, y, z] = m.userData.to; m.position.set(x * t, 1 + (y - 1) * t + Math.sin(t * Math.PI) * .9, z * t); m.rotation.set(t * 4 + k, t * 3, 0); })); } };
   })
 });
+
+/* a brilliant-cut diamond: flat crown and pointed base, with painted facets */
+const GEM = (g, w, h) => { const n = 16; for (let i = 0; i < n; i++) { g.fillStyle = ['#ffffff', '#a9d0ee', '#dff0fb', '#7fb4de'][i % 4]; g.beginPath(); g.moveTo(i * w / n, 0); g.lineTo((i + 1) * w / n, 0); g.lineTo((i + (i % 2 ? 0 : 1)) * w / n, h); g.lineTo(i * w / n, h); g.fill(); } };
+const brilliant = (S, p, r, o = {}) => {
+  const g = new T.Group(); if (o.at) g.position.set(...o.at); p.add(g); const m = () => S.toon(0xffffff, { map: S.tex(256, 64, GEM) }), top = S.toon(0xeaf6fd);
+  S.mesh(new T.CylinderGeometry(r * .6, r, r * .36, 8), [m(), top, top], g, { at: [0, r * .18, 0], ink: .02 }); S.mesh(new T.ConeGeometry(r, r * .95, 8), [m(), top], g, { at: [0, -r * .475, 0], rot: [Math.PI, 0, 0], ink: .02 }); return g;
+};
+export const cut = S => ({
+  desk: () => S.show(g => {
+    S.box(3.4, .4, 1.6, 0x8a5a2b, g, { at: [0, .2, 0] }); S.person(0x2f6fb3, g, { at: [0, .1, -1.15], s: 1.7 });
+    const pot = S.ball(.42, 0xd9a441, g, { at: [1.2, .78, .1] }); S.mesh(new T.TorusGeometry(.26, .06, 8, 28), 0xb9842c, g, { at: [1.2, 1.17, .1], rot: [Math.PI / 2, 0, 0] });
+    S.cyl(.4, .46, .1, 0xc0392b, g, { at: [-.2, .45, .3] }); const d = new T.Group(); d.position.set(-.2, .92, .3); g.add(d); S.mesh(new T.OctahedronGeometry(.4), 0xbfe0f5, d, { ink: .03 });
+    let n = 0; const home = [-.2, .92, .3], tick = () => { const x = -1.42 + n++ * .27; S.ball(.1, 0x2e8b57, g, { at: [x, .5, .62] }); };
+    return { async test(k, ok) {
+      if (k === 'big') await S.tween(700, t => d.scale.setScalar(1 + Math.sin(t * Math.PI) * .7));
+      else if (k === 'heavy') { await S.tween(300, t => { d.position.y = .92 + t * .9; }); await S.tween(180, t => { d.position.y = 1.82 - t * .9; }); await S.tween(260, t => { g.position.y = Math.sin(t * 20) * .04 * (1 - t); }); }
+      else if (k === 'bright') { const rays = ring(8, .75, (x, y) => S.rod([x * .75 - .2, .92 + y * .75, .3], [x * 1.15 - .2, .92 + y * 1.15, .3], .035, 0xf5c518, g)); await S.tween(900, t => { d.rotation.y = t * 6.28; rays.forEach(r => r.scale.setScalar(Math.max(.01, Math.sin(t * Math.PI)))); }); rays.forEach(r => g.remove(r)); }
+      else if (k === 'scratch') { await S.fly(d, [.95, .95, .62], 420, .5); await S.tween(600, t => { d.position.x = .95 + Math.sin(t * 25) * .16; pot.rotation.z = Math.sin(t * 30) * .06; }); S.rod([1.0, .72, .54], [1.4, .9, .5], .02, 0x5b3a10, g, { ink: 0 }); await S.fly(d, home, 420, .5); }
+      else if (k === 'bounce') { await S.tween(260, t => { d.position.y = .92 + t * .7; }); await S.tween(200, t => { d.position.y = 1.62 - t * .7; }); await S.tween(350, t => { d.rotation.z = Math.sin(t * 16) * .5 * (1 - t); }); }
+      else await S.tween(700, t => { d.position.y = .92 + Math.sin(t * Math.PI) * .75; d.rotation.z = Math.sin(t * 12) * .15; });
+      d.position.set(...home); d.rotation.set(0, 0, 0); if (ok) tick(); S.paint(); } };
+  }),
+  deal: () => S.show(g => {
+    const a = S.person(0x2f6fb3, g, { at: [-1.25, 0, 0], s: 2 }), b = S.person(0xd9822b, g, { at: [1.25, 0, 0], s: 2 }); a.rotation.y = .5; b.rotation.y = -.5; [-1, 1].forEach(s => { S.rod([s * 1.2, 1.12, .05], [s * .3, .92, .45], .055, 0x1b1b1b, g, { ink: 0 }); S.mesh(new T.SphereGeometry(.4, 24, 12, 0, Math.PI * 2, 0, Math.PI * .42), s < 0 ? 0xf5c518 : 0xc0392b, g, { at: [s * 1.25, 1.72, 0] }); });
+    const cloth = new T.Group(); cloth.position.set(0, 1, .45); g.add(cloth); S.mesh(new T.CylinderGeometry(.5, .66, .62, 30, 1, true), S.toon(0xd9364a, { side: T.DoubleSide }), cloth, { at: [0, -.22, 0], ink: 0 }); S.mesh(new T.SphereGeometry(.5, 26, 10, 0, Math.PI * 2, 0, Math.PI / 2), 0xd9364a, cloth, { at: [0, .08, 0], ink: .02 }).scale.y = .45; S.mesh(new T.TorusGeometry(.66, .03, 8, 36), 0xf5c518, cloth, { at: [0, -.52, 0], rot: [Math.PI / 2, 0, 0] });
+    S.cyl(.42, .48, .12, 0x8a5a2b, g, { at: [-.75, .06, 1.35] }); const d = new T.Group(); d.position.set(-.75, .42, 1.35); g.add(d); S.mesh(new T.OctahedronGeometry(.28), 0xbfe0f5, d, { ink: .025 });
+    return { async squeeze(i, n) { await S.tween(420, t => { const k = Math.sin(t * Math.PI); cloth.scale.set(1 + k * .14, 1 - k * .14, 1 + k * .14); cloth.rotation.z = Math.sin(t * 18) * .07 * (1 - t); a.position.y = b.position.y = k * .06; }); const c = S.cyl(.2, .2, .07, 0xf5c518, g, { at: [.75, 1, 1.35] }); await S.tween(240, t => { c.position.y = 1.2 - (1.16 - i * .08) * t; }); if (i === n - 1) await S.fly(d, [.05, .3, 1.6], 520, .6); } };
+  }),
+  wheel: () => S.show(g => {
+    S.box(3, .3, 1.7, 0x8a5a2b, g, { at: [0, .15, 0] }); S.cyl(.12, .12, .4, 0x5b6b78, g, { at: [0, .45, .1] }); const w = S.mesh(new T.CylinderGeometry(1, 1, .12, 40), [S.toon(0x8996a1), S.toon(0xffffff, { map: S.tex(256, 256, c => { c.fillStyle = '#c3cbd2'; c.fillRect(0, 0, 256, 256); c.strokeStyle = '#9aa6b0'; c.lineWidth = 5; for (let i = 0; i < 12; i++) { c.beginPath(); c.moveTo(128, 128); c.lineTo(128 + Math.cos(i / 6 * Math.PI) * 128, 128 + Math.sin(i / 6 * Math.PI) * 128); c.stroke(); } }) }), S.toon(0x8996a1)], g, { at: [0, .7, .1] });
+    S.person(0xd9822b, g, { at: [-1.15, .1, -.9], s: 1.7 }); S.rod([1.3, .3, -.2], [1.3, 1.95, -.2], .07, 0x5b6b78, g); S.rod([1.3, 1.95, -.2], [.45, 1.75, .1], .07, 0x5b6b78, g); S.rod([.45, 1.75, .1], [.45, 1.5, .1], .09, 0x3a3a3a, g);
+    const rough = S.mesh(new T.OctahedronGeometry(.42), 0x9fb6c6, g, { at: [.45, 1.2, .1], ink: .025 }), fine = brilliant(S, g, .5, { at: [.45, 1.22, .1] }), rays = ring(10, 1, (x, y) => S.rod([.45 + x * .68, 1.22 + y * .68, .15], [.45 + x * .95, 1.22 + y * .95, .15], .03, 0xf5c518, g)); rays.forEach(r => { r.visible = false; }); fine.scale.setScalar(.001); let k = 0;
+    return { spin(h, p) { k += h * .35; w.rotation.y = k; const q = ease(Math.min(1, p)); rough.scale.setScalar(Math.max(.001, 1 - q)); fine.scale.setScalar(Math.max(.001, q)); fine.rotation.y = rough.rotation.y = k * .3; rays.forEach((r, i) => { r.visible = p > .35 + i * .06; }); S.paint(); } };
+  })
+});
+
+export const button = S => ({
+  shell: () => S.show(g => {
+    S.box(2.9, .35, 1.7, 0xb5764a, g, { at: [0, .17, 0] }); const sh = new T.Group(); sh.position.set(0, .62, .15); g.add(sh);
+    S.cyl(.95, .8, .26, 0xf4ead8, sh); [.72, .5].forEach(r => S.mesh(new T.TorusGeometry(r, .03, 8, 40), 0x3ba99c, sh, { at: [0, .14, 0], rot: [Math.PI / 2, 0, 0], ink: 0 })); const X = [-.24, .24], holes = X.map(x => { const m = S.cyl(.11, .11, .02, 0x1b1b1b, sh, { at: [x, .15, 0], ink: 0 }); m.scale.set(.01, 1, .01); return m; });
+    const dr = new T.Group(); dr.position.set(-.24, 2, .15); g.add(dr); S.rod([0, -.55, 0], [0, .5, 0], .05, 0x8a5a2b, dr); S.mesh(new T.ConeGeometry(.08, .22, 10), 0x5b6b78, dr, { at: [0, -.62, 0], rot: [Math.PI, 0, 0] }); S.rod([-.45, .3, 0], [.45, .3, 0], .05, 0xc98a45, dr);
+    return { async drill(i) { const k = i / 3 | 0, y = 1.52; if (i === 3) await S.fly(dr, [X[1], 2, .15], 320, .1); await S.tween(140, t => { dr.position.y = 2 - (2 - y) * t; }); await S.tween(420, t => { dr.rotation.y = t * 16; const s = (i % 3 + t) / 3; holes[k].scale.set(s, 1, s); }); await S.tween(140, t => { dr.position.y = y + (2 - y) * t; }); if (i === 5) { dr.visible = false; await S.tween(700, t => { sh.position.y = .62 + ease(t) * .95; sh.rotation.x = ease(t) * 1.15; }); } } };
+  }),
+  cord: () => S.show(g => {
+    [-1, 1].forEach(s => S.box(1.35, .16, 1.7, 0x3ba99c, g, { at: [s * .95, .3, 0] })); S.box(3.4, .22, 2, 0x8a5a2b, g, { at: [0, .11, 0] }); const c = 0xc0392b, L9 = new T.Group(), R9 = new T.Group(); g.add(L9, R9); L9.position.set(-.35, .5, 0); R9.position.set(.35, .5, 0);
+    S.rod([-.95, 0, 0], [0, 0, 0], .08, c, L9); S.rod([0, 0, 0], [.95, 0, 0], .08, c, R9); const knot = new T.Group(); L9.add(knot); S.ball(.24, c, knot); [0, 1, 2].forEach(i => S.mesh(new T.TorusGeometry(.22, .055, 8, 24), 0xe2604f, knot, { rot: [i * 1.05, i * .8, 0] })); const loop = S.mesh(new T.TorusGeometry(.3, .075, 10, 30), c, R9, { at: [-.28, 0, 0], rot: [Math.PI / 2, 0, 0] }); knot.scale.setScalar(.001); loop.scale.setScalar(.001); L9.position.x = -.75; R9.position.x = .75;
+    const pop = o => S.tween(480, t => o.scale.setScalar(Math.max(.001, ease(t) * (1 + Math.sin(t * Math.PI) * .25))));
+    return { async go(i) { if (i < 2) return pop(i ? loop : knot); await S.tween(520, t => { L9.position.y = .5 + Math.sin(t * Math.PI) * .5; L9.position.x = -.75 + ease(t) * .95; R9.position.x = .75 - ease(t) * .27; }); await S.tween(300, t => { knot.scale.setScalar(1 + Math.sin(t * Math.PI) * .3); }); } };
+  }),
+  cloth: () => S.show(g => {
+    S.box(3.3, .2, 2.1, 0x8a5a2b, g, { at: [0, .1, 0] }); S.box(2.9, .1, 1.8, 0x3ba99c, g, { at: [0, .26, 0] }); const x0 = -1.05, len = 1.55, slit = S.box(1, .02, .12, 0x1b1b1b, g, { at: [0, .32, .1], ink: 0 });
+    [.72, .98].forEach(k => S.box(.05, .03, .8, 0xc6f03c, g, { at: [x0 + len * k, .33, .1], ink: .008 })); const sc = new T.Group(); g.add(sc); [-1, 1].forEach(s => { S.rod([0, 0, 0], [.6, 0, s * .12], .035, 0x8996a1, sc); S.mesh(new T.TorusGeometry(.15, .045, 8, 20), 0xd9364a, sc, { at: [.74, 0, s * .17], rot: [Math.PI / 2, 0, 0] }); });
+    const b = new T.Group(); b.position.set(1.15, .42, -.62); g.add(b); S.cyl(.42, .42, .12, 0xf5c518, b); [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([x, z]) => S.cyl(.055, .055, .02, 0x1b1b1b, b, { at: [x * .12, .07, z * .12], ink: 0 })); let now = 0;
+    const cut = v => { now = v; const l = Math.max(.001, Math.min(1.05, v) * len); slit.scale.x = l; slit.position.x = x0 + l / 2; sc.position.set(x0 + l, .42, .1); S.paint(); }; cut(0);
+    return { cut, async push() { sc.visible = false; const l = now * len, n = 9; for (let i = 0; i < n; i++) [-1, 1].forEach(s => S.box(.05, .03, .16, 0xffffff, g, { at: [x0 + l * (i + .5) / n, .33, .1 + s * .15], ink: 0 })); S.paint(); await S.fly(b, [x0 + l / 2, .75, .1], 480, .6); await S.tween(220, t => { b.rotation.x = t * 1.35; b.position.y = .75 - t * .25; }); await S.tween(260, t => { b.rotation.x = 1.35 * (1 - t); b.position.y = .5 - t * .1; }); } };
+  }),
+  dock: () => S.show(g => {
+    S.box(3.3, .08, 1.0, 0x5fa9d0, g, { at: [0, .04, -.95] }); S.box(3.3, .26, 1.45, 0xd9b77a, g, { at: [0, .13, .45] }); const sh = new T.Group(); sh.position.set(-.2, .3, -.95); g.add(sh); S.box(1.7, .34, .6, 0x8a5a2b, sh); S.box(.4, .3, .6, 0x8a5a2b, sh, { at: [-.75, .3, 0] }); S.rod([0, .1, 0], [0, 1.9, 0], .05, 0x5b3a1a, sh); S.box(1.05, .85, .05, 0xfffdf8, sh, { at: [0, 1.25, .08] }); S.box(.12, .55, .06, 0xd9364a, sh, { at: [0, 1.25, .1], ink: 0 }); S.box(.5, .12, .06, 0xd9364a, sh, { at: [0, 1.3, .1], ink: 0 });
+    S.person(0x3ba99c, g, { at: [1.38, .26, -.05], s: 1.3 }); const at = [[-1.0, .5, .1], [.2, .5, .1], [-.62, .5, .85], [.6, .5, .85]]; let n = 0;
+    return { async add(k, ok) { const s = S.sign(k, g, { w: 1.12, at: [-.2, 1.3, -.7] }); if (ok) { await S.fly(s, at[n++], 620, .7); return; } await S.tween(420, t => { s.rotation.z = Math.sin(t * 16) * .2; }); await S.fly(s, [2.3, .1, -.9], 480, .6); g.remove(s); S.paint(); } };
+  }),
+  coat: () => S.show(g => {
+    S.cyl(.5, .6, .1, 0x8a5a2b, g, { at: [0, .05, 0] }); S.cyl(.06, .06, .5, 0x8a5a2b, g, { at: [0, .3, 0] }); const c = new T.Group(); c.position.y = .35; g.add(c);
+    const body = S.mesh(new T.CylinderGeometry(.5, .8, 1.75, 32), 0x3ba99c, c, { at: [0, .9, 0] }); body.scale.z = .7; const sh = S.ball(.52, 0x3ba99c, c, { at: [0, 1.76, 0] }); sh.scale.set(1.12, .42, .72); S.cyl(.2, .24, .22, 0x2b877c, c, { at: [0, 2.02, 0] }); [-1, 1].forEach(s => { S.rod([s * .5, 1.7, 0], [s * .92, .8, .1], .15, 0x3ba99c, c, { ink: .02 }); S.cyl(.17, .17, .1, 0xf5c518, c, { at: [s * .92, .78, .1], rot: [0, 0, s * .43] }); });
+    const z = y => (.8 - (y - .025) / 1.75 * .3) * .7; S.rod([0, .1, z(.1)], [0, 1.72, z(1.72)], .014, 0x1b5a52, c, { ink: 0 });
+    return { async add(i) { const y = 1.62 - i * .24, b = S.cyl(.085, .085, .06, 0xf5c518, c, { at: [0, y, 2], rot: [Math.PI / 2 - .12, 0, 0] }); await S.tween(320, t => { b.position.z = 2 + (z(y) + .03 - 2) * ease(t); }); if (i === 5) await S.tween(900, t => { c.rotation.y = Math.sin(t * Math.PI * 2) * .5; c.position.y = .35 + Math.abs(Math.sin(t * Math.PI * 2)) * .12; }); } };
+  }, 1.1)
+});

@@ -1,0 +1,720 @@
+{
+ "id": "diamonds",
+ "title": "History of Diamonds",
+ "subtitle": "India had them first",
+ "length": "5:57",
+ "intro": "For about two thousand years, if you owned a diamond, it almost certainly came from India. Today India barely digs any up, yet roughly nine in ten of the world's diamonds are cut and polished there. Eleven stops, from a royal treasury checklist to a stone grown in a chamber in Surat.",
+ "turn": "The story turns in 1729, when Portugal announces diamonds in Brazil. India's old mines were already running low, and a monopoly of about two thousand years was over. The second half is how India lost the diamonds and kept the business.",
+ "game": "cut",
+ "stops": [
+  {
+   "id": "s300bc",
+   "year": "c. 300 BC",
+   "title": "The treasury checklist",
+   "board": "TREASURY",
+   "icon": "ledger",
+   "t": "0:21",
+   "place": "India",
+   "story": "The Arthashastra, an Indian handbook on running a kingdom credited to Kautilya, tells the royal treasury how to judge a diamond: big, heavy, brilliant, hard enough to take a blow and to scratch a metal pot. Scholars still argue about when each part was written, so take the date as approximate.",
+   "sources": [
+    "arth",
+    "remadevi",
+    "warth",
+    "whearth",
+    "gia"
+   ],
+   "geo": [
+    {
+     "name": "India",
+     "lat": 22.5,
+     "lon": 79.0,
+     "country": "India"
+    }
+   ],
+   "clue": "A royal treasury writes a checklist for judging diamonds.",
+   "kid": "An old Indian handbook told the king's treasury how to pick a good diamond. Big, heavy, bright, and hard enough to scratch a metal pot!"
+  },
+  {
+   "id": "s77",
+   "year": "77",
+   "title": "Rome and the goat",
+   "board": "ROME",
+   "icon": "goat",
+   "t": "0:44",
+   "place": "Rome",
+   "story": "The Roman writer Pliny describes Indian diamonds with six smooth faces that would wreck your hammer first. The only way to break one, he says, is with fresh, warm goat's blood. That is not true. But the Greek and Latin name adamas, unconquerable, is where the word diamond comes from.",
+   "sources": [
+    "pliny",
+    "iantiq",
+    "mw",
+    "wikt"
+   ],
+   "geo": [
+    {
+     "name": "Rome",
+     "lat": 41.9,
+     "lon": 12.5,
+     "country": "Italy"
+    }
+   ],
+   "clue": "A Roman writer says only goat's blood can break a diamond.",
+   "kid": "Pliny, a writer in Rome, said only goat's blood could break a diamond. It isn't true! But the old name adamas, unconquerable, became our word diamond."
+  },
+  {
+   "id": "s868",
+   "year": "868",
+   "title": "The Diamond Sutra",
+   "board": "SUTRA",
+   "icon": "sutra",
+   "t": "1:10",
+   "place": "Dunhuang, China",
+   "story": "In Sanskrit one word for diamond is vajra, which also means thunderbolt, the weapon of the god Indra. A Buddhist teaching from India carried that name: the diamond that cuts through illusion. A Chinese copy printed in 868 is the oldest dated printed book we have.",
+   "sources": [
+    "cbs",
+    "encyc",
+    "idp",
+    "wsutra"
+   ],
+   "geo": [
+    {
+     "name": "Dunhuang",
+     "lat": 40.14,
+     "lon": 94.66,
+     "country": "China"
+    }
+   ],
+   "clue": "A book named after a diamond is printed on a long scroll.",
+   "kid": "A Buddhist teaching from India was named after the diamond. A copy printed in China in 868 is the oldest printed book we know with a date on it."
+  },
+  {
+   "id": "s1665",
+   "year": "1665",
+   "title": "Golconda",
+   "board": "GOLCONDA",
+   "icon": "golconda",
+   "t": "1:37",
+   "place": "Golconda mines, on the Krishna river",
+   "story": "The French gem merchant Jean-Baptiste Tavernier visits the Golconda diamond mines. He reckons 60,000 people work at the diggings, and it is brutal work for very little pay. In town, merchants' sons of ten to sixteen trade stones beside a tree, and the adults bargain silently, holding hands under a cloth. He takes home a large blue stone and sells it to the King of France. What is left of it is now the Hope Diamond.",
+   "sources": [
+    "wmining",
+    "kollur",
+    "ogden",
+    "tav",
+    "harper",
+    "hope",
+    "whope"
+   ],
+   "geo": [
+    {
+     "name": "Golconda",
+     "lat": 17.38,
+     "lon": 78.4,
+     "country": "India"
+    },
+    {
+     "name": "Kollur",
+     "lat": 16.7,
+     "lon": 80.02,
+     "country": "India"
+    },
+    {
+     "name": "France",
+     "lat": 48.86,
+     "lon": 2.35,
+     "country": "France"
+    }
+   ],
+   "clue": "Traders bargain in secret, holding hands under a cloth.",
+   "kid": "Traders near the Golconda mines made deals without a word. They held hands under a cloth, so nobody could see the price!"
+  },
+  {
+   "id": "s1729",
+   "year": "1729",
+   "title": "Brazil breaks the monopoly",
+   "board": "BRAZIL",
+   "icon": "brazil",
+   "t": "2:12",
+   "place": "Brazil",
+   "story": "Portugal announces diamonds in Brazil, dug out largely by enslaved Africans. Europe is flooded with stones, prices drop, and India's old mines are running low. Some dealers insist there is no such thing as a Brazilian diamond. There was. India had just lost its monopoly after about two thousand years.",
+   "sources": [
+    "giabrazil",
+    "giaread",
+    "bycroft",
+    "tandf"
+   ],
+   "geo": [
+    {
+     "name": "Brazil",
+     "lat": -18.24,
+     "lon": -43.6,
+     "country": "Brazil"
+    },
+    {
+     "name": "Portugal",
+     "lat": 38.72,
+     "lon": -9.14,
+     "country": "Portugal"
+    }
+   ],
+   "clue": "Diamonds turn up on the other side of the ocean, and prices fall.",
+   "kid": "Diamonds were found in Brazil. Enslaved African people were forced to dig for them. India was no longer the main place diamonds came from."
+  },
+  {
+   "id": "s1849",
+   "year": "1849",
+   "title": "The Koh-i-Noor",
+   "board": "KOHINOOR",
+   "icon": "kohinoor",
+   "t": "2:34",
+   "place": "Punjab → London",
+   "story": "The East India Company takes over Punjab, and its ten-year-old king, Duleep Singh, has to sign away his kingdom and a diamond called the Koh-i-Noor, mountain of light. It goes to Queen Victoria. London decides it isn't shiny enough and recuts it in 1852, and it loses over forty percent of its weight. It is still in the British Crown Jewels.",
+   "sources": [
+    "rct",
+    "conv",
+    "gia4",
+    "tbs"
+   ],
+   "geo": [
+    {
+     "name": "Punjab",
+     "lat": 31.15,
+     "lon": 75.34,
+     "country": "India"
+    },
+    {
+     "name": "London",
+     "lat": 51.507,
+     "lon": -0.128,
+     "country": "United Kingdom"
+    }
+   ],
+   "clue": "A ten-year-old king has to give up a famous diamond.",
+   "kid": "Duleep Singh was a king, and only ten years old. He was made to sign away his kingdom and the Koh-i-Noor diamond. It is still in London today."
+  },
+  {
+   "id": "s1866",
+   "year": "1866",
+   "title": "A pebble in South Africa",
+   "board": "KIMBERLEY",
+   "icon": "pebble",
+   "t": "3:01",
+   "place": "South Africa",
+   "story": "Fifteen-year-old Erasmus Jacobs picks up a pretty pebble, and his family uses it in a children's game. It is a 21-carat diamond, and a rush follows. In 1888 Cecil Rhodes pulls the mines together into one company, De Beers. African miners are locked into guarded compounds and searched before they can leave.",
+   "sources": [
+    "gia4sa",
+    "solomon",
+    "solkim",
+    "kimb",
+    "turrell",
+    "www"
+   ],
+   "geo": [
+    {
+     "name": "Kimberley",
+     "lat": -28.74,
+     "lon": 24.76,
+     "country": "South Africa"
+    }
+   ],
+   "clue": "Children play with a pretty pebble. It is a huge diamond!",
+   "kid": "A farm boy called Erasmus found a shiny pebble, and his family used it in a children's game. It was a 21-carat diamond!"
+  },
+  {
+   "id": "s1947",
+   "year": "1947",
+   "title": "Four words",
+   "board": "FOREVER",
+   "icon": "forever",
+   "t": "3:26",
+   "place": "Philadelphia",
+   "story": "The year India becomes free, a copywriter in Philadelphia named Frances Gerety writes four words for De Beers: A diamond is forever. Soon, in America, a marriage proposal without a diamond looks like a mistake.",
+   "sources": [
+    "soth",
+    "drum"
+   ],
+   "geo": [
+    {
+     "name": "Philadelphia",
+     "lat": 39.95,
+     "lon": -75.17,
+     "country": "United States"
+    }
+   ],
+   "clue": "A writer comes up with four famous words for an advert.",
+   "kid": "Frances Gerety wrote four words for an advert: A diamond is forever. After that, many people in America wanted a diamond ring to get married."
+  },
+  {
+   "id": "s1954",
+   "year": "1954",
+   "title": "Ten dollars",
+   "board": "LAB",
+   "icon": "press",
+   "t": "3:44",
+   "place": "United States",
+   "story": "At General Electric, the chemist Tracy Hall squeezes carbon very hard at very high heat and makes a real diamond. The company will earn a fortune from the process. It rewards him with a ten-dollar savings bond, and he leaves the next year.",
+   "sources": [
+    "asme",
+    "whall",
+    "deseret",
+    "pressd"
+   ],
+   "geo": [
+    {
+     "name": "Schenectady",
+     "lat": 42.81,
+     "lon": -73.94,
+     "country": "United States"
+    }
+   ],
+   "clue": "A scientist squeezes carbon and makes a diamond in a machine.",
+   "kid": "Scientist Tracy Hall squeezed carbon very, very hard and made it very, very hot. It turned into a real diamond! His prize was only ten dollars."
+  },
+  {
+   "id": "s1966",
+   "year": "1966",
+   "title": "Surat",
+   "board": "SURAT",
+   "icon": "surat",
+   "t": "4:07",
+   "place": "Surat, Gujarat",
+   "story": "Jain merchant families from Palanpur have traded diamonds for decades, and India lets traders bring in rough stones if they send polished ones back out. Workshops fill up in Surat, many with cutters from the farms of Saurashtra, who take the tiny stones nobody else wants. In 1966 India polishes about six percent of the world's diamonds by weight. By 1978 it is more than half.",
+   "sources": [
+    "giaindia",
+    "bizdom",
+    "bi",
+    "nd"
+   ],
+   "geo": [
+    {
+     "name": "Surat",
+     "lat": 21.17,
+     "lon": 72.83,
+     "country": "India"
+    },
+    {
+     "name": "Palanpur",
+     "lat": 24.17,
+     "lon": 72.43,
+     "country": "India"
+    },
+    {
+     "name": "Saurashtra",
+     "lat": 22.3,
+     "lon": 70.8,
+     "country": "India"
+    }
+   ],
+   "clue": "Workshops in one Indian city polish tiny stones nobody else wants.",
+   "kid": "Workers in Surat learned to polish tiny diamonds that nobody else wanted. In a few years, India was polishing more than half the world's diamonds."
+  },
+  {
+   "id": "s2023",
+   "year": "2023",
+   "title": "Grown in Surat",
+   "board": "LABGROWN",
+   "icon": "grown",
+   "t": "4:38",
+   "place": "Surat → Washington",
+   "story": "India's prime minister gives America's first lady a 7.5-carat diamond that was not mined but grown in Surat. By 2026 India is shipping out more carats of lab-grown diamonds than natural ones, though natural stones still earn far more. It has been a hard few years for the city's cutters, but the wheels are still turning.",
+   "sources": [
+    "jck",
+    "igi",
+    "idex",
+    "reader"
+   ],
+   "geo": [
+    {
+     "name": "Surat",
+     "lat": 21.17,
+     "lon": 72.83,
+     "country": "India"
+    },
+    {
+     "name": "Washington, DC",
+     "lat": 38.9,
+     "lon": -77.04,
+     "country": "United States"
+    }
+   ],
+   "clue": "A diamond that was never in the ground is given as a present.",
+   "kid": "This diamond never came from a mine. It was grown in Surat, layer by layer, and given as a present to America's first lady."
+  }
+ ],
+ "myths": [
+  {
+   "q": "Only goat's blood can break a diamond.",
+   "a": "Pliny wrote that in Rome around 77 AD, and it isn't true. Diamonds can be split and cut with the right tools.",
+   "stop": "s77"
+  },
+  {
+   "q": "Diamonds have always come from Africa.",
+   "a": "For about two thousand years India was the main source. South Africa's rush only began after a pebble was found in 1866.",
+   "stop": "s1866"
+  },
+  {
+   "q": "Giving a diamond ring is an ancient rule.",
+   "a": "The line A diamond is forever is from an advertising campaign. Frances Gerety wrote it for De Beers in 1947.",
+   "stop": "s1947"
+  },
+  {
+   "q": "A diamond made in a lab is a fake.",
+   "a": "Tracy Hall made real diamond from carbon in 1954. Surat now grows them too.",
+   "stop": "s1954"
+  }
+ ],
+ "sources": {
+  "gia": {
+   "name": "GIA",
+   "title": "Diamonds in ancient India: a reading list",
+   "url": "https://www.gia.edu/diamonds-ancient-india-reading-list",
+   "note": "India as the main source of diamonds until the 1700s.",
+   "kind": "Research"
+  },
+  "arth": {
+   "name": "Kautilya, Arthashastra",
+   "title": "Shamasastry translation",
+   "url": "https://www.wisdomlib.org/hinduism/book/kautilya-arthashastra/d/doc366057.html",
+   "note": "The qualities the treasury looked for in a diamond.",
+   "kind": "Primary source"
+  },
+  "remadevi": {
+   "name": "Remadevi",
+   "title": "Cosmetics, costumes and ornaments in ancient India",
+   "url": "https://www.wisdomlib.org/history/essay/cosmetics-costumes-and-ornaments-in-ancient-india/d/doc1146521.html",
+   "note": "A second reading of the Arthashastra's diamond list.",
+   "kind": "Research"
+  },
+  "warth": {
+   "name": "Wikipedia",
+   "title": "Arthashastra",
+   "url": "https://en.wikipedia.org/wiki/Arthashastra",
+   "note": "Why the date of the text is debated.",
+   "kind": "Encyclopedia"
+  },
+  "whearth": {
+   "name": "World History Encyclopedia",
+   "title": "Arthashastra",
+   "url": "https://www.worldhistory.org/Arthashastra/",
+   "note": "The text, Kautilya, and its uncertain date.",
+   "kind": "Encyclopedia"
+  },
+  "pliny": {
+   "name": "Pliny the Elder",
+   "title": "Natural History, Book 37",
+   "url": "https://attalus.org/pliny/hn37a.html",
+   "note": "Six faces, the hammer and the goat's blood.",
+   "kind": "Primary source"
+  },
+  "iantiq": {
+   "name": "Indian Antiquary",
+   "title": "Volume 13",
+   "url": "https://jainqq.org/pagetext/Indian_Antiquary_Vol_13/032505/267",
+   "note": "A second account of Pliny on Indian diamonds.",
+   "kind": "Journal"
+  },
+  "mw": {
+   "name": "Merriam-Webster",
+   "title": "diamond",
+   "url": "https://www.merriam-webster.com/dictionary/diamond",
+   "note": "The word from adamas.",
+   "kind": "Dictionary"
+  },
+  "wikt": {
+   "name": "Wiktionary",
+   "title": "adamas",
+   "url": "https://en.wiktionary.org/wiki/adamas",
+   "note": "Adamas, unconquerable.",
+   "kind": "Dictionary"
+  },
+  "cbs": {
+   "name": "CBS News",
+   "title": "Diamonds: a history",
+   "url": "https://www.cbsnews.com/news/diamonds-a-history",
+   "note": "Vajra as both thunderbolt and diamond.",
+   "kind": "News"
+  },
+  "encyc": {
+   "name": "Encyclopedia.com",
+   "title": "Diamond",
+   "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/diamond",
+   "note": "A second source for vajra.",
+   "kind": "Encyclopedia"
+  },
+  "idp": {
+   "name": "British Library, International Dunhuang Programme",
+   "title": "Buddhist texts: the Diamond Sutra",
+   "url": "https://idp.bl.uk/exhibition/buddhism-on-the-silk-roads/articles/buddhism-on-the-ground/buddhist-texts-the-diamond-sutra",
+   "note": "The printed scroll of 868.",
+   "kind": "Library"
+  },
+  "wsutra": {
+   "name": "Wikipedia",
+   "title": "Diamond Sutra",
+   "url": "https://en.wikipedia.org/wiki/Diamond_Sutra",
+   "note": "The oldest dated printed book, and what the title means.",
+   "kind": "Encyclopedia"
+  },
+  "wmining": {
+   "name": "Wikipedia",
+   "title": "Diamond mining in India",
+   "url": "https://en.wikipedia.org/wiki/Diamond_mining_in_India",
+   "note": "Tavernier's 60,000 workers, and how little India mines today.",
+   "kind": "Encyclopedia"
+  },
+  "kollur": {
+   "name": "Wikipedia",
+   "title": "Kollur Mine",
+   "url": "https://en.wikipedia.org/wiki/Kollur_Mine",
+   "note": "The mine, the labour and the pay.",
+   "kind": "Encyclopedia"
+  },
+  "ogden": {
+   "name": "Yale Books",
+   "title": "Jack Ogden on diamonds",
+   "url": "https://yalebooks.yale.edu/?p=7641",
+   "note": "Working conditions at the mines.",
+   "kind": "Book"
+  },
+  "tav": {
+   "name": "Jean-Baptiste Tavernier",
+   "title": "The Six Voyages",
+   "url": "https://quod.lib.umich.edu/e/eebo/A63439.0001.001/1:18.2?rgn=div2&view=fulltext",
+   "note": "The young traders and the bargaining under a cloth, in his own account. The cloth rests on this source alone.",
+   "kind": "Primary source"
+  },
+  "harper": {
+   "name": "Harper's Young People",
+   "title": "1882 volume",
+   "url": "https://www.gutenberg.org/files/57887/57887-h/57887-h.htm",
+   "note": "A later retelling of the boys who traded diamonds.",
+   "kind": "Magazine"
+  },
+  "hope": {
+   "name": "Smithsonian",
+   "title": "History of the Hope Diamond",
+   "url": "https://www.naturalhistory.si.edu/explore/collections/hope-diamond-history",
+   "note": "From Tavernier's blue stone to the Hope Diamond.",
+   "kind": "Museum"
+  },
+  "whope": {
+   "name": "Wikipedia",
+   "title": "Hope Diamond",
+   "url": "https://en.wikipedia.org/wiki/Hope_Diamond",
+   "note": "The sale to Louis XIV.",
+   "kind": "Encyclopedia"
+  },
+  "giabrazil": {
+   "name": "GIA Gems & Gemology",
+   "title": "Brazilian diamonds, Spring 2017",
+   "url": "https://gia.edu/gems-gemology/spring-2017-brazilian-diamonds",
+   "note": "The 1729 announcement and the enslaved Africans who did much of the digging.",
+   "kind": "Journal"
+  },
+  "giaread": {
+   "name": "GIA",
+   "title": "Historical reading: diamond and carbonado, part 1",
+   "url": "https://www.gia.edu/gia-news-research/historical-reading-diamond-and-carbonado-part-1",
+   "note": "A second source for 1729.",
+   "kind": "Research"
+  },
+  "bycroft": {
+   "name": "Bycroft and Dupré",
+   "title": "Gems in the Early Modern World: introduction",
+   "url": "https://dspace.library.uu.nl/bitstream/handle/1874/392336/Bycroft_Dupr_2019_Chapter_IntroductionGemsInTheEarlyMode.pdf?sequence=1",
+   "note": "Dealers who said Brazilian diamonds did not exist. One source.",
+   "kind": "Book"
+  },
+  "tandf": {
+   "name": "Taylor & Francis",
+   "title": "Chapter on India's diamond fields",
+   "url": "https://www.taylorfrancis.com/books/9780203752807/chapters/10.1201/9780203752807-10",
+   "note": "India's old fields in decline.",
+   "kind": "Book"
+  },
+  "rct": {
+   "name": "Royal Collection Trust",
+   "title": "The Koh-i-Noor armlet",
+   "url": "https://rct.uk/collection/31734/the-koh-i-nucircr-armlet",
+   "note": "The surrender of the stone in 1849.",
+   "kind": "Museum"
+  },
+  "conv": {
+   "name": "The Conversation",
+   "title": "How the Koh-i-Noor became an imperial possession",
+   "url": "https://theconversation.com/no-ordinary-diamond-how-the-koh-i-noor-became-an-imperial-possession-200473",
+   "note": "Duleep Singh and the treaty.",
+   "kind": "Article"
+  },
+  "gia4": {
+   "name": "GIA 4Cs",
+   "title": "The Koh-i-Noor",
+   "url": "https://4cs.gia.edu/?p=3547",
+   "note": "The 1852 recut and the weight it lost.",
+   "kind": "Industry"
+  },
+  "tbs": {
+   "name": "TBS News",
+   "title": "The Koh-i-Noor",
+   "url": "https://www.tbsnews.net/node/1425831",
+   "note": "A second account of the recut.",
+   "kind": "News"
+  },
+  "gia4sa": {
+   "name": "GIA 4Cs",
+   "title": "South African diamonds",
+   "url": "https://4cs.gia.edu/en-us/blog/south-african-diamonds/",
+   "note": "Erasmus Jacobs and the 21-carat pebble.",
+   "kind": "Industry"
+  },
+  "solomon": {
+   "name": "The Solomon",
+   "title": "The heyday of diamond mining",
+   "url": "https://www.thesolomon.co.za/heyday-of-diamond-mining",
+   "note": "The find and the rush.",
+   "kind": "Article"
+  },
+  "solkim": {
+   "name": "The Solomon",
+   "title": "Kimberley history, 1867 to 1914",
+   "url": "https://www.thesolomon.co.za/kimberley-history-1867-1914",
+   "note": "Rhodes and De Beers in 1888.",
+   "kind": "Article"
+  },
+  "kimb": {
+   "name": "Kimberley.org.za",
+   "title": "Kimberley history",
+   "url": "https://www.kimberley.org.za/?p=77",
+   "note": "A second source for De Beers Consolidated.",
+   "kind": "Article"
+  },
+  "turrell": {
+   "name": "Rob Turrell, Wits University",
+   "title": "Kimberley's compounds",
+   "url": "https://wiredspace.wits.ac.za/bitstream/10539/9947/1/ISS-430.pdf",
+   "note": "The closed compounds and the searches.",
+   "kind": "Research"
+  },
+  "www": {
+   "name": "Whites Writing Whiteness",
+   "title": "De Beers compound, 1886",
+   "url": "https://www.whiteswritingwhiteness.ed.ac.uk/traces/de-beers-compound-1886/",
+   "note": "A document from the compounds.",
+   "kind": "Archive"
+  },
+  "soth": {
+   "name": "Sotheby's",
+   "title": "How De Beers changed the diamond market with one tagline",
+   "url": "https://www.sothebys.com/en/articles/how-de-beers-changed-the-diamond-market-with-one-simple-tagline",
+   "note": "Frances Gerety and 1947.",
+   "kind": "Article"
+  },
+  "drum": {
+   "name": "The Drum",
+   "title": "De Beers and the modern engagement ring",
+   "url": "https://www.thedrum.com/news/2016/03/31/1948-de-beers-diamond-forever-campaign-invents-the-modern-day-engagement-ring",
+   "note": "What the campaign did to proposals.",
+   "kind": "Magazine"
+  },
+  "asme": {
+   "name": "ASME",
+   "title": "Man-made diamonds landmark",
+   "url": "https://www.asme.org/topics-resources/content/asme-landmark-made-diamonds-using-heat-and-pressure",
+   "note": "The press, the heat and the pressure.",
+   "kind": "Industry"
+  },
+  "whall": {
+   "name": "Wikipedia",
+   "title": "Tracy Hall",
+   "url": "https://en.wikipedia.org/wiki/Tracy_Hall",
+   "note": "Hall's work at General Electric.",
+   "kind": "Encyclopedia"
+  },
+  "deseret": {
+   "name": "Deseret News",
+   "title": "The making of a diamond",
+   "url": "https://www.deseret.com/1999/11/24/19477049/the-making-of-a-diamond-br-utahn-invented-process-to-make-diamonds-by-replicating-natural-forces/",
+   "note": "The ten-dollar savings bond.",
+   "kind": "News"
+  },
+  "pressd": {
+   "name": "Press Democrat",
+   "title": "H. Tracy Hall made artificial diamonds",
+   "url": "https://www.pressdemocrat.com/article/news/h-tracy-hall-made-artificial-diamonds/",
+   "note": "A second account of the bond and his leaving.",
+   "kind": "News"
+  },
+  "giaindia": {
+   "name": "GIA",
+   "title": "The rise of the modern diamond cutting industry in India",
+   "url": "https://www.gia.edu/doc/The-Rise-to-Prominence-of-the-Modern-Diamond-Cutting-Industry-in-India.pdf",
+   "note": "Palanpuri traders, the import rule, and the 6% and 52% shares by weight. The shares rest on this study alone.",
+   "kind": "Research"
+  },
+  "bizdom": {
+   "name": "The Bizdom",
+   "title": "Surat's diamond polishers",
+   "url": "https://www.thebizdom.in/surats-diamond-polishers-from-palanpur-traders-to-the-lab-grown-shock/",
+   "note": "Palanpur traders and the lab-grown shock.",
+   "kind": "Article"
+  },
+  "bi": {
+   "name": "Business Insider India",
+   "title": "Diamond polishing in Gujarat",
+   "url": "https://www.businessinsider.in/diamond-polishing-of-gujarat-is-a-thrilling-makeinindiastory-heres-how-the-evolution-of-diamond-industry-happened/amp_articleshow/55942268.cms",
+   "note": "About nine in ten diamonds polished in India. Figures vary by year and measure.",
+   "kind": "News"
+  },
+  "nd": {
+   "name": "Natural Diamonds",
+   "title": "Surat, the heart of diamond cutting and polishing",
+   "url": "https://www.naturaldiamonds.com/in/inside-the-world-of-diamonds/surat-the-heart-of-natural-diamnond-cutting-polishing-industry/",
+   "note": "A second source for Surat's share.",
+   "kind": "Industry"
+  },
+  "jck": {
+   "name": "JCK",
+   "title": "Modi gives Biden a lab-grown diamond",
+   "url": "https://www.jckonline.com/editorial-article/modi-gives-biden-lab-grown/",
+   "note": "The 7.5-carat gift of 2023.",
+   "kind": "Industry"
+  },
+  "igi": {
+   "name": "IGI",
+   "title": "The certified gemstone gifted to Jill Biden",
+   "url": "https://www.igi.org/igi-certified-gemstone-gifted-to-jill-biden-by-narendra-modi/",
+   "note": "The certificate for the same stone.",
+   "kind": "Company"
+  },
+  "idex": {
+   "name": "IDEX",
+   "title": "Export memo",
+   "url": "https://www.idexonline.com/Memo?id=51579",
+   "note": "Lab-grown carats overtaking natural ones in 2026.",
+   "kind": "Industry"
+  },
+  "reader": {
+   "name": "The Reader",
+   "title": "Surat diamond trade looks for brighter days",
+   "url": "https://thereader.ai/news/market/surat-diamond-trade-looks-for-brighter-days-6b2e8d37edb5af7e7437bbe8",
+   "note": "The hard years for Surat's cutters.",
+   "kind": "News"
+  }
+ },
+ "truths": [
+  {
+   "q": "The oldest printed book with a date is named after a diamond.",
+   "a": "It is a Chinese copy of the Diamond Sutra, printed in 868.",
+   "stop": "s868"
+  },
+  {
+   "q": "Diamond traders in Golconda bargained by holding hands under a cloth.",
+   "a": "Tavernier saw it on his visit. Nobody watching could tell the price.",
+   "stop": "s1665"
+  },
+  {
+   "q": "The man who made a diamond in a machine was rewarded with ten dollars.",
+   "a": "Tracy Hall got a ten-dollar savings bond from his company.",
+   "stop": "s1954"
+  }
+ ]
+}

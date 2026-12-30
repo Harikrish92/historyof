@@ -1,0 +1,424 @@
+{
+ "id": "buttons",
+ "title": "History of Buttons",
+ "subtitle": "It started as jewellery",
+ "length": "5:40",
+ "intro": "About five thousand years ago the Indus Valley made one of the first buttons, and nobody used it to close anything. It was jewellery. It took a knot in China, a small hole in Germany and a lot of rich people in Paris to work out what a button was for, while India went on happily tying strings. Ten stops, from a shell in Mohenjo-daro to the Nehru jacket.",
+ "turn": "The story turns in the 1200s. For its first few thousand years the button is mostly decoration. Then someone in Germany cuts a slit, stitches the edge and pushes a button through, and it becomes a fastener. India, which preferred ties, slowly makes the button its own.",
+ "game": "button",
+ "stops": [
+  {
+   "id": "s2500bc",
+   "year": "c. 2500 BC",
+   "title": "A button that closed nothing",
+   "board": "MOHENJO",
+   "icon": "shell",
+   "t": "0:28",
+   "place": "Mohenjo-daro, Indus Valley",
+   "story": "Archaeologists at Mohenjo-daro found a curved piece of shell with holes in it, often called the oldest button in the world. It was an ornament. The same people carved small stone button seals to press a design, like a signature. Clothes were wrapped and tied, and that worked fine.",
+   "sources": [
+    "wbutton",
+    "slate",
+    "harappa"
+   ],
+   "geo": [
+    {
+     "name": "Mohenjo-daro",
+     "lat": 27.33,
+     "lon": 68.14,
+     "country": "Pakistan"
+    }
+   ],
+   "clue": "A curved shell with holes is worn as jewellery.",
+   "kid": "People in the Indus Valley made a button from a shell. They didn't use it to close clothes. They wore it because it was pretty!"
+  },
+  {
+   "id": "s1000bc",
+   "year": "c. 1000 BC",
+   "title": "Knot and loop",
+   "board": "CHINA",
+   "icon": "knot",
+   "t": "1:00",
+   "place": "China",
+   "story": "Under the Zhou dynasty the button gets a job. People tie a knot of cord and slip it through a loop, and for the first time in this story a button is holding something shut. You can still see the same closure on a qipao.",
+   "sources": [
+    "aramco"
+   ],
+   "geo": [
+    {
+     "name": "China",
+     "lat": 34.34,
+     "lon": 108.94,
+     "country": "China"
+    }
+   ],
+   "clue": "A knot of cord slips through a loop to close a robe.",
+   "kid": "In China, people tied a knot and pushed it through a loop. Now a button could hold clothes shut!"
+  },
+  {
+   "id": "s1200s",
+   "year": "1200s",
+   "title": "The buttonhole",
+   "board": "GERMANY",
+   "icon": "hole",
+   "t": "1:21",
+   "place": "Germany",
+   "story": "Someone cuts a slit in the cloth, stitches around the edge so it won't fray, and pushes the button through. It sounds tiny and it changed everything. Clothes could hug the body, and open and close in seconds. The button stopped being jewellery and became engineering.",
+   "sources": [
+    "whole",
+    "wbutton",
+    "slate"
+   ],
+   "geo": [
+    {
+     "name": "Germany",
+     "lat": 51.0,
+     "lon": 10.0,
+     "country": "Germany"
+    }
+   ],
+   "clue": "Someone cuts a small slit in cloth and stitches around it.",
+   "kid": "Somebody in Germany cut a little slit and stitched around it. The buttonhole! Now clothes could fit snugly and open fast."
+  },
+  {
+   "id": "s1292",
+   "year": "1292",
+   "title": "Button mania",
+   "board": "PARIS",
+   "icon": "permit",
+   "t": "1:45",
+   "place": "Paris",
+   "story": "Button makers in Paris now need official permits, and Europe goes button crazy. Sleeves get buttons from wrist to elbow, and rich people wear rows and rows of them. Some places even pass laws on who may wear buttons at all.",
+   "sources": [
+    "aramco",
+    "wbutton",
+    "slate"
+   ],
+   "geo": [
+    {
+     "name": "Paris",
+     "lat": 48.86,
+     "lon": 2.35,
+     "country": "France"
+    }
+   ],
+   "clue": "Rich people cover their sleeves in buttons, from wrist to elbow.",
+   "kid": "Rich people in Europe went button crazy! They wore rows and rows of them, and some places made rules about who was allowed buttons."
+  },
+  {
+   "id": "s1517",
+   "year": "1517",
+   "title": "Botão becomes botam",
+   "board": "BENGAL",
+   "icon": "botam",
+   "t": "2:07",
+   "place": "Chittagong, Bengal",
+   "story": "Portuguese ships reach Chittagong and are soon trading along the Bengal coast. They leave words behind. Their botão, button, became botam in Bengali. Bengal also picked up chabi for key, janala for window and balti for bucket.",
+   "sources": [
+    "wcreole",
+    "wiktb",
+    "wvocab"
+   ],
+   "geo": [
+    {
+     "name": "Chittagong",
+     "lat": 22.36,
+     "lon": 91.78,
+     "country": "Bangladesh"
+    },
+    {
+     "name": "Portugal",
+     "lat": 38.72,
+     "lon": -9.14,
+     "country": "Portugal"
+    }
+   ],
+   "clue": "Ships bring a new word for button to Bengal.",
+   "kid": "Sailors from Portugal came to Bengal to trade. Their word botão became botam. The Bengali words for key, window and bucket came with them too!"
+  },
+  {
+   "id": "s1614",
+   "year": "1614",
+   "title": "Tied, not buttoned",
+   "board": "JAHANGIR",
+   "icon": "jama",
+   "t": "2:31",
+   "place": "Jahangir's court, Mughal India",
+   "story": "Edward Terry, an English chaplain, arrives at the court of the Mughal emperor Jahangir and looks at the nobles' long coat, the jama. No buttons: it wraps across the chest and ties with strings. Later writers noted that Hindus tied it on the left and Muslims on the right. India still preferred to tie.",
+   "sources": [
+    "sahapedia",
+    "wmughal"
+   ],
+   "geo": [
+    {
+     "name": "Mughal court",
+     "lat": 27.18,
+     "lon": 78.02,
+     "country": "India"
+    }
+   ],
+   "clue": "An English visitor sees long coats tied with strings, not buttons.",
+   "kid": "At the Mughal court, the long coats had no buttons at all. They were tied with strings at the side."
+  },
+  {
+   "id": "s1800",
+   "year": "c. 1800",
+   "title": "The ghundi",
+   "board": "GHUNDI",
+   "icon": "ghundi",
+   "t": "2:57",
+   "place": "North India",
+   "story": "A new coat, the angrakha, starts to replace the jama and brings a quiet change. Beside the old tie strings, small knotted cloth buttons appear, called ghundis: fabric rolled into a tight ball and slipped into a loop. It is India's own knot and loop.",
+   "sources": [
+    "sahapedia"
+   ],
+   "geo": [
+    {
+     "name": "North India",
+     "lat": 26.85,
+     "lon": 80.95,
+     "country": "India"
+    }
+   ],
+   "clue": "Tailors roll cloth into tiny balls to use as buttons.",
+   "kid": "Indian tailors rolled cloth into tiny tight balls called ghundis. Each one slipped into a little loop."
+  },
+  {
+   "id": "s1880s",
+   "year": "Late 1880s",
+   "title": "The sherwani",
+   "board": "SHERWANI",
+   "icon": "sherwani",
+   "t": "3:18",
+   "place": "India",
+   "story": "Britain rules most of India, and the rules of power, trade and even taste are written in London. British coats with neat rows of buttons fill official life. Indian tailors take the long achkan, borrow the tailored cut and the Western-style buttons, and make the sherwani. A coat from two worlds, and it never went out of style.",
+   "sources": [
+    "rom",
+    "wcloth"
+   ],
+   "geo": [
+    {
+     "name": "India",
+     "lat": 22.5,
+     "lon": 79.0,
+     "country": "India"
+    },
+    {
+     "name": "London",
+     "lat": 51.507,
+     "lon": -0.128,
+     "country": "United Kingdom"
+    }
+   ],
+   "clue": "Tailors mix two kinds of coat to make a new one.",
+   "kid": "Indian tailors mixed their own long coat with a British coat and its row of buttons. They made the sherwani, and people still wear it at weddings!"
+  },
+  {
+   "id": "s1916",
+   "year": "1916",
+   "title": "Made in Deccan",
+   "board": "DECCAN",
+   "icon": "deccan",
+   "t": "3:46",
+   "place": "Hyderabad",
+   "story": "Hyderabad gets its own Deccan Button Factory, with machines from England and artisans from the city. They make gold and silver buttons, round, oval and square, some with enamel flowers, for royal coats, sherwanis, the army and the police. The back of each says Made in Deccan. The factory closed years ago, but part of the building still stands in the Old City.",
+   "sources": [
+    "ttoday",
+    "hans"
+   ],
+   "geo": [
+    {
+     "name": "Hyderabad",
+     "lat": 17.36,
+     "lon": 78.47,
+     "country": "India"
+    }
+   ],
+   "clue": "A factory in an Indian city makes gold and silver buttons.",
+   "kid": "Hyderabad had its own button factory! It made gold and silver buttons for royal coats and for the police."
+  },
+  {
+   "id": "s1960s",
+   "year": "Mid-1960s",
+   "title": "The Nehru jacket",
+   "board": "NEHRU",
+   "icon": "nehru",
+   "t": "4:15",
+   "place": "London and New York",
+   "story": "A high-collared Indian coat, the band gale ka coat, with a neat row of buttons down the front, is sold in Europe and America as the Nehru jacket. The Beatles help make it famous. The twist is that Nehru himself preferred the longer achkan.",
+   "sources": [
+    "wnehru",
+    "better"
+   ],
+   "geo": [
+    {
+     "name": "London",
+     "lat": 51.507,
+     "lon": -0.128,
+     "country": "United Kingdom"
+    },
+    {
+     "name": "New York",
+     "lat": 40.71,
+     "lon": -74.01,
+     "country": "United States"
+    }
+   ],
+   "clue": "A famous band helps make an Indian jacket popular.",
+   "kid": "The Beatles wore jackets with a high Indian collar and a row of buttons. Shops called it the Nehru jacket, but Nehru liked a longer coat!"
+  }
+ ],
+ "myths": [
+  {
+   "q": "Buttons were invented to close clothes.",
+   "a": "One of the oldest we know, from Mohenjo-daro, was an ornament. Buttons only became everyday fasteners much later.",
+   "stop": "s2500bc"
+  },
+  {
+   "q": "Botam is an old Bengali word from Sanskrit.",
+   "a": "It comes from the Portuguese botão. Chabi, janala and balti came the same way.",
+   "stop": "s1517"
+  },
+  {
+   "q": "The Nehru jacket is the coat Nehru always wore.",
+   "a": "He preferred the longer achkan. The name was used to sell a shorter coat in Europe and America.",
+   "stop": "s1960s"
+  },
+  {
+   "q": "Mughal nobles fastened their coats with jewelled buttons.",
+   "a": "The jama had no buttons. It wrapped across the chest and tied with strings.",
+   "stop": "s1614"
+  }
+ ],
+ "sources": {
+  "wbutton": {
+   "name": "Wikipedia",
+   "title": "Button",
+   "url": "https://en.wikipedia.org/wiki/Button",
+   "note": "The Mohenjo-daro shell button, the guilds and the buttonhole.",
+   "kind": "Encyclopedia"
+  },
+  "slate": {
+   "name": "Slate",
+   "title": "A visual tour of button design through the ages",
+   "url": "https://www.slate.com/articles/life/design/2012/06/button_history_a_visual_tour_of_button_design_through_the_ages_.html",
+   "note": "Button as ornament, reinforced buttonholes, and the laws on who could wear them.",
+   "kind": "Magazine"
+  },
+  "harappa": {
+   "name": "Harappa.com",
+   "title": "Button seal",
+   "url": "https://www.harappa.com/blog/button-seal",
+   "note": "The small stone seals of the Indus people.",
+   "kind": "Research"
+  },
+  "aramco": {
+   "name": "AramcoWorld",
+   "title": "The westward journeys of buttons",
+   "url": "https://www.aramcoworld.com/articles/2020/the-westward-journeys-of-buttons",
+   "note": "The Zhou knot and loop, and the Paris permits of 1292. The Chinese date rests on this source alone.",
+   "kind": "Magazine"
+  },
+  "whole": {
+   "name": "Wikipedia",
+   "title": "Buttonhole",
+   "url": "https://en.wikipedia.org/wiki/Buttonhole",
+   "note": "The buttonhole in 13th-century Germany.",
+   "kind": "Encyclopedia"
+  },
+  "wcreole": {
+   "name": "Wikipedia",
+   "title": "Bengali Portuguese Creole",
+   "url": "https://en.wikipedia.org/wiki/Bengali_Portuguese_Creole",
+   "note": "The Portuguese at Chittagong in 1517, and words they left.",
+   "kind": "Encyclopedia"
+  },
+  "wiktb": {
+   "name": "Wiktionary",
+   "title": "বোতাম (botam)",
+   "url": "https://en.wiktionary.org/wiki/%E0%A6%AC%E0%A7%8B%E0%A6%A4%E0%A6%BE%E0%A6%AE",
+   "note": "Botam from Portuguese botão.",
+   "kind": "Dictionary"
+  },
+  "wvocab": {
+   "name": "Wikipedia",
+   "title": "Bengali vocabulary",
+   "url": "https://en.wikipedia.org/wiki/Bengali_vocabulary",
+   "note": "Other Portuguese words in Bengali.",
+   "kind": "Encyclopedia"
+  },
+  "sahapedia": {
+   "name": "Sahapedia",
+   "title": "The jamas of Mughal India",
+   "url": "https://www.sahapedia.org/the-jamas-of-mughal-india",
+   "note": "Edward Terry, the ties, and the angrakha's ghundis. The ghundi date rests on this source alone.",
+   "kind": "Article"
+  },
+  "wmughal": {
+   "name": "Wikipedia",
+   "title": "Mughal clothing",
+   "url": "https://en.wikipedia.org/wiki/Mughal_clothing",
+   "note": "The jama's short ties, and which side they went.",
+   "kind": "Encyclopedia"
+  },
+  "rom": {
+   "name": "Royal Ontario Museum",
+   "title": "Sherwani",
+   "url": "https://www.rom.on.ca/magazine/sherwani",
+   "note": "How the achkan became the sherwani.",
+   "kind": "Museum"
+  },
+  "wcloth": {
+   "name": "Wikipedia",
+   "title": "History of clothing in the Indian subcontinent",
+   "url": "https://en.wikipedia.org/wiki/History_of_clothing_in_the_Indian_subcontinent",
+   "note": "The sherwani as a mix of frock coat and achkan.",
+   "kind": "Encyclopedia"
+  },
+  "ttoday": {
+   "name": "Telangana Today",
+   "title": "Deccan Button Factory's glory on the wane",
+   "url": "https://telanganatoday.com/deccan-button-factorys-glory-on-the-wane",
+   "note": "The 1916 factory, its machines and its designs.",
+   "kind": "News"
+  },
+  "hans": {
+   "name": "The Hans India",
+   "title": "Deccan Button Factory fades into oblivion",
+   "url": "https://www.thehansindia.com/news/cities/hyderabad/deccan-button-factory-fades-into-oblivion-732999",
+   "note": "A second account of the factory and what is left of it.",
+   "kind": "News"
+  },
+  "wnehru": {
+   "name": "Wikipedia",
+   "title": "Nehru jacket",
+   "url": "https://en.wikipedia.org/wiki/Nehru_jacket",
+   "note": "The 1960s name, the Beatles, and Nehru's own preference.",
+   "kind": "Encyclopedia"
+  },
+  "better": {
+   "name": "The Better India",
+   "title": "The Nehru jacket and the Beatles",
+   "url": "https://www.thebetterindia.com/163533/modi-vest-nehru-jacket-beatles-fashion-india-news/",
+   "note": "A second account of the 1960s fashion.",
+   "kind": "News"
+  }
+ },
+ "truths": [
+  {
+   "q": "Some places in Europe had laws about who could wear buttons.",
+   "a": "Buttons were such a show of wealth that rulers tried to limit them.",
+   "stop": "s1292"
+  },
+  {
+   "q": "Hyderabad once had its own button factory.",
+   "a": "Its gold and silver buttons said Made in Deccan on the back.",
+   "stop": "s1916"
+  },
+  {
+   "q": "The Bengali word for button came on Portuguese ships.",
+   "a": "Botão became botam after traders reached Chittagong in 1517.",
+   "stop": "s1517"
+  }
+ ]
+}
