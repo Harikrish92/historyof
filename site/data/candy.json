@@ -6,6 +6,7 @@
  "intro": "Candy comes from khanda, Sanskrit for a broken piece. India learned to turn cane juice into crystals, China came to study how, and Europe sold the result as medicine. Then sugar crossed the ocean and changed millions of lives. Nine stops, from a reed that made honey without bees to a one-rupee sweet with a salty surprise.",
  "turn": "The story turns in 1493. Until then sugar is an Indian skill that the world comes to learn, and a pinch of medicine. After Columbus carries cane to the Caribbean it becomes a plantation crop, cut first by enslaved Africans and later by indentured Indians, whose descendants went on to build nations.",
  "game": "crystal",
+ "stillsShowYear": true,
  "stops": [
   {
    "id": "s325bc",
@@ -13,7 +14,7 @@
    "title": "Honey without bees",
    "board": "INDUS",
    "icon": "cane",
-   "t": "0:29",
+   "t": "0:26",
    "place": "Indus Valley",
    "story": "Alexander the Great's army reached India, and his admiral Nearchus described a reed that gave honey with no bees involved. Greeks sweetened their food with honey, so a sweet stick you could simply chew was a wonder. The reed was sugarcane.",
    "sources": [
@@ -42,7 +43,7 @@
    "title": "The broken piece",
    "board": "KHANDA",
    "icon": "crystal",
-   "t": "0:52",
+   "t": "0:51",
    "place": "Ganges plain",
    "story": "Around this time Indian sugar makers were boiling cane juice down into crystals. Juice sours in days; crystals keep for months and travel. Sanskrit had two words for them: sharkara, grit or pebbles, which became sugar, and khanda, a broken piece, which became candy. Healers used sugar in medicine for centuries.",
    "sources": [
@@ -67,7 +68,7 @@
    "title": "China comes to learn",
    "board": "BIHAR",
    "icon": "mission",
-   "t": "1:24",
+   "t": "1:25",
    "place": "China → Bihar",
    "story": "China's emperor Taizong sent a mission to Bihar, in the Ganges valley, to study how Indians made sugar. The monk Xuanzang, who crossed India in the same years, found sugar candy to be an everyday food there. China planted cane of its own and began refining.",
    "sources": [
@@ -96,7 +97,7 @@
    "title": "Candy on prescription",
    "board": "VENICE",
    "icon": "apothecary",
-   "t": "1:52",
+   "t": "1:49",
    "place": "Venice → England",
    "story": "Europeans had met sugar during the Crusades, and Venice became the hub of the trade. The first large shipment we know of reached England in 1319. French sucre candi became English sugar candy, but it was not a treat yet: apothecaries, the chemists of the day, sold it as medicine.",
    "sources": [
@@ -126,7 +127,7 @@
    "title": "Sugar crosses the ocean",
    "board": "HISPANIOLA",
    "icon": "crossing",
-   "t": "2:21",
+   "t": "2:16",
    "place": "Hispaniola, Caribbean",
    "story": "On his second voyage Columbus carried sugarcane to Hispaniola, and sugar became a plantation crop worked by enslaved Africans. About 12 million people were forced across the Atlantic; in the 1700s around four in five were taken to the Caribbean and Brazil. Enslaved people rose up again and again. Haiti, once the biggest sugar colony, won its freedom in 1804, and Britain passed its law ending slavery in the empire in 1833.",
    "sources": [
@@ -156,7 +157,7 @@
    "title": "A word comes back from China",
    "board": "ACHIPUR",
    "icon": "mill",
-   "t": "3:03",
+   "t": "3:01",
    "place": "Achipur, near Calcutta",
    "story": "Tong Atchew, a Chinese trader, settled near Calcutta. Governor-General Warren Hastings gave him land on the Hooghly river, where he built a sugar mill. The village is still called Achipur after him, and Kolkata's Chinese families visit his grave around the Lunar New Year. A popular story says that is why fine white sugar is called cheeni: from China.",
    "sources": [
@@ -177,7 +178,12 @@
      "lon": 88.36,
      "country": "India"
     }
-   ]
+   ],
+   "photo": {
+    "src": "img/candy/stop-1778.jpg",
+    "alt": "Families with incense at Tong Atchew's grave in Achipur, under red lanterns",
+    "credit": "Still from the episode, History Of"
+   }
   },
   {
    "id": "s1834",
@@ -185,7 +191,7 @@
    "title": "The girmitiyas sail",
    "board": "CALCUTTA",
    "icon": "girmit",
-   "t": "3:38",
+   "t": "3:34",
    "place": "Calcutta → Mauritius",
    "story": "As slavery ended, plantations looked for new workers. The Atlas sailed from Calcutta to Mauritius with 36 Indian labourers. Over 1.6 million Indians followed under a contract they called girmit, mostly to cut cane. The work was brutal and wages were often held back. The system ended in 1917, but the girmitiyas stayed and built nations. About two in three Mauritians have Indian roots, and the depot at Aapravasi Ghat is a World Heritage Site.",
    "sources": [
@@ -226,7 +232,7 @@
    "title": "The dentist's floss",
    "board": "FLOSS",
    "icon": "floss",
-   "t": "4:20",
+   "t": "4:14",
    "place": "United States",
    "story": "William Morrison, a dentist, and John C. Wharton, a confectioner, invented a machine that spins sugar into fluff. At the 1904 World's Fair in St. Louis it sold 68,655 boxes as fairy floss. In Delhi, vendors still sell it from bicycles as budhiya ke baal, the old lady's hair.",
    "sources": [
@@ -261,7 +267,7 @@
    "title": "One rupee",
    "board": "PULSE",
    "icon": "pulse",
-   "t": "4:45",
+   "t": "4:39",
    "place": "India",
    "story": "Pulse, a one-rupee raw-mango candy with a tangy, salty centre, went on sale. Its maker says it sold ₹100 crore's worth in eight months. The cane had come home too: in the 2021–22 season India was the world's largest producer and consumer of sugar.",
    "sources": [
